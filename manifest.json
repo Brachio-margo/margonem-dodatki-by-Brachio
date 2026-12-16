@@ -32,6 +32,7 @@
       "id": "skip-dialog",
       "name": "Skip dialogów spacją",
       "description": "Spacja przewija dialogi („Dalej”, opcja questowa), idzie za strzałką questa i zaczyna rozmowę z podświetlonym NPC.",
+      "warning": "Na własną odpowiedzialność",
       "version": "2.4.2",
       "file": "skip-dialog.js"
     }
