@@ -1,0 +1,325 @@
+// ==UserScript==
+// @name         Margonem – Dodatki (loader)
+// @namespace    brachio.nubes
+// @version      1.1
+// @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
+// @match        https://*.margonem.pl/*
+// @match        https://*.margonem.com/*
+// @exclude      https://forum.margonem.pl/*
+// @exclude      https://commons.margonem.pl/*
+// @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_deleteValue
+// @grant        GM_listValues
+// @grant        GM_addElement
+// @grant        GM_registerMenuCommand
+// @connect      raw.githubusercontent.com
+// @connect      www.margonem.pl
+// @run-at       document-start
+// @updateURL    https://raw.githubusercontent.com/Brachio-margo/margonem-dodatki-by-Brachio/main/loader.user.js
+// @downloadURL  https://raw.githubusercontent.com/Brachio-margo/margonem-dodatki-by-Brachio/main/loader.user.js
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  const BASE = 'https://raw.githubusercontent.com/Brachio-margo/margonem-dodatki-by-Brachio/main/';
+  const ENABLED_KEY = 'enabled';   // { id: true/false }
+  const CACHE_KEY = 'cache';       // { id: { version, meta, code } } – zapas i szybki start
+  const POS_KEY = 'btnPos';
+
+  const IS_TOP = window.top === window;
+  const IS_MAIN_SITE = location.hostname === 'www.margonem.pl' || location.hostname === 'margonem.pl';
+
+  const enabled = GM_getValue(ENABLED_KEY, {});
+  const cache = GM_getValue(CACHE_KEY, {});
+  const status = {};               // id -> 'działa' | 'z zapasu' | 'błąd: …'
+  const injected = new Set();
+  let manifest = null, manifestError = null, changed = false;
+
+  function get(url) {
+    return new Promise((resolve, reject) => {
+      GM_xmlhttpRequest({
+        method: 'GET', url, timeout: 15000,
+        headers: { 'Cache-Control': 'no-cache' },
+        onload: r => (r.status >= 200 && r.status < 300) ? resolve(r.responseText) : reject(new Error('HTTP ' + r.status)),
+        onerror: () => reject(new Error('brak połączenia')),
+        ontimeout: () => reject(new Error('przekroczono czas')),
+      });
+    });
+  }
+
+  const domReady = () => new Promise(r => {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => r(), { once: true });
+    else r();
+  });
+
+  // gdzie dodatek ma działać: strona gry / strona główna margonem.pl / ukryte ramki
+  function appliesHere(meta) {
+    if (!IS_TOP && !meta.frames) return false;
+    if (IS_MAIN_SITE && !meta.mainSite) return false;
+    return true;
+  }
+
+  function inject(text) {
+    // GM_addElement omija blokady strony na skrypty; kod działa w kontekście gry (window.Engine itd.)
+    let el;
+    if (typeof GM_addElement === 'function') el = GM_addElement('script', { textContent: text });
+    else {
+      el = document.createElement('script');
+      el.textContent = text;
+      (document.head || document.documentElement).appendChild(el);
+    }
+    if (el && el.remove) el.remove(); // nie zostawiamy kodu w drzewie strony
+  }
+
+  // ---- Most GM_* dla dodatków, które ich potrzebują (np. relog) -----------------------------------
+  // Dodatek działa w kontekście strony, a pamięć Tampermonkeya, menu i zapytania do www.margonem.pl
+  // obsługuje loader. Każdy dodatek ma własną część pamięci („a:<id>:…”), a zapytania tylko do swoich adresów.
+  const TOKEN = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const EV_IN = 'mdl-in-' + TOKEN, EV_OUT = 'mdl-out-' + TOKEN;
+  const granted = new Map(); // id -> meta
+  let bridgeOn = false;
+
+  const vkey = (id, k) => 'a:' + id + ':' + k;
+  const sendOut = m => document.dispatchEvent(new CustomEvent(EV_OUT, { detail: JSON.stringify(m) }));
+
+  function setupBridge() {
+    if (bridgeOn) return;
+    bridgeOn = true;
+    document.addEventListener(EV_IN, e => {
+      let m;
+      try { m = JSON.parse(e.detail); } catch (er) { return; }
+      const meta = granted.get(m && m.addon);
+      if (!meta) return;
+      const id = m.addon;
+      if (m.op === 'set') GM_setValue(vkey(id, m.k), m.v);
+      else if (m.op === 'del') GM_deleteValue(vkey(id, m.k));
+      else if (m.op === 'menu') GM_registerMenuCommand(m.name, () => sendOut({ op: 'menu', addon: id, id: m.id }));
+      else if (m.op === 'xhr') {
+        let host = '';
+        try { host = new URL(m.url, location.href).hostname; } catch (er) { /* zły adres */ }
+        const reply = (type, r) => sendOut(Object.assign({ op: 'xhr', addon: id, id: m.id, type }, r || {}));
+        if (!(meta.connect || []).includes(host)) return reply('error');
+        GM_xmlhttpRequest({
+          method: m.method || 'GET', url: m.url, timeout: m.timeout || 0, headers: m.headers, data: m.data,
+          onload: r => reply('load', { status: r.status, responseText: r.responseText, finalUrl: r.finalUrl }),
+          onerror: () => reply('error'),
+          ontimeout: () => reply('timeout'),
+        });
+      }
+    });
+  }
+
+  function wrapWithGM(id, code) {
+    const pre = 'a:' + id + ':';
+    const snap = {};
+    (GM_listValues() || []).forEach(k => { if (k.startsWith(pre)) snap[k.slice(pre.length)] = GM_getValue(k); });
+    const J = JSON.stringify;
+    const shim = `(function(){var ID=${J(id)},IN=${J(EV_IN)},OUT=${J(EV_OUT)},S=${J(snap)};
+var send=function(m){m.addon=ID;document.dispatchEvent(new CustomEvent(IN,{detail:JSON.stringify(m)}));};
+var cl=function(v){return v===undefined?undefined:JSON.parse(JSON.stringify(v));};
+var menus={},xhrs={},n=0;
+document.addEventListener(OUT,function(e){var m;try{m=JSON.parse(e.detail);}catch(x){return;}if(!m||m.addon!==ID)return;
+if(m.op==='menu'&&menus[m.id])menus[m.id]();
+if(m.op==='xhr'&&xhrs[m.id]){var o=xhrs[m.id];delete xhrs[m.id];
+if(m.type==='load'){if(o.onload)o.onload({status:m.status,responseText:m.responseText,finalUrl:m.finalUrl,readyState:4});}
+else if(m.type==='timeout'){if(o.ontimeout)o.ontimeout({});}else if(o.onerror)o.onerror({});}});
+return{
+getValue:function(k,d){return Object.prototype.hasOwnProperty.call(S,k)?cl(S[k]):d;},
+setValue:function(k,v){S[k]=cl(v);send({op:'set',k:k,v:S[k]});},
+deleteValue:function(k){delete S[k];send({op:'del',k:k});},
+listValues:function(){return Object.keys(S);},
+addStyle:function(css){var s=document.createElement('style');s.textContent=css;(document.head||document.documentElement).appendChild(s);return s;},
+registerMenuCommand:function(name,fn){var id=++n;menus[id]=fn;send({op:'menu',id:id,name:name});return id;},
+xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.method,url:o.url,timeout:o.timeout,headers:o.headers,data:o.data});}
+};})()`;
+    return '(function(GM_getValue,GM_setValue,GM_deleteValue,GM_listValues,GM_addStyle,GM_registerMenuCommand,GM_xmlhttpRequest,unsafeWindow){\n' +
+      code + '\n}).apply(window,(function(G){return[G.getValue,G.setValue,G.deleteValue,G.listValues,G.addStyle,' +
+      'G.registerMenuCommand,G.xmlhttpRequest,window];})(' + shim + '));';
+  }
+
+  function run(id, meta, code, how) {
+    if (injected.has(id)) return;
+    injected.add(id);
+    try {
+      if (meta.gm) { setupBridge(); granted.set(id, meta); inject(wrapWithGM(id, code)); }
+      else inject(code);
+      status[id] = how || 'działa';
+    } catch (e) {
+      status[id] = 'błąd: ' + e.message;
+    }
+  }
+
+  function metaOf(a) {
+    return { name: a.name, description: a.description, runAt: a.runAt || 'idle', frames: !!a.frames,
+      mainSite: !!a.mainSite, gm: !!a.gm, connect: a.connect || [] };
+  }
+
+  async function loadAddons() {
+    // 1. dodatki, które muszą ruszyć od razu (np. relog), startują z zapasu – nie czekają na GitHuba
+    for (const id in cache) {
+      const c = cache[id];
+      if (enabled[id] && c.meta && c.meta.runAt === 'start' && appliesHere(c.meta)) run(id, c.meta, c.code);
+    }
+
+    // 2. aktualna lista z GitHuba (albo zapas, gdy GitHub nie odpowiada)
+    try {
+      manifest = JSON.parse(await get(BASE + 'manifest.json?t=' + Date.now()));
+    } catch (e) {
+      manifestError = e.message;
+    }
+    const list = manifest ? (manifest.addons || []) :
+      Object.keys(cache).map(id => Object.assign({ id, version: cache[id].version }, cache[id].meta));
+
+    const later = [];
+    for (const a of list) {
+      if (!enabled[a.id]) continue;
+      const meta = metaOf(a);
+      if (!appliesHere(meta)) continue;
+      let code = null, how = 'działa';
+      const c = cache[a.id];
+      if (c && c.version === a.version) code = c.code;
+      else if (manifest) {
+        try {
+          code = await get(BASE + 'addons/' + a.file + '?v=' + encodeURIComponent(a.version));
+          cache[a.id] = { version: a.version, meta, code };
+          GM_setValue(CACHE_KEY, cache);
+        } catch (e) {
+          if (c) { code = c.code; how = 'z zapasu'; } else status[a.id] = 'błąd: ' + e.message;
+        }
+      }
+      if (!manifest && code) how = 'z zapasu';
+      if (c && code && c.version === a.version && !c.meta) { c.meta = meta; GM_setValue(CACHE_KEY, cache); }
+      if (!code) continue;
+      if (meta.runAt === 'start') run(a.id, meta, code, how); // nowa wersja, jeśli już działa stara, ruszy po odświeżeniu
+      else later.push([a.id, meta, code, how]);
+    }
+
+    // 3. pozostałe dodatki – gdy strona jest gotowa (jak „document-idle”)
+    await domReady();
+    later.forEach(([id, meta, code, how]) => run(id, meta, code, how));
+    render();
+  }
+
+  // ---- okno „Dodatki” (tylko w grze) ------------------------------------------------------------
+  const css = `
+    #mdl-btn { position:absolute; z-index:500; padding:3px 9px; cursor:pointer; user-select:none;
+      background:rgba(0,0,0,.53); border-radius:7px; box-shadow:rgb(8,47,61) 0 0 0 1px, rgb(8,47,61) 0 0 4px 1px;
+      color:#7CFC7C; font:bold 12px Arimo, Arial, sans-serif; }
+    #mdl-win { position:absolute; z-index:501; width:300px; max-height:70%; overflow:auto; padding:8px 10px;
+      background:rgba(0,0,0,.85); border-radius:7px; box-shadow:rgb(8,47,61) 0 0 0 1px, rgb(8,47,61) 0 0 6px 2px;
+      color:#ddd; font:12px Arimo, Arial, sans-serif; display:none; }
+    #mdl-win .h { display:flex; justify-content:space-between; color:#7CFC7C; font-weight:bold; margin-bottom:6px; }
+    #mdl-win .x { cursor:pointer; color:#aaa; }
+    #mdl-win .a { display:flex; gap:8px; padding:6px 0; border-top:1px solid rgba(255,255,255,.12); cursor:pointer; }
+    #mdl-win .a input { margin-top:2px; cursor:pointer; }
+    #mdl-win .n { color:#fff; font-weight:bold; }
+    #mdl-win .v { color:#888; font-weight:normal; }
+    #mdl-win .d { color:#bbb; margin-top:2px; }
+    #mdl-win .s { margin-top:2px; font-size:11px; }
+    #mdl-win .s.ok { color:#7CFC7C; } #mdl-win .s.err { color:#ff7070; } #mdl-win .s.warn { color:#FFE14D; }
+    #mdl-win .f { margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,.12); color:#FFA500; }
+    #mdl-win .r { display:inline-block; margin-top:5px; padding:2px 8px; border-radius:5px; cursor:pointer;
+      background:#1f5f2a; color:#fff; }
+  `;
+
+  let btn, win;
+
+  function build() {
+    const L = document.querySelector('.game-layer');
+    if (!L || !document.head) return false;
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+    btn = document.createElement('div'); btn.id = 'mdl-btn'; btn.textContent = 'Dodatki';
+    const pos = GM_getValue(POS_KEY, { left: 8, top: 40 });
+    btn.style.left = pos.left + 'px'; btn.style.top = pos.top + 'px';
+    win = document.createElement('div'); win.id = 'mdl-win';
+    L.appendChild(btn); L.appendChild(win);
+
+    // przeciąganie przycisku (zapamiętuje miejsce); zwykłe kliknięcie otwiera okno
+    let drag = null;
+    btn.addEventListener('mousedown', e => {
+      drag = { x: e.clientX, y: e.clientY, l: btn.offsetLeft, t: btn.offsetTop, moved: false };
+      e.preventDefault(); e.stopPropagation();
+    });
+    window.addEventListener('mousemove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      if (drag.moved) { btn.style.left = Math.max(0, drag.l + dx) + 'px'; btn.style.top = Math.max(0, drag.t + dy) + 'px'; }
+    });
+    window.addEventListener('mouseup', () => {
+      if (!drag) return;
+      if (drag.moved) GM_setValue(POS_KEY, { left: btn.offsetLeft, top: btn.offsetTop });
+      else toggleWin();
+      drag = null;
+    });
+    ['mousedown', 'click', 'keydown'].forEach(t => win.addEventListener(t, e => e.stopPropagation()));
+    render();
+    return true;
+  }
+
+  function toggleWin() {
+    if (win.style.display === 'block') { win.style.display = 'none'; return; }
+    win.style.left = btn.offsetLeft + 'px';
+    win.style.top = (btn.offsetTop + btn.offsetHeight + 4) + 'px';
+    win.style.display = 'block';
+    render();
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    if (!win) return;
+    win.textContent = '';
+    const h = el('div', 'h');
+    h.appendChild(el('span', null, 'Dodatki'));
+    const x = el('span', 'x', '✕');
+    x.addEventListener('click', () => { win.style.display = 'none'; });
+    h.appendChild(x);
+    win.appendChild(h);
+
+    const list = manifest ? (manifest.addons || []) :
+      Object.keys(cache).filter(id => cache[id].meta).map(id => Object.assign({ id, version: cache[id].version }, cache[id].meta));
+    if (manifestError) win.appendChild(el('div', 's warn', 'Nie udało się pobrać listy z GitHuba (' + manifestError + '). Działają kopie zapasowe.'));
+    else if (!manifest) win.appendChild(el('div', 's warn', 'Wczytywanie listy…'));
+
+    for (const a of list) {
+      const row = el('label', 'a');
+      const cb = el('input');
+      cb.type = 'checkbox';
+      cb.checked = !!enabled[a.id];
+      cb.addEventListener('change', () => { enabled[a.id] = cb.checked; GM_setValue(ENABLED_KEY, enabled); changed = true; render(); });
+      const box = el('div');
+      const n = el('div', 'n', a.name + ' ');
+      n.appendChild(el('span', 'v', 'v' + a.version));
+      box.appendChild(n);
+      if (a.description) box.appendChild(el('div', 'd', a.description));
+      const s = status[a.id];
+      if (s) box.appendChild(el('div', 's ' + (s === 'działa' ? 'ok' : s === 'z zapasu' ? 'warn' : 'err'), s));
+      row.appendChild(cb);
+      row.appendChild(box);
+      win.appendChild(row);
+    }
+    if (changed) {
+      const f = el('div', 'f', 'Zmiany zadziałają po odświeżeniu gry.');
+      const r = el('div', 'r', 'Odśwież grę');
+      r.addEventListener('click', () => location.reload());
+      f.appendChild(document.createElement('br'));
+      f.appendChild(r);
+      win.appendChild(f);
+    }
+  }
+
+  loadAddons();
+  if (IS_TOP && !IS_MAIN_SITE) {
+    const wait = setInterval(() => { if (build()) clearInterval(wait); }, 500);
+  }
+})();
