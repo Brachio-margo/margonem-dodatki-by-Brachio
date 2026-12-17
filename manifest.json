@@ -125,5 +125,6 @@
       "version": "1.3",
       "file": "tytani-pasek.js"
     }
-  ]
+  ],
+  "loader": "1.9"
 }
