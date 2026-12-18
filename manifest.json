@@ -148,6 +148,22 @@
       ],
       "version": "1.7",
       "file": "tytani-pasek.js"
+    },
+    {
+      "id": "kalendarz-auto",
+      "name": "Kalendarz – automatyczny odbiór prezentu",
+      "description": "Raz dziennie na każdej postaci sam otwiera dzisiejsze okienko w kalendarzu nagród (np. adwentowym) i odbiera prezent. Zaległych (płatnych) i przyszłych dni nigdy nie otwiera.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat po odebraniu prezentu",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.0",
+      "file": "kalendarz-auto.js"
     }
   ],
   "loader": "1.15"
