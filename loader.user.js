@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.14
+// @version      1.15
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -287,67 +287,67 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     #mdl-upd .u, #mdl-win .upd .u { cursor:pointer; padding:1px 8px; border-radius:4px; background:#c62828; color:#fff; font-weight:bold; }
     #mdl-upd .u:hover, #mdl-win .upd .u:hover { background:#e53935; }
     #mdl-upd .x { cursor:pointer; color:#bbb; }
-    #mdl-win { position:absolute; z-index:2001; pointer-events:auto; width:440px; max-width:calc(100% - 8px); max-height:78%;
+    #mdl-win { position:absolute; z-index:2001; pointer-events:auto; width:360px; max-width:calc(100% - 8px); max-height:72%;
       flex-direction:column; box-sizing:border-box; background:rgba(0,0,0,.86); border-radius:7px;
       box-shadow:rgb(8,47,61) 0 0 0 1px, rgb(8,47,61) 0 0 6px 2px, 0 6px 18px rgba(0,0,0,.6);
-      color:#ddd; font:12px/1.35 Arimo, Calibri, Segoe, "Segoe UI", Arial, sans-serif; text-shadow:1px 1px 1px #000; display:none; }
+      color:#ddd; font:11px/1.3 Arimo, Calibri, Segoe, "Segoe UI", Arial, sans-serif; text-shadow:1px 1px 1px #000; display:none; }
     #mdl-win * { box-sizing:border-box; }
-    #mdl-win .hd { position:relative; flex:none; height:30px; cursor:move; user-select:none; text-align:center;
-      font:700 11px/30px "Trajan Pro", Georgia, serif; letter-spacing:1px; color:#fff;
+    #mdl-win .hd { position:relative; flex:none; height:26px; cursor:move; user-select:none; text-align:center;
+      font:700 10px/26px "Trajan Pro", Georgia, serif; letter-spacing:1px; color:#fff;
       border-bottom:1px solid rgba(8,47,61,.9); background:linear-gradient(rgba(8,47,61,.55), rgba(8,47,61,.15)); border-radius:7px 7px 0 0; }
     #mdl-win .hd b { color:#f0c75e; }
-    #mdl-win .hd .x { position:absolute; right:9px; top:0; cursor:pointer; color:#aaa; font:15px/30px Arial, sans-serif; }
+    #mdl-win .hd .x { position:absolute; right:9px; top:0; cursor:pointer; color:#aaa; font:14px/26px Arial, sans-serif; }
     #mdl-win .hd .x:hover { color:#fff; }
-    #mdl-win .bar { flex:none; display:flex; gap:6px; padding:7px 8px; }
-    #mdl-win .bar input { flex:1; min-width:0; height:28px; padding:0 9px; color:#fff; font:12px Arimo, Arial, sans-serif; text-align:center;
+    #mdl-win .bar { flex:none; display:flex; gap:5px; padding:6px 7px; }
+    #mdl-win .bar input { flex:1; min-width:0; height:24px; padding:0 8px; color:#fff; font:11px Arimo, Arial, sans-serif; text-align:center;
       background:rgba(255,255,255,.04); border:0; border-radius:5px; outline:none; box-shadow:rgba(8,47,61,.9) 0 0 0 1px inset; }
     #mdl-win .bar input:focus { box-shadow:rgb(30,110,130) 0 0 0 1px inset, rgba(30,110,130,.5) 0 0 6px; }
     #mdl-win .bar input::placeholder { color:#777; }
-    #mdl-win .cnt { flex:none; min-width:28px; height:28px; padding:0 6px; border-radius:5px; text-align:center; font:bold 12px/28px Arimo, Arial, sans-serif;
-      color:#7CFC7C; background:rgba(8,47,61,.6); box-shadow:rgba(30,110,130,.8) 0 0 0 1px inset; }
-    #mdl-win .lst { flex:1; overflow-y:auto; padding:0 8px 8px; display:flex; flex-direction:column; gap:6px;
+    #mdl-win .cnt { flex:none; min-width:24px; height:24px; padding:0 5px; border-radius:5px; text-align:center; font:bold 11px/24px Arimo, Arial, sans-serif;
+      color:#5ec8ff; background:rgba(8,47,61,.6); box-shadow:rgba(30,110,130,.8) 0 0 0 1px inset; }
+    #mdl-win .lst { flex:1; overflow-y:auto; padding:0 7px 7px; display:flex; flex-direction:column; gap:5px;
       scrollbar-width:thin; scrollbar-color:rgb(30,110,130) rgba(255,255,255,.04); }
     #mdl-win .lst::-webkit-scrollbar { width:7px; } #mdl-win .lst::-webkit-scrollbar-thumb { background:rgb(30,110,130); border-radius:4px; }
-    #mdl-win .upd { flex:none; display:flex; justify-content:space-between; align-items:center; gap:8px; margin:7px 8px 0; padding:6px 9px;
+    #mdl-win .upd { flex:none; display:flex; justify-content:space-between; align-items:center; gap:8px; margin:6px 7px 0; padding:5px 8px;
       border-radius:5px; background:rgba(198,40,40,.22); box-shadow:rgba(255,59,59,.6) 0 0 0 1px inset; color:#ff8a80; font-weight:bold; }
     #mdl-win .card { border-radius:5px; background:rgba(255,255,255,.035); box-shadow:rgba(8,47,61,.9) 0 0 0 1px inset; transition:background .15s; }
     #mdl-win .card:hover { background:rgba(255,255,255,.06); }
-    #mdl-win .card.on { box-shadow:rgba(124,252,124,.28) 0 0 0 1px inset; }
-    #mdl-win .card .top { display:flex; align-items:center; gap:10px; padding:8px 9px; }
-    #mdl-win .ico { flex:none; width:38px; height:38px; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    #mdl-win .card.on { box-shadow:rgba(94,200,255,.3) 0 0 0 1px inset; }
+    #mdl-win .card .top { display:flex; align-items:center; gap:8px; padding:6px 7px; }
+    #mdl-win .ico { flex:none; width:30px; height:30px; border-radius:5px; cursor:pointer; display:flex; align-items:center; justify-content:center;
       color:#666; background:rgba(255,255,255,.05); box-shadow:rgba(255,255,255,.12) 0 0 0 1px inset; transition:all .15s; }
-    #mdl-win .ico svg { width:22px; height:22px; }
+    #mdl-win .ico svg { width:17px; height:17px; }
     #mdl-win .ico:hover { color:#aaa; box-shadow:rgba(255,255,255,.3) 0 0 0 1px inset; }
-    #mdl-win .card.on .ico { color:#7CFC7C; background:rgba(40,120,40,.35); box-shadow:rgba(124,252,124,.7) 0 0 0 1px inset, 0 0 8px rgba(124,252,124,.35); }
+    #mdl-win .card.on .ico { color:#5ec8ff; background:rgba(30,110,170,.35); box-shadow:rgba(94,200,255,.75) 0 0 0 1px inset, 0 0 8px rgba(94,200,255,.35); }
     #mdl-win .inf { flex:1; min-width:0; }
     #mdl-win .n { color:#fff; font-weight:bold; text-transform:uppercase; letter-spacing:.3px; }
     #mdl-win .card:not(.on) .n { color:#bbb; }
-    #mdl-win .v { color:#777; font-weight:normal; text-transform:none; margin-left:4px; font-size:11px; }
-    #mdl-win .d { color:#999; margin-top:2px; }
+    #mdl-win .v { color:#777; font-weight:normal; text-transform:none; margin-left:4px; font-size:10px; }
+    #mdl-win .d { color:#999; margin-top:1px; }
     #mdl-win .w { color:#ff3b3b; font-weight:bold; margin-top:2px; }
-    #mdl-win .s { margin-top:3px; font-size:11px; font-weight:bold; }
-    #mdl-win .s.ok { color:#7CFC7C; } #mdl-win .s.err { color:#ff7070; } #mdl-win .s.warn { color:#FFE14D; } #mdl-win .s.off { color:#777; }
-    #mdl-win .gear { flex:none; width:30px; height:30px; border-radius:5px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    #mdl-win .s { margin-top:2px; font-size:10px; font-weight:bold; }
+    #mdl-win .s.ok { color:#5ec8ff; } #mdl-win .s.err { color:#ff7070; } #mdl-win .s.warn { color:#FFE14D; } #mdl-win .s.off { color:#777; }
+    #mdl-win .gear { flex:none; width:24px; height:24px; border-radius:5px; cursor:pointer; display:flex; align-items:center; justify-content:center;
       color:#bbb; background:rgba(255,255,255,.06); box-shadow:rgba(255,255,255,.15) 0 0 0 1px inset; }
-    #mdl-win .gear svg { width:16px; height:16px; }
+    #mdl-win .gear svg { width:13px; height:13px; }
     #mdl-win .gear:hover { color:#fff; background:rgba(8,47,61,.8); }
-    #mdl-win .gear.on { color:#FFA500; box-shadow:rgba(255,165,0,.7) 0 0 0 1px inset; background:rgba(255,165,0,.12); }
+    #mdl-win .gear.on { color:#5ec8ff; box-shadow:rgba(94,200,255,.75) 0 0 0 1px inset; background:rgba(30,110,170,.3); }
     #mdl-win .gear.none { opacity:.25; cursor:default; pointer-events:none; }
-    #mdl-win .set { margin:0 9px 9px 57px; padding:7px 9px; border-radius:5px; background:rgba(0,0,0,.45); box-shadow:rgba(255,165,0,.35) 0 0 0 1px inset; }
+    #mdl-win .set { margin:0 7px 7px 45px; padding:5px 8px; border-radius:5px; background:rgba(0,0,0,.45); box-shadow:rgba(94,200,255,.35) 0 0 0 1px inset; }
     #mdl-win .set .row { display:flex; align-items:center; gap:6px; margin:4px 0 1px; }
     #mdl-win .set .row span { flex:1; color:#ddd; }
-    #mdl-win .set input[type=number] { width:70px; height:22px; background:rgba(255,255,255,.05); color:#fff; border:0; border-radius:4px; padding:0 5px;
-      box-shadow:rgba(30,110,130,.9) 0 0 0 1px inset; outline:none; font:12px Arimo, Arial, sans-serif; }
-    #mdl-win .set input[type=checkbox] { width:15px; height:15px; accent-color:#3fbf3f; cursor:pointer; }
-    #mdl-win .set .unit { color:#999; font-size:11px; flex:0 0 auto; }
-    #mdl-win .set .hint { color:#888; font-size:11px; margin-bottom:3px; }
+    #mdl-win .set input[type=number] { width:60px; height:20px; background:rgba(255,255,255,.05); color:#fff; border:0; border-radius:4px; padding:0 5px;
+      box-shadow:rgba(30,110,130,.9) 0 0 0 1px inset; outline:none; font:11px Arimo, Arial, sans-serif; }
+    #mdl-win .set input[type=checkbox] { width:13px; height:13px; accent-color:#2f8fd0; cursor:pointer; }
+    #mdl-win .set .unit { color:#999; font-size:10px; flex:0 0 auto; }
+    #mdl-win .set .hint { color:#888; font-size:10px; margin-bottom:3px; }
     #mdl-win .empty { color:#777; text-align:center; padding:12px 0; }
-    #mdl-win .f { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 8px 8px; padding:7px 9px;
+    #mdl-win .f { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 7px 7px; padding:5px 8px;
       border-radius:5px; color:#FFA500; background:rgba(255,165,0,.1); box-shadow:rgba(255,165,0,.5) 0 0 0 1px inset; }
     #mdl-win .r { flex:none; padding:3px 10px; border-radius:4px; cursor:pointer; color:#fff; font-weight:bold;
-      background:rgba(40,120,40,.8); box-shadow:rgba(124,252,124,.6) 0 0 0 1px inset; }
-    #mdl-win .r:hover { background:rgba(60,150,60,.9); }
-    #mdl-win .tip { flex:none; color:#666; font-size:10px; text-align:center; padding:0 8px 6px; }
+      background:rgba(30,110,170,.8); box-shadow:rgba(94,200,255,.6) 0 0 0 1px inset; }
+    #mdl-win .r:hover { background:rgba(40,140,210,.9); }
+    #mdl-win .tip { flex:none; color:#666; font-size:9px; text-align:center; padding:0 7px 5px; }
   `;
 
   let btn, win, winDrag = null, winMoved = false;
@@ -687,7 +687,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
       const ico = el('div', 'ico');
       ico.title = on ? 'Kliknij, żeby wyłączyć' : 'Kliknij, żeby włączyć';
       if (ICONS[a.id]) ico.innerHTML = ICONS[a.id];
-      else { ico.textContent = String(a.name || '?').trim().charAt(0).toUpperCase(); ico.style.font = 'bold 18px Georgia, serif'; }
+      else { ico.textContent = String(a.name || '?').trim().charAt(0).toUpperCase(); ico.style.font = 'bold 14px Georgia, serif'; }
       ico.dataset.act = 'toggle';
       ico.dataset.id = a.id;
       top.appendChild(ico);
