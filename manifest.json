@@ -263,6 +263,52 @@
       ],
       "version": "1.1",
       "file": "legendy-zrodlo.js"
+    },
+    {
+      "id": "grupa-auto",
+      "name": "Automatyczne zapraszanie do grupy",
+      "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "friends",
+          "label": "Zapraszaj przyjaciół",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "clan",
+          "label": "Zapraszaj klanowiczów",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "minSec",
+          "label": "Ponawiaj najwcześniej po",
+          "type": "number",
+          "default": 20,
+          "min": 5,
+          "max": 600,
+          "unit": "s"
+        },
+        {
+          "key": "maxSec",
+          "label": "Ponawiaj najpóźniej po",
+          "type": "number",
+          "default": 30,
+          "min": 5,
+          "max": 600,
+          "unit": "s"
+        },
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat o wysłanym zaproszeniu",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.0",
+      "file": "grupa-auto.js"
     }
   ],
   "loader": "1.15"
