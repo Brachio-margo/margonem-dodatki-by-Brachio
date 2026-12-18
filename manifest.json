@@ -82,9 +82,33 @@
           "type": "checkbox",
           "default": false,
           "hint": "wyłączone = na środku u góry mapy"
+        },
+        {
+          "key": "panelMode",
+          "label": "Komunikaty w osobnym oknie (jak Minutnik)",
+          "type": "checkbox",
+          "default": false,
+          "hint": "okno można przesuwać za nagłówek i wydłużać/poszerzać za prawy dolny róg; ✕ chowa je do następnego komunikatu"
+        },
+        {
+          "key": "nextHint",
+          "label": "Gdy nic nie respi, pokaż następny E2",
+          "type": "checkbox",
+          "default": false,
+          "hint": "komunikat „Następny: [E2] …” z czasem do respu i przyciskiem przelogowania (E2 z Minutnika)"
+        },
+        {
+          "key": "nextHideSec",
+          "label": "Komunikat „Następny” znika po",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "0 = nie znika sam (zostaje do zamknięcia ✕ albo do respu tego E2)"
         }
       ],
-      "version": "1.11",
+      "version": "1.13",
       "file": "minutnik-ll.js"
     },
     {
