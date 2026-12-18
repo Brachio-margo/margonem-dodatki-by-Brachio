@@ -247,6 +247,21 @@
       ],
       "version": "1.2",
       "file": "trasa-minimapa.js"
+    },
+    {
+      "id": "legendy-zrodlo",
+      "name": "Skąd wypada legenda",
+      "description": "W dymku legendarnego przedmiotu, pod zielonym napisem o pokonanym potworze, dopisuje: „Wypada z …” – nazwa, typ (E2, heros, kolos, tytan), poziom i mapa. Dane: MargoLab.",
+      "settings": [
+        {
+          "key": "showMap",
+          "label": "Pokazuj też mapę potwora",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.0",
+      "file": "legendy-zrodlo.js"
     }
   ],
   "loader": "1.15"
