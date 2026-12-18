@@ -180,6 +180,22 @@
       ],
       "version": "1.1",
       "file": "kalendarz-auto.js"
+    },
+    {
+      "id": "blogoslawienstwo-auto",
+      "name": "Automatyczne błogosławieństwo",
+      "description": "Pole obok plecaka: przeciągnij tam błogosławieństwo z torby. Gdy obecne się skończy, dodatek sam założy to z pola (a gdy go zabraknie – drugie takie samo z torby).",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat po założeniu błogosławieństwa",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.0",
+      "file": "blogoslawienstwo-auto.js"
     }
   ],
   "loader": "1.15"
