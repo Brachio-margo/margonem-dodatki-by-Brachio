@@ -250,8 +250,9 @@
     },
     {
       "id": "legendy-zrodlo",
+      "light": true,
       "name": "Skąd wypada legenda",
-      "description": "W dymku legendarnego przedmiotu, pod zielonym napisem o pokonanym potworze, dopisuje: „Wypada z …” – nazwa, typ (E2, heros, kolos, tytan), poziom i mapa. Dane: MargoLab.",
+      "description": "W dymku legendarnego przedmiotu, pod zielonym napisem o pokonanym potworze, dopisuje: „Wypada z …” – nazwa, typ (E2, heros, kolos, tytan, też eventowe), poziom i mapa; przy wycofanych – skąd wypadały dawniej. Dane: MargoLab.",
       "settings": [
         {
           "key": "showMap",
@@ -260,7 +261,7 @@
           "default": true
         }
       ],
-      "version": "1.0",
+      "version": "1.1",
       "file": "legendy-zrodlo.js"
     }
   ],
