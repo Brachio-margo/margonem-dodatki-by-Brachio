@@ -196,6 +196,36 @@
       ],
       "version": "1.4",
       "file": "blogoslawienstwo-auto.js"
+    },
+    {
+      "id": "trasa-minimapa",
+      "name": "Moja trasa na mapie podręcznej",
+      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe na tej mapie (każda mapa osobno). Po najechaniu na kropkę: pokaż/ukryj, kolor, usuń.",
+      "settings": [
+        {
+          "key": "lineWidth",
+          "label": "Grubość linii",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 6,
+          "unit": "px"
+        },
+        {
+          "key": "arrows",
+          "label": "Strzałki kierunku na trasie",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "showRoute",
+          "label": "Pokazuj trasę",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.0",
+      "file": "trasa-minimapa.js"
     }
   ],
   "loader": "1.15"
