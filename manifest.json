@@ -106,9 +106,25 @@
           "max": 86400,
           "unit": "s",
           "hint": "0 = nie znika sam (zostaje do zamknięcia ✕ albo do respu tego E2)"
+        },
+        {
+          "key": "respSound",
+          "label": "Dźwięk, gdy E2 zaczyna respić",
+          "type": "checkbox",
+          "default": true,
+          "hint": "krótki dzwonek przy nowym komunikacie „zaczyna respa” (bez dźwięku przy „ZBITY” i „Następny”)"
+        },
+        {
+          "key": "soundVolume",
+          "label": "Głośność dźwięku",
+          "type": "number",
+          "default": 60,
+          "min": 0,
+          "max": 100,
+          "unit": "%"
         }
       ],
-      "version": "1.14",
+      "version": "1.15",
       "file": "minutnik-ll.js"
     },
     {
