@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.13
+// @version      1.14
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -287,36 +287,70 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     #mdl-upd .u, #mdl-win .upd .u { cursor:pointer; padding:1px 8px; border-radius:4px; background:#c62828; color:#fff; font-weight:bold; }
     #mdl-upd .u:hover, #mdl-win .upd .u:hover { background:#e53935; }
     #mdl-upd .x { cursor:pointer; color:#bbb; }
-    #mdl-win .upd { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 6px; padding:5px 7px;
-      border-radius:5px; background:rgba(198,40,40,.25); color:#ff8a80; font-weight:bold; }
-    #mdl-win { position:absolute; z-index:2001; pointer-events:auto; width:300px; max-height:70%; overflow:auto; padding:8px 10px;
-      background:rgba(0,0,0,.85); border-radius:7px; box-shadow:rgb(8,47,61) 0 0 0 1px, rgb(8,47,61) 0 0 6px 2px;
-      color:#ddd; font:12px Arimo, Arial, sans-serif; display:none; }
-    #mdl-win .h { display:flex; justify-content:space-between; color:#7CFC7C; font-weight:bold; margin-bottom:6px; }
-    #mdl-win .x { cursor:pointer; color:#aaa; }
-    #mdl-win .a { padding:6px 0; border-top:1px solid rgba(255,255,255,.12); }
-    #mdl-win .a .top { display:flex; gap:8px; align-items:flex-start; }
-    #mdl-win .a label { display:flex; gap:8px; flex:1; cursor:pointer; }
-    #mdl-win .a label input { margin-top:2px; cursor:pointer; }
-    #mdl-win .gear { cursor:pointer; color:#aaa; font-size:14px; line-height:14px; padding:0 2px; }
-    #mdl-win .gear:hover, #mdl-win .gear.on { color:#7CFC7C; }
-    #mdl-win .set { margin:6px 0 0 22px; padding:6px 8px; background:rgba(255,255,255,.06); border-radius:5px; }
-    #mdl-win .set .row { display:flex; align-items:center; gap:6px; margin:3px 0; }
+    #mdl-win { position:absolute; z-index:2001; pointer-events:auto; width:440px; max-width:calc(100% - 8px); max-height:78%;
+      flex-direction:column; box-sizing:border-box; background:rgba(0,0,0,.86); border-radius:7px;
+      box-shadow:rgb(8,47,61) 0 0 0 1px, rgb(8,47,61) 0 0 6px 2px, 0 6px 18px rgba(0,0,0,.6);
+      color:#ddd; font:12px/1.35 Arimo, Calibri, Segoe, "Segoe UI", Arial, sans-serif; text-shadow:1px 1px 1px #000; display:none; }
+    #mdl-win * { box-sizing:border-box; }
+    #mdl-win .hd { position:relative; flex:none; height:30px; cursor:move; user-select:none; text-align:center;
+      font:700 11px/30px "Trajan Pro", Georgia, serif; letter-spacing:1px; color:#fff;
+      border-bottom:1px solid rgba(8,47,61,.9); background:linear-gradient(rgba(8,47,61,.55), rgba(8,47,61,.15)); border-radius:7px 7px 0 0; }
+    #mdl-win .hd b { color:#f0c75e; }
+    #mdl-win .hd .x { position:absolute; right:9px; top:0; cursor:pointer; color:#aaa; font:15px/30px Arial, sans-serif; }
+    #mdl-win .hd .x:hover { color:#fff; }
+    #mdl-win .bar { flex:none; display:flex; gap:6px; padding:7px 8px; }
+    #mdl-win .bar input { flex:1; min-width:0; height:28px; padding:0 9px; color:#fff; font:12px Arimo, Arial, sans-serif; text-align:center;
+      background:rgba(255,255,255,.04); border:0; border-radius:5px; outline:none; box-shadow:rgba(8,47,61,.9) 0 0 0 1px inset; }
+    #mdl-win .bar input:focus { box-shadow:rgb(30,110,130) 0 0 0 1px inset, rgba(30,110,130,.5) 0 0 6px; }
+    #mdl-win .bar input::placeholder { color:#777; }
+    #mdl-win .cnt { flex:none; min-width:28px; height:28px; padding:0 6px; border-radius:5px; text-align:center; font:bold 12px/28px Arimo, Arial, sans-serif;
+      color:#7CFC7C; background:rgba(8,47,61,.6); box-shadow:rgba(30,110,130,.8) 0 0 0 1px inset; }
+    #mdl-win .lst { flex:1; overflow-y:auto; padding:0 8px 8px; display:flex; flex-direction:column; gap:6px;
+      scrollbar-width:thin; scrollbar-color:rgb(30,110,130) rgba(255,255,255,.04); }
+    #mdl-win .lst::-webkit-scrollbar { width:7px; } #mdl-win .lst::-webkit-scrollbar-thumb { background:rgb(30,110,130); border-radius:4px; }
+    #mdl-win .upd { flex:none; display:flex; justify-content:space-between; align-items:center; gap:8px; margin:7px 8px 0; padding:6px 9px;
+      border-radius:5px; background:rgba(198,40,40,.22); box-shadow:rgba(255,59,59,.6) 0 0 0 1px inset; color:#ff8a80; font-weight:bold; }
+    #mdl-win .card { border-radius:5px; background:rgba(255,255,255,.035); box-shadow:rgba(8,47,61,.9) 0 0 0 1px inset; transition:background .15s; }
+    #mdl-win .card:hover { background:rgba(255,255,255,.06); }
+    #mdl-win .card.on { box-shadow:rgba(124,252,124,.28) 0 0 0 1px inset; }
+    #mdl-win .card .top { display:flex; align-items:center; gap:10px; padding:8px 9px; }
+    #mdl-win .ico { flex:none; width:38px; height:38px; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      color:#666; background:rgba(255,255,255,.05); box-shadow:rgba(255,255,255,.12) 0 0 0 1px inset; transition:all .15s; }
+    #mdl-win .ico svg { width:22px; height:22px; }
+    #mdl-win .ico:hover { color:#aaa; box-shadow:rgba(255,255,255,.3) 0 0 0 1px inset; }
+    #mdl-win .card.on .ico { color:#7CFC7C; background:rgba(40,120,40,.35); box-shadow:rgba(124,252,124,.7) 0 0 0 1px inset, 0 0 8px rgba(124,252,124,.35); }
+    #mdl-win .inf { flex:1; min-width:0; }
+    #mdl-win .n { color:#fff; font-weight:bold; text-transform:uppercase; letter-spacing:.3px; }
+    #mdl-win .card:not(.on) .n { color:#bbb; }
+    #mdl-win .v { color:#777; font-weight:normal; text-transform:none; margin-left:4px; font-size:11px; }
+    #mdl-win .d { color:#999; margin-top:2px; }
+    #mdl-win .w { color:#ff3b3b; font-weight:bold; margin-top:2px; }
+    #mdl-win .s { margin-top:3px; font-size:11px; font-weight:bold; }
+    #mdl-win .s.ok { color:#7CFC7C; } #mdl-win .s.err { color:#ff7070; } #mdl-win .s.warn { color:#FFE14D; } #mdl-win .s.off { color:#777; }
+    #mdl-win .gear { flex:none; width:30px; height:30px; border-radius:5px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      color:#bbb; background:rgba(255,255,255,.06); box-shadow:rgba(255,255,255,.15) 0 0 0 1px inset; }
+    #mdl-win .gear svg { width:16px; height:16px; }
+    #mdl-win .gear:hover { color:#fff; background:rgba(8,47,61,.8); }
+    #mdl-win .gear.on { color:#FFA500; box-shadow:rgba(255,165,0,.7) 0 0 0 1px inset; background:rgba(255,165,0,.12); }
+    #mdl-win .gear.none { opacity:.25; cursor:default; pointer-events:none; }
+    #mdl-win .set { margin:0 9px 9px 57px; padding:7px 9px; border-radius:5px; background:rgba(0,0,0,.45); box-shadow:rgba(255,165,0,.35) 0 0 0 1px inset; }
+    #mdl-win .set .row { display:flex; align-items:center; gap:6px; margin:4px 0 1px; }
     #mdl-win .set .row span { flex:1; color:#ddd; }
-    #mdl-win .set input[type=number] { width:64px; background:#111; color:#fff; border:1px solid #2a5566; border-radius:4px; padding:1px 4px; }
-    #mdl-win .set .hint { color:#999; font-size:11px; flex:0 0 auto; }
-    #mdl-win .n { color:#fff; font-weight:bold; }
-    #mdl-win .v { color:#888; font-weight:normal; }
-    #mdl-win .d { color:#bbb; margin-top:2px; }
-    #mdl-win .w { color:#ff4d4d; font-weight:bold; margin-top:2px; }
-    #mdl-win .s { margin-top:2px; font-size:11px; }
-    #mdl-win .s.ok { color:#7CFC7C; } #mdl-win .s.err { color:#ff7070; } #mdl-win .s.warn { color:#FFE14D; }
-    #mdl-win .f { margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,.12); color:#FFA500; }
-    #mdl-win .r { display:inline-block; margin-top:5px; padding:2px 8px; border-radius:5px; cursor:pointer;
-      background:#1f5f2a; color:#fff; }
+    #mdl-win .set input[type=number] { width:70px; height:22px; background:rgba(255,255,255,.05); color:#fff; border:0; border-radius:4px; padding:0 5px;
+      box-shadow:rgba(30,110,130,.9) 0 0 0 1px inset; outline:none; font:12px Arimo, Arial, sans-serif; }
+    #mdl-win .set input[type=checkbox] { width:15px; height:15px; accent-color:#3fbf3f; cursor:pointer; }
+    #mdl-win .set .unit { color:#999; font-size:11px; flex:0 0 auto; }
+    #mdl-win .set .hint { color:#888; font-size:11px; margin-bottom:3px; }
+    #mdl-win .empty { color:#777; text-align:center; padding:12px 0; }
+    #mdl-win .f { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 8px 8px; padding:7px 9px;
+      border-radius:5px; color:#FFA500; background:rgba(255,165,0,.1); box-shadow:rgba(255,165,0,.5) 0 0 0 1px inset; }
+    #mdl-win .r { flex:none; padding:3px 10px; border-radius:4px; cursor:pointer; color:#fff; font-weight:bold;
+      background:rgba(40,120,40,.8); box-shadow:rgba(124,252,124,.6) 0 0 0 1px inset; }
+    #mdl-win .r:hover { background:rgba(60,150,60,.9); }
+    #mdl-win .tip { flex:none; color:#666; font-size:10px; text-align:center; padding:0 8px 6px; }
   `;
 
-  let btn, win;
+  let btn, win, winDrag = null, winMoved = false;
 
   function build() {
     const L = document.querySelector('.game-layer');
@@ -383,6 +417,10 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         const inWin = win && win.contains(e.target), inBubble = bubble && bubble.contains(e.target);
         if (!inWin && !inBubble) return;
         e.stopPropagation();
+        if (t === 'pointerdown' && e.button === 0 && e.target.closest('[data-drag]') && !e.target.closest('[data-act]')) {
+          winDrag = { x: e.clientX, y: e.clientY, l: win.offsetLeft, t: win.offsetTop };
+          e.preventDefault();
+        }
         if (t !== 'click') return;
         const act = e.target.closest('[data-act]');
         if (!act) return;
@@ -390,12 +428,29 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         else if (act.dataset.act === 'reload') location.reload();
         else if (act.dataset.act === 'update') { doUpdate(); GM_setValue(UPD_SEEN_KEY, updateTo); showUpdate(); }
         else if (act.dataset.act === 'upd-close') { GM_setValue(UPD_SEEN_KEY, updateTo); showUpdate(); }
+        else if (act.dataset.act === 'toggle') {
+          const id = act.dataset.id;
+          enabled[id] = !enabled[id]; GM_setValue(ENABLED_KEY, enabled); changed = true; render();
+        }
         else if (act.dataset.act === 'gear') {
           const id = act.dataset.id;
           if (openSettings.has(id)) openSettings.delete(id); else openSettings.add(id);
           render();
         }
       }, true));
+    // przesuwanie okna za nagłówek (miejsce zapamiętane do końca sesji gry)
+    window.addEventListener('pointermove', e => {
+      if (!winDrag) return;
+      const p = win.parentElement.getBoundingClientRect();
+      const sc = win.getBoundingClientRect().width / win.offsetWidth || 1;
+      const l = winDrag.l + (e.clientX - winDrag.x) / sc, t = winDrag.t + (e.clientY - winDrag.y) / sc;
+      win.style.left = Math.round(Math.max(0, Math.min(l, p.width / sc - 60))) + 'px';
+      win.style.top = Math.round(Math.max(0, Math.min(t, p.height / sc - 30))) + 'px';
+      winMoved = true;
+    }, true);
+    const endDrag = () => { winDrag = null; };
+    window.addEventListener('pointerup', endDrag, true);
+    window.addEventListener('pointercancel', endDrag, true);
     render();
     return true;
   }
@@ -500,9 +555,10 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   }
 
   function toggleWin() {
-    if (win.style.display === 'block') { win.style.display = 'none'; return; }
-    win.style.display = 'block';
+    if (win.style.display === 'flex') { win.style.display = 'none'; return; }
+    win.style.display = 'flex';
     render();
+    if (winMoved) return; // okno przesunięte ręcznie – otwiera się tam, gdzie je zostawiono
     const a = anchor(), p = (win.offsetParent || win.parentElement).getBoundingClientRect();
     const b = a ? a.getBoundingClientRect() : { left: p.left + 8, top: p.top + 12, bottom: p.top + 36 };
     win.style.left = Math.max(4, Math.round(Math.min(b.left - p.left, p.width - win.offsetWidth - 4))) + 'px';
@@ -510,7 +566,6 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     const below = Math.round(b.bottom - p.top + 4), above = Math.round(b.top - p.top - win.offsetHeight - 4);
     win.style.top = Math.max(4, b.top > p.top + p.height / 2 ? above : below) + 'px';
   }
-
 
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -552,18 +607,45 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         pushSettings(a.id, meta); // działa od razu, bez odświeżania
       });
       r.appendChild(inp);
-      if (st.unit) r.appendChild(el('span', 'hint', st.unit));
+      if (st.unit) r.appendChild(el('span', 'unit', st.unit));
       box.appendChild(r);
       if (st.hint) box.appendChild(el('div', 'hint', st.hint));
     });
     return box;
   }
 
+  // ikonki dodatków (kolor = włączony/wyłączony); nieznany dodatek dostaje pierwszą literę nazwy
+  const ICONS = {
+    'e2-timer': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>',
+    'relog': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/><circle cx="20" cy="8" r="1.2" fill="currentColor"/><circle cx="4" cy="16" r="1.2" fill="currentColor"/></svg>',
+    'minutnik-ll': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4"/></svg>',
+    'skip-dialog': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5l9 7-9 7zM12 5l9 7-9 7z"/></svg>',
+    'tytani-pasek': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-4.5 4-3-7-3 7-4.5-4z"/><rect x="3" y="19.5" width="18" height="2" rx="1"/></svg>',
+  };
+  const GEAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1L11 21h4l.4-2.7a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+
+  let query = '';
+  function applyFilter() {
+    if (!win) return;
+    const q = query.trim().toLowerCase();
+    let shown = 0;
+    win.querySelectorAll('.card').forEach(c => {
+      const ok = !q || c.dataset.search.includes(q);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    const e = win.querySelector('.empty');
+    if (e) e.style.display = shown ? 'none' : '';
+  }
+
   function render() {
     if (!win) return;
+    const hadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('mdl-q');
+    const oldList = win.querySelector('.lst'), scroll = oldList ? oldList.scrollTop : 0;
     win.textContent = '';
-    const h = el('div', 'h');
-    h.appendChild(el('span', null, 'Dodatki'));
+    const h = el('div', 'hd');
+    h.dataset.drag = '1';
+    h.innerHTML = '<b>B</b>RACHIO · DODATKI';
     const x = el('span', 'x', '✕');
     x.dataset.act = 'close';
     h.appendChild(x);
@@ -579,48 +661,72 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
 
     const list = manifest ? (manifest.addons || []) :
       Object.keys(cache).filter(id => cache[id].meta).map(id => Object.assign({ id, version: cache[id].version }, cache[id].meta));
-    if (manifestError) win.appendChild(el('div', 's warn', 'Nie udało się pobrać listy z GitHuba (' + manifestError + '). Działają kopie zapasowe.'));
-    else if (!manifest) win.appendChild(el('div', 's warn', 'Wczytywanie listy…'));
+
+    // wyszukiwarka i liczba dodatków (jak w vaddonz)
+    const bar = el('div', 'bar');
+    const q = el('input', 'mdl-q');
+    q.type = 'text';
+    q.placeholder = 'Szukaj dodatku…';
+    q.value = query;
+    q.addEventListener('input', () => { query = q.value; applyFilter(); });
+    bar.appendChild(q);
+    const cnt = el('span', 'cnt', String(list.length));
+    cnt.title = 'Włączone: ' + list.filter(a => enabled[a.id]).length + ' z ' + list.length;
+    bar.appendChild(cnt);
+    win.appendChild(bar);
+
+    const lst = el('div', 'lst');
+    if (manifestError) lst.appendChild(el('div', 's warn', 'Nie udało się pobrać listy z GitHuba (' + manifestError + '). Działają kopie zapasowe.'));
+    else if (!manifest) lst.appendChild(el('div', 's warn', 'Wczytywanie listy…'));
 
     for (const a of list) {
-      const row = el('div', 'a');
+      const on = !!enabled[a.id];
+      const card = el('div', 'card' + (on ? ' on' : ''));
+      card.dataset.search = (a.name + ' ' + (a.description || '')).toLowerCase();
       const top = el('div', 'top');
-      const lab = el('label');
-      const cb = el('input');
-      cb.type = 'checkbox';
-      cb.checked = !!enabled[a.id];
-      cb.addEventListener('change', () => { enabled[a.id] = cb.checked; GM_setValue(ENABLED_KEY, enabled); changed = true; render(); });
-      const box = el('div');
-      const n = el('div', 'n', a.name + ' ');
+      const ico = el('div', 'ico');
+      ico.title = on ? 'Kliknij, żeby wyłączyć' : 'Kliknij, żeby włączyć';
+      if (ICONS[a.id]) ico.innerHTML = ICONS[a.id];
+      else { ico.textContent = String(a.name || '?').trim().charAt(0).toUpperCase(); ico.style.font = 'bold 18px Georgia, serif'; }
+      ico.dataset.act = 'toggle';
+      ico.dataset.id = a.id;
+      top.appendChild(ico);
+      const inf = el('div', 'inf');
+      const n = el('div', 'n', a.name);
       n.appendChild(el('span', 'v', 'v' + a.version));
-      box.appendChild(n);
-      if (a.description) box.appendChild(el('div', 'd', a.description));
-      if (a.warning) box.appendChild(el('div', 'w', a.warning));   // np. „Na własną odpowiedzialność” na czerwono
-      const s = status[a.id];
-      if (s) box.appendChild(el('div', 's ' + (s === 'działa' ? 'ok' : s === 'z zapasu' ? 'warn' : 'err'), s));
-      lab.appendChild(cb);
-      lab.appendChild(box);
-      top.appendChild(lab);
+      inf.appendChild(n);
+      if (a.description) inf.appendChild(el('div', 'd', a.description));
+      if (a.warning) inf.appendChild(el('div', 'w', a.warning));   // np. „Na własną odpowiedzialność” na czerwono
+      const st = status[a.id];
+      if (!on) inf.appendChild(el('div', 's off', 'wyłączony'));
+      else if (st) inf.appendChild(el('div', 's ' + (st === 'działa' ? 'ok' : st === 'z zapasu' ? 'warn' : 'err'), st));
+      else inf.appendChild(el('div', 's warn', 'włączony – zadziała po odświeżeniu'));
+      top.appendChild(inf);
       const settings = a.settings || [];
-      if (settings.length) {
-        const g = el('span', 'gear' + (openSettings.has(a.id) ? ' on' : ''), '⚙');
-        g.title = 'Ustawienia';
-        g.dataset.act = 'gear';
-        g.dataset.id = a.id;
-        top.appendChild(g);
-      }
-      row.appendChild(top);
-      if (settings.length && openSettings.has(a.id)) row.appendChild(settingsBox(a));
-      win.appendChild(row);
+      const g = el('div', 'gear' + (settings.length ? (openSettings.has(a.id) ? ' on' : '') : ' none'));
+      g.innerHTML = GEAR;
+      g.title = settings.length ? 'Ustawienia' : 'Brak ustawień';
+      g.dataset.act = 'gear';
+      g.dataset.id = a.id;
+      top.appendChild(g);
+      card.appendChild(top);
+      if (settings.length && openSettings.has(a.id)) card.appendChild(settingsBox(a));
+      lst.appendChild(card);
     }
+    lst.appendChild(el('div', 'empty', 'Brak dodatków pasujących do wyszukiwania'));
+    win.appendChild(lst);
     if (changed) {
-      const f = el('div', 'f', 'Zmiany zadziałają po odświeżeniu gry.');
-      const r = el('div', 'r', 'Odśwież grę');
+      const f = el('div', 'f');
+      f.appendChild(el('span', null, 'Zmiany zadziałają po odświeżeniu gry.'));
+      const r = el('span', 'r', 'Odśwież grę');
       r.dataset.act = 'reload';
-      f.appendChild(document.createElement('br'));
       f.appendChild(r);
       win.appendChild(f);
     }
+    win.appendChild(el('div', 'tip', 'Kliknij ikonkę, żeby włączyć lub wyłączyć dodatek · ⚙ – ustawienia'));
+    applyFilter();
+    lst.scrollTop = scroll;
+    if (hadFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   }
 
   loadAddons();
