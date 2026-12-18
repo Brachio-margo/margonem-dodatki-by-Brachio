@@ -108,7 +108,7 @@
           "hint": "0 = nie znika sam (zostaje do zamknięcia ✕ albo do respu tego E2)"
         }
       ],
-      "version": "1.13",
+      "version": "1.14",
       "file": "minutnik-ll.js"
     },
     {
