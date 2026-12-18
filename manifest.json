@@ -199,12 +199,33 @@
     },
     {
       "id": "trasa-minimapa",
-      "name": "Moja trasa na mapie podręcznej",
-      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe na tej mapie (każda mapa osobno). Po najechaniu na kropkę: pokaż/ukryj, kolor, usuń.",
+      "name": "Moja trasa na mapie",
+      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe w oknie gry (każda mapa osobno). Po najechaniu na kropkę: pokaż/ukryj, kolor, usuń.",
       "settings": [
         {
+          "key": "onGame",
+          "label": "Rysuj trasę w oknie gry",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "gameLineWidth",
+          "label": "Grubość linii w oknie gry",
+          "type": "number",
+          "default": 4,
+          "min": 1,
+          "max": 12,
+          "unit": "px"
+        },
+        {
+          "key": "onMini",
+          "label": "Rysuj trasę też na mapie podręcznej",
+          "type": "checkbox",
+          "default": false
+        },
+        {
           "key": "lineWidth",
-          "label": "Grubość linii",
+          "label": "Grubość linii na mapie podręcznej",
           "type": "number",
           "default": 2,
           "min": 1,
@@ -224,7 +245,7 @@
           "default": true
         }
       ],
-      "version": "1.0",
+      "version": "1.1",
       "file": "trasa-minimapa.js"
     }
   ],
