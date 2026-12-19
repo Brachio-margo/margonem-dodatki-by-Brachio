@@ -162,8 +162,8 @@
           "hint": "0 = tyle, ile się zmieści"
         }
       ],
-      "version": "1.7",
-      "file": "tytani-pasek.js"
+      "version": "1.8",
+      "file": "tytani-pasek-1.8.js"
     },
     {
       "id": "kalendarz-auto",
