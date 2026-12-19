@@ -309,6 +309,15 @@
       ],
       "version": "1.1",
       "file": "grupa-auto.js"
+    },
+    {
+      "id": "ulepszarka",
+      "name": "Ulepszarka",
+      "description": "Okienko ulepszania: przeciągnij przedmiot, w zębatce okienka wybierz rzadkości i typy przedmiotów do zużycia oraz bufor. Gdy w torbie uzbiera się tyle przedmiotów, sam je wrzuca do ulepszenia. Pokazuje tempo zbierania na godzinę. Legend nigdy nie zużywa.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [],
+      "version": "1.0",
+      "file": "ulepszarka.js"
     }
   ],
   "loader": "1.15"
