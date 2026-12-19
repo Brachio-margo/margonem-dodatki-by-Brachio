@@ -4,7 +4,7 @@
       "id": "e2-timer",
       "name": "Timer E2/herosów/tytanów na mapie",
       "description": "W prawym górnym rogu mapy pokazuje z Lootloga, kiedy respi się E2, heros albo tytan z tej mapy.",
-      "version": "1.6",
+      "version": "1.7",
       "file": "e2-timer.js"
     },
     {
