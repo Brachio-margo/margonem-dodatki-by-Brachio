@@ -1,0 +1,324 @@
+{
+  "addons": [
+    {
+      "id": "e2-timer",
+      "name": "Timer E2/herosów/tytanów na mapie",
+      "description": "W prawym górnym rogu mapy pokazuje z Lootloga, kiedy respi się E2, heros albo tytan z tej mapy.",
+      "version": "1.7",
+      "file": "e2-timer.js"
+    },
+    {
+      "id": "relog",
+      "name": "Szybki relog (także zastępca)",
+      "description": "Przelogowanie na postacie z gry, również na konto zastępcy, z zakładką w oknie przelogowania.",
+      "runAt": "start",
+      "frames": true,
+      "mainSite": true,
+      "gm": true,
+      "connect": [
+        "www.margonem.pl"
+      ],
+      "version": "6.6.1",
+      "file": "relog-6.6.1.js"
+    },
+    {
+      "id": "minutnik-ll",
+      "name": "Minutnik + Lootlog",
+      "description": "Liczba graczy z klanu przy timerach Minutnika, komunikat o respie E2 z przyciskiem przelogowania i automatyczne dodawanie timera E2 z Lootloga.",
+      "settings": [
+        {
+          "key": "leadSec",
+          "label": "Komunikat o respie wcześniej o",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 3600,
+          "unit": "s",
+          "hint": "np. 10 = komunikat 10 s przed początkiem okna respu (0 = dokładnie na początku)"
+        },
+        {
+          "key": "toastHideSec",
+          "label": "Komunikat o respie E2 znika po",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "0 = nie znika sam (zostaje do zabicia E2 albo zamknięcia ✕)"
+        },
+        {
+          "key": "killedHideSec",
+          "label": "Napis „ZBITY” znika po",
+          "type": "number",
+          "default": 60,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "0 = zostaje do zamknięcia ✕"
+        },
+        {
+          "key": "ownCharHideSec",
+          "label": "Gdy jesteś na tej postaci, komunikat znika po",
+          "type": "number",
+          "default": 5,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "dotyczy komunikatu o E2 z postaci, na której właśnie grasz (0 = jak inne komunikaty)"
+        },
+        {
+          "key": "toastOffsetY",
+          "label": "Komunikaty niżej o",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 600,
+          "unit": "px",
+          "hint": "gdy motyw gry zasłania górę mapy (zwykle wystarczy 30–40)"
+        },
+        {
+          "key": "toastLeft",
+          "label": "Komunikaty w lewym górnym rogu mapy",
+          "type": "checkbox",
+          "default": false,
+          "hint": "wyłączone = na środku u góry mapy"
+        },
+        {
+          "key": "panelMode",
+          "label": "Komunikaty w osobnym oknie (jak Minutnik)",
+          "type": "checkbox",
+          "default": false,
+          "hint": "okno można przesuwać za nagłówek i wydłużać/poszerzać za prawy dolny róg; ✕ chowa je do następnego komunikatu"
+        },
+        {
+          "key": "nextHint",
+          "label": "Gdy nic nie respi, pokaż następny E2",
+          "type": "checkbox",
+          "default": false,
+          "hint": "komunikat „Następny: [E2] …” z czasem do respu i przyciskiem przelogowania (E2 z Minutnika)"
+        },
+        {
+          "key": "nextHideSec",
+          "label": "Komunikat „Następny” znika po",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "0 = nie znika sam (zostaje do zamknięcia ✕ albo do respu tego E2)"
+        },
+        {
+          "key": "respSound",
+          "label": "Dźwięk, gdy E2 zaczyna respić",
+          "type": "checkbox",
+          "default": true,
+          "hint": "krótki dzwonek przy nowym komunikacie „zaczyna respa” (bez dźwięku przy „ZBITY” i „Następny”)"
+        },
+        {
+          "key": "soundVolume",
+          "label": "Głośność dźwięku",
+          "type": "number",
+          "default": 60,
+          "min": 0,
+          "max": 100,
+          "unit": "%"
+        }
+      ],
+      "version": "1.17",
+      "file": "minutnik-ll.js"
+    },
+    {
+      "id": "skip-dialog",
+      "name": "Skip dialogów spacją",
+      "description": "Spacja przewija dialogi („Dalej”, opcja questowa), idzie za strzałką questa i zaczyna rozmowę z podświetlonym NPC.",
+      "warning": "Na własną odpowiedzialność",
+      "version": "2.4.2",
+      "file": "skip-dialog.js"
+    },
+    {
+      "id": "tytani-pasek",
+      "name": "Główki tytanów na górnym pasku",
+      "description": "Na górnym pasku gry pokazuje główki tytanów z Lootloga z czasem do respu (żółty – czekamy, pomarańczowy – trwa okno respu). Najedź na główkę, żeby zobaczyć nazwę i godziny.",
+      "settings": [
+        {
+          "key": "showHeroes",
+          "label": "Pokazuj też herosów",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "leftSide",
+          "label": "Po lewej stronie paska",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "maxCount",
+          "label": "Najwięcej główek",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 30,
+          "hint": "0 = tyle, ile się zmieści"
+        }
+      ],
+      "version": "1.8",
+      "file": "tytani-pasek-1.8.js"
+    },
+    {
+      "id": "kalendarz-auto",
+      "name": "Kalendarz – automatyczny odbiór prezentu",
+      "description": "Raz dziennie na każdej postaci sam otwiera dzisiejsze okienko w kalendarzu nagród (np. adwentowym) i odbiera prezent. Zaległych (płatnych) i przyszłych dni nigdy nie otwiera.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat po odebraniu prezentu",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.2",
+      "file": "kalendarz-auto.js"
+    },
+    {
+      "id": "blogoslawienstwo-auto",
+      "name": "Automatyczne błogosławieństwo",
+      "description": "Pole obok plecaka: przeciągnij tam błogosławieństwo z torby. Gdy obecne się skończy, dodatek sam założy to z pola (a gdy go zabraknie – drugie takie samo z torby).",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat po założeniu błogosławieństwa",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.5",
+      "file": "blogoslawienstwo-auto.js"
+    },
+    {
+      "id": "trasa-minimapa",
+      "name": "Moja trasa na mapie",
+      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe w oknie gry (każda mapa osobno). Po najechaniu na kropkę: pokaż/ukryj, kolor, usuń.",
+      "settings": [
+        {
+          "key": "onGame",
+          "label": "Rysuj trasę w oknie gry",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "gameLineWidth",
+          "label": "Grubość linii w oknie gry",
+          "type": "number",
+          "default": 4,
+          "min": 1,
+          "max": 12,
+          "unit": "px"
+        },
+        {
+          "key": "onMini",
+          "label": "Rysuj trasę też na mapie podręcznej",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "lineWidth",
+          "label": "Grubość linii na mapie podręcznej",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 6,
+          "unit": "px"
+        },
+        {
+          "key": "arrows",
+          "label": "Strzałki kierunku na trasie",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "showRoute",
+          "label": "Pokazuj trasę",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.2",
+      "file": "trasa-minimapa.js"
+    },
+    {
+      "id": "legendy-zrodlo",
+      "light": true,
+      "name": "Skąd wypada legenda",
+      "description": "W dymku legendarnego przedmiotu, pod zielonym napisem o pokonanym potworze, dopisuje: „Wypada z …” – nazwa, typ (E2, heros, kolos, tytan, też eventowe), poziom i mapa; przy wycofanych – skąd wypadały dawniej. Dane: MargoLab.",
+      "settings": [
+        {
+          "key": "showMap",
+          "label": "Pokazuj też mapę potwora",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.1",
+      "file": "legendy-zrodlo.js"
+    },
+    {
+      "id": "grupa-auto",
+      "name": "Automatyczne zapraszanie do grupy",
+      "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "friends",
+          "label": "Zapraszaj przyjaciół",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "clan",
+          "label": "Zapraszaj klanowiczów",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "minSec",
+          "label": "Ponawiaj najwcześniej po",
+          "type": "number",
+          "default": 20,
+          "min": 5,
+          "max": 600,
+          "unit": "s"
+        },
+        {
+          "key": "maxSec",
+          "label": "Ponawiaj najpóźniej po",
+          "type": "number",
+          "default": 30,
+          "min": 5,
+          "max": 600,
+          "unit": "s"
+        },
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat o wysłanym zaproszeniu",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "version": "1.1",
+      "file": "grupa-auto.js"
+    },
+    {
+      "id": "ulepszarka",
+      "name": "Ulepszarka",
+      "description": "Okienko ulepszania: przeciągnij przedmiot, w zębatce okienka wybierz rzadkości i typy przedmiotów do zużycia oraz bufor. Gdy w torbie uzbiera się tyle przedmiotów, sam je wrzuca do ulepszenia. Pokazuje tempo zbierania na godzinę. Legend nigdy nie zużywa.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [],
+      "version": "1.16",
+      "file": "ulepszarka-1.16.js"
+    }
+  ],
+  "loader": "1.16"
+}
