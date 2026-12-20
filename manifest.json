@@ -267,7 +267,7 @@
     {
       "id": "grupa-auto",
       "name": "Automatyczne zapraszanie do grupy",
-      "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą.",
+      "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą. Włącznik ON/OFF jest w lewym górnym rogu pola gry.",
       "warning": "Na własną odpowiedzialność",
       "settings": [
         {
@@ -307,8 +307,8 @@
           "default": true
         }
       ],
-      "version": "1.1",
-      "file": "grupa-auto.js"
+      "version": "1.2",
+      "file": "grupa-auto-1.2.js"
     },
     {
       "id": "ulepszarka",
