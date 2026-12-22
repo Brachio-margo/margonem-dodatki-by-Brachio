@@ -280,7 +280,7 @@
       "id": "legendy-e2",
       "light": true,
       "name": "Legendy z E2",
-      "description": "Najedź na E2 na mapie – w dymku potwora zobaczysz legendy, które z niego wypadają, z obrazkiem, profesjami i czerwonym skrótem bonusu: CBK – cios bardzo krytyczny, KO – krytyczna osłona, OR – ostatni ratunek, DA – dotyk anioła, FO – fasada opieki, PO – płomienne oczyszczenie, KU – krwawa udręka, PS – przeszywająca skuteczność, OŚ – oślepienie, a klątwa pełnym słowem. W zębatce włączysz to samo dla herosów, elit III, kolosów i tytanów – ich obrazki dodatek poznaje z gry, gdy zobaczysz daną legendę. Dane: MargoLab, MargoWorld.",
+      "description": "Najedź na E2 na mapie – w dymku potwora zobaczysz legendy, które z niego wypadają, z obrazkiem, profesjami i czerwonym skrótem bonusu: CBK – cios bardzo krytyczny, KO – krytyczna osłona, OR – ostatni ratunek, DA – dotyk anioła, FO – fasada opieki, PO – płomienne oczyszczenie, KU – krwawa udręka, PS – przeszywająca skuteczność, OŚ – oślepienie, KL – klątwa. W zębatce włączysz to samo dla herosów, elit III, kolosów i tytanów – ich obrazki dodatek poznaje z gry, gdy zobaczysz daną legendę. Dane: MargoLab, MargoWorld.",
       "settings": [
         {
           "key": "others",
@@ -289,8 +289,8 @@
           "default": false
         }
       ],
-      "version": "1.5",
-      "file": "legendy-e2-1.5.js"
+      "version": "1.6",
+      "file": "legendy-e2-1.6.js"
     },
     {
       "id": "grupa-auto",
