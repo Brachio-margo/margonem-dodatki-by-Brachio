@@ -130,10 +130,10 @@
     {
       "id": "skip-dialog",
       "name": "Skip dialogów spacją",
-      "description": "Spacja przewija dialogi („Dalej”, opcja questowa), idzie za strzałką questa i zaczyna rozmowę z podświetlonym NPC. Gdy nie ma nic z tego, podchodzi do najbliższego moba z fioletową czaszką (sama nie atakuje).",
+      "description": "Spacja przewija dialogi („Dalej”, opcja questowa), podchodzi do najbliższego moba z fioletową czaszką (sama nie atakuje), a gdy takich nie ma – idzie za strzałką questa i zaczyna rozmowę z podświetlonym NPC.",
       "warning": "Na własną odpowiedzialność",
-      "version": "2.5",
-      "file": "skip-dialog-2.5.js"
+      "version": "2.6",
+      "file": "skip-dialog-2.6.js"
     },
     {
       "id": "tytani-pasek",
