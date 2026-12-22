@@ -302,11 +302,11 @@
     {
       "id": "niszczarka",
       "name": "Niszczarka neutralnych",
-      "description": "Okienko z listą zwykłych i unikatowych przedmiotów neutralnych z torby. Odznacz, co ma zostać, albo kliknij „chroń”, żeby dana rzecz nigdy nie trafiała na listę. Niszczy dopiero po potwierdzeniu, po jednym przedmiocie. Nigdy nie rusza heroicznych, legendarnych, questowych ani przedmiotów innego typu.",
+      "description": "Okienko z listą zwykłych i unikatowych przedmiotów neutralnych z torby. Odznacz, co ma zostać, albo kliknij „chroń”, żeby dana rzecz nigdy nie trafiała na listę. Niszczy dopiero po potwierdzeniu, po jednym przedmiocie co 5 sekund. Nigdy nie rusza heroicznych, legendarnych, questowych ani przedmiotów innego typu.",
       "warning": "Zniszczonych przedmiotów nie da się odzyskać",
       "settings": [],
-      "version": "1.0",
-      "file": "niszczarka-1.0.js"
+      "version": "1.1",
+      "file": "niszczarka-1.1.js"
     },
     {
       "id": "grupa-auto",
