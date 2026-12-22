@@ -300,6 +300,15 @@
       "file": "licznik-e2-1.0.js"
     },
     {
+      "id": "niszczarka",
+      "name": "Niszczarka neutralnych",
+      "description": "Okienko z listą zwykłych i unikatowych przedmiotów neutralnych z torby. Odznacz, co ma zostać, albo kliknij „chroń”, żeby dana rzecz nigdy nie trafiała na listę. Niszczy dopiero po potwierdzeniu, po jednym przedmiocie. Nigdy nie rusza heroicznych, legendarnych, questowych ani przedmiotów innego typu.",
+      "warning": "Zniszczonych przedmiotów nie da się odzyskać",
+      "settings": [],
+      "version": "1.0",
+      "file": "niszczarka-1.0.js"
+    },
+    {
       "id": "grupa-auto",
       "name": "Automatyczne zapraszanie do grupy",
       "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą. Kto wyjdzie z grupy, nie dostaje zaproszenia przez 30 s. Włącznik ON/OFF jest w lewym górnym rogu pola gry, prawy przycisk na nim otwiera ustawienia z listą „Nie zapraszaj”.",
