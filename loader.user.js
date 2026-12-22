@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.16
+// @version      1.17
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -197,7 +197,8 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
 
   function metaOf(a) {
     return { name: a.name, description: a.description, warning: a.warning, runAt: a.runAt || 'idle', frames: !!a.frames,
-      mainSite: !!a.mainSite, gm: !!a.gm, connect: a.connect || [], settings: a.settings || [] };
+      mainSite: !!a.mainSite, gm: !!a.gm, connect: a.connect || [], settings: a.settings || [],
+      group: a.group, short: a.short, icon: a.icon };
   }
 
   async function loadAddons() {
@@ -311,67 +312,67 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     #mdl-upd .u, #mdl-win .upd .u { cursor:pointer; padding:1px 8px; border-radius:4px; background:#c62828; color:#fff; font-weight:bold; }
     #mdl-upd .u:hover, #mdl-win .upd .u:hover { background:#e53935; }
     #mdl-upd .x { cursor:pointer; color:#bbb; }
-    #mdl-win { position:absolute; z-index:2001; pointer-events:auto; width:360px; max-width:calc(100% - 8px); max-height:72%;
-      flex-direction:column; box-sizing:border-box; background:rgba(0,0,0,.86); border-radius:7px;
-      box-shadow:rgb(8,47,61) 0 0 0 1px, rgb(8,47,61) 0 0 6px 2px, 0 6px 18px rgba(0,0,0,.6);
-      color:#ddd; font:11px/1.3 Arimo, Calibri, Segoe, "Segoe UI", Arial, sans-serif; text-shadow:1px 1px 1px #000; display:none; }
+    #mdl-win { position:absolute; z-index:2001; pointer-events:auto; width:640px; max-width:calc(100% - 8px); height:570px; max-height:calc(100% - 16px);
+      flex-direction:column; box-sizing:border-box; background:#0a1013; border-radius:9px; overflow:hidden;
+      box-shadow:#0f3f50 0 0 0 1px, 0 8px 24px rgba(0,0,0,.6);
+      color:#dfe6ea; font:12.5px/1.35 Arimo, Calibri, Segoe, "Segoe UI", Arial, sans-serif; text-align:left; display:none; }
     #mdl-win * { box-sizing:border-box; }
-    #mdl-win .hd { position:relative; flex:none; height:26px; cursor:move; user-select:none; text-align:center;
-      font:700 10px/26px "Trajan Pro", Georgia, serif; letter-spacing:1px; color:#fff;
-      border-bottom:1px solid rgba(8,47,61,.9); background:linear-gradient(rgba(8,47,61,.55), rgba(8,47,61,.15)); border-radius:7px 7px 0 0; }
+    #mdl-win .hd { flex:none; display:flex; align-items:center; gap:12px; height:32px; padding:0 12px; cursor:move; user-select:none;
+      background:#0c222b; border-bottom:1px solid #0f3f50; }
+    #mdl-win .hd .ti { flex:1; font:700 11.5px/1 "Trajan Pro", Cinzel, Georgia, serif; letter-spacing:1.2px; color:#fff; white-space:nowrap; }
     #mdl-win .hd b { color:#f0c75e; }
-    #mdl-win .hd .x { position:absolute; right:9px; top:0; cursor:pointer; color:#aaa; font:14px/26px Arial, sans-serif; }
+    #mdl-win .hd .cnt { color:#9fb6c0; font-size:11.5px; white-space:nowrap; }
+    #mdl-win .hd .x { cursor:pointer; color:#b9c8cf; font:15px/32px Arial, sans-serif; padding:0 2px; }
     #mdl-win .hd .x:hover { color:#fff; }
-    #mdl-win .bar { flex:none; display:flex; gap:5px; padding:6px 7px; }
-    #mdl-win .bar input { flex:1; min-width:0; height:24px; padding:0 8px; color:#fff; font:11px Arimo, Arial, sans-serif; text-align:center;
-      background:rgba(255,255,255,.04); border:0; border-radius:5px; outline:none; box-shadow:rgba(8,47,61,.9) 0 0 0 1px inset; }
-    #mdl-win .bar input:focus { box-shadow:rgb(30,110,130) 0 0 0 1px inset, rgba(30,110,130,.5) 0 0 6px; }
-    #mdl-win .bar input::placeholder { color:#777; }
-    #mdl-win .cnt { flex:none; min-width:24px; height:24px; padding:0 5px; border-radius:5px; text-align:center; font:bold 11px/24px Arimo, Arial, sans-serif;
-      color:#5ec8ff; background:rgba(8,47,61,.6); box-shadow:rgba(30,110,130,.8) 0 0 0 1px inset; }
-    #mdl-win .lst { flex:1; overflow-y:auto; padding:0 7px 7px; display:flex; flex-direction:column; gap:5px;
-      scrollbar-width:thin; scrollbar-color:rgb(30,110,130) rgba(255,255,255,.04); }
-    #mdl-win .lst::-webkit-scrollbar { width:7px; } #mdl-win .lst::-webkit-scrollbar-thumb { background:rgb(30,110,130); border-radius:4px; }
-    #mdl-win .upd { flex:none; display:flex; justify-content:space-between; align-items:center; gap:8px; margin:6px 7px 0; padding:5px 8px;
-      border-radius:5px; background:rgba(198,40,40,.22); box-shadow:rgba(255,59,59,.6) 0 0 0 1px inset; color:#ff8a80; font-weight:bold; }
-    #mdl-win .card { border-radius:5px; background:rgba(255,255,255,.035); box-shadow:rgba(8,47,61,.9) 0 0 0 1px inset; transition:background .15s; }
-    #mdl-win .card:hover { background:rgba(255,255,255,.06); }
-    #mdl-win .card.on { box-shadow:rgba(94,200,255,.3) 0 0 0 1px inset; }
-    #mdl-win .card .top { display:flex; align-items:center; gap:8px; padding:6px 7px; }
-    #mdl-win .ico { flex:none; width:30px; height:30px; border-radius:5px; cursor:pointer; display:flex; align-items:center; justify-content:center;
-      color:#666; background:rgba(255,255,255,.05); box-shadow:rgba(255,255,255,.12) 0 0 0 1px inset; transition:all .15s; }
-    #mdl-win .ico svg { width:17px; height:17px; }
-    #mdl-win .ico:hover { color:#aaa; box-shadow:rgba(255,255,255,.3) 0 0 0 1px inset; }
-    #mdl-win .card.on .ico { color:#5ec8ff; background:rgba(30,110,170,.35); box-shadow:rgba(94,200,255,.75) 0 0 0 1px inset, 0 0 8px rgba(94,200,255,.35); }
-    #mdl-win .inf { flex:1; min-width:0; }
-    #mdl-win .n { color:#fff; font-weight:bold; text-transform:uppercase; letter-spacing:.3px; }
-    #mdl-win .card:not(.on) .n { color:#bbb; }
-    #mdl-win .v { color:#777; font-weight:normal; text-transform:none; margin-left:4px; font-size:10px; }
-    #mdl-win .d { color:#999; margin-top:1px; }
-    #mdl-win .w { color:#ff3b3b; font-weight:bold; margin-top:2px; }
-    #mdl-win .s { margin-top:2px; font-size:10px; font-weight:bold; }
-    #mdl-win .s.ok { color:#5ec8ff; } #mdl-win .s.err { color:#ff7070; } #mdl-win .s.warn { color:#FFE14D; } #mdl-win .s.off { color:#777; }
-    #mdl-win .gear { flex:none; width:24px; height:24px; border-radius:5px; cursor:pointer; display:flex; align-items:center; justify-content:center;
-      color:#bbb; background:rgba(255,255,255,.06); box-shadow:rgba(255,255,255,.15) 0 0 0 1px inset; }
-    #mdl-win .gear svg { width:13px; height:13px; }
-    #mdl-win .gear:hover { color:#fff; background:rgba(8,47,61,.8); }
-    #mdl-win .gear.on { color:#5ec8ff; box-shadow:rgba(94,200,255,.75) 0 0 0 1px inset; background:rgba(30,110,170,.3); }
-    #mdl-win .gear.none { opacity:.25; cursor:default; pointer-events:none; }
-    #mdl-win .set { margin:0 7px 7px 45px; padding:5px 8px; border-radius:5px; background:rgba(0,0,0,.45); box-shadow:rgba(94,200,255,.35) 0 0 0 1px inset; }
-    #mdl-win .set .row { display:flex; align-items:center; gap:6px; margin:4px 0 1px; }
-    #mdl-win .set .row span { flex:1; color:#ddd; }
-    #mdl-win .set input[type=number] { width:60px; height:20px; background:rgba(255,255,255,.05); color:#fff; border:0; border-radius:4px; padding:0 5px;
-      box-shadow:rgba(30,110,130,.9) 0 0 0 1px inset; outline:none; font:11px Arimo, Arial, sans-serif; }
-    #mdl-win .set input[type=checkbox] { width:13px; height:13px; accent-color:#2f8fd0; cursor:pointer; }
-    #mdl-win .set .unit { color:#999; font-size:10px; flex:0 0 auto; }
-    #mdl-win .set .hint { color:#888; font-size:10px; margin-bottom:3px; }
-    #mdl-win .empty { color:#777; text-align:center; padding:12px 0; }
-    #mdl-win .f { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 7px 7px; padding:5px 8px;
-      border-radius:5px; color:#FFA500; background:rgba(255,165,0,.1); box-shadow:rgba(255,165,0,.5) 0 0 0 1px inset; }
-    #mdl-win .r { flex:none; padding:3px 10px; border-radius:4px; cursor:pointer; color:#fff; font-weight:bold;
-      background:rgba(30,110,170,.8); box-shadow:rgba(94,200,255,.6) 0 0 0 1px inset; }
-    #mdl-win .r:hover { background:rgba(40,140,210,.9); }
-    #mdl-win .tip { flex:none; color:#666; font-size:9px; text-align:center; padding:0 7px 5px; }
+    #mdl-win .upd { flex:none; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 12px; background:#3a1214; color:#ff9d92; font-weight:bold; }
+    #mdl-win .cols { flex:1; min-height:0; display:flex; }
+    #mdl-win .left { flex:none; width:284px; display:flex; flex-direction:column; min-height:0; background:#0d161a; border-right:1px solid #17323d; }
+    #mdl-win .mdl-q { flex:none; height:26px; margin:9px 12px 3px; padding:0 9px; color:#fff; font:12px Arimo, Arial, sans-serif; background:#0a1013;
+      border:1px solid #1a4657; border-radius:6px; outline:none; }
+    #mdl-win .mdl-q:focus { border-color:#2f8fd0; }
+    #mdl-win .mdl-q::placeholder { color:#8ba3ad; }
+    #mdl-win .lst, #mdl-win .det { overflow-y:auto; scrollbar-width:thin; scrollbar-color:#1e5f78 transparent; }
+    #mdl-win .lst { flex:1; min-height:0; padding-bottom:8px; }
+    #mdl-win .gr { padding:9px 12px 3px; font-size:11px; font-weight:bold; color:#f0c75e; }
+    #mdl-win .it { display:flex; align-items:center; gap:9px; height:29px; padding:0 12px; cursor:pointer; color:#a3b5bd; }
+    #mdl-win .it:hover { background:rgba(94,200,255,.08); }
+    #mdl-win .it.sel { background:#16384a; }
+    #mdl-win .it.on { color:#fff; }
+    #mdl-win .ic { flex:none; width:17px; height:17px; display:flex; align-items:center; justify-content:center; color:#7f949d; font:bold 13px Georgia, serif; }
+    #mdl-win .it.on .ic { color:#5ec8ff; }
+    #mdl-win .ic svg, #mdl-win .big svg { width:100%; height:100%; }
+    #mdl-win .nm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #mdl-win .bad { flex:none; width:7px; height:7px; border-radius:50%; background:#ff7070; } #mdl-win .bad.warn { background:#ffd84d; }
+    #mdl-win .sw { flex:none; position:relative; width:32px; height:18px; border-radius:9px; cursor:pointer; background:#3b4a51; transition:background .15s; }
+    #mdl-win .sw::after { content:""; position:absolute; left:2px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:left .15s; }
+    #mdl-win .sw.on { background:#2f8fd0; } #mdl-win .sw.on::after { left:16px; }
+    #mdl-win .sw:hover { box-shadow:0 0 0 2px rgba(94,200,255,.35); }
+    #mdl-win .det { flex:1; min-width:0; padding:18px 20px; display:flex; flex-direction:column; gap:13px; }
+    #mdl-win .det > * { flex:none; }
+    #mdl-win .top { display:flex; align-items:center; gap:13px; }
+    #mdl-win .big { flex:none; width:46px; height:46px; padding:11px; border-radius:9px; background:#11303d; color:#5ec8ff; display:flex; align-items:center; justify-content:center; font:bold 22px Georgia, serif; }
+    #mdl-win .n { font-size:15.5px; line-height:1.25; font-weight:bold; color:#fff; }
+    #mdl-win .s { margin-top:3px; font-size:11.5px; color:#a3b5bd; }
+    #mdl-win .s.ok { color:#5ec8ff; } #mdl-win .s.err { color:#ff8d80; } #mdl-win .s.warn { color:#ffd84d; }
+    #mdl-win .d { line-height:1.5; color:#c3d0d6; }
+    #mdl-win .w { color:#ff8d80; }
+    #mdl-win .set { padding:11px 13px 12px; border-radius:8px; background:#0f1d23; display:flex; flex-direction:column; gap:8px; }
+    #mdl-win .set .h { font-size:12px; font-weight:bold; color:#f0c75e; }
+    #mdl-win .set label { display:flex; align-items:center; gap:8px; color:#e6eef1; cursor:pointer; }
+    #mdl-win .set label span { flex:1; min-width:0; }
+    #mdl-win .set input[type=checkbox] { flex:none; width:14px; height:14px; margin:0; accent-color:#2f8fd0; cursor:pointer; }
+    #mdl-win .set input[type=number] { flex:none; width:64px; height:23px; background:#0a1013; color:#fff; border:1px solid #1a4657; border-radius:5px; padding:0 5px; outline:none; font:12px Arimo, Arial, sans-serif; }
+    #mdl-win .set input[type=number]:focus { border-color:#2f8fd0; }
+    #mdl-win .set .unit { flex:none; width:16px; color:#9fb6c0; font-size:11.5px; }
+    #mdl-win .set .hint { margin-top:-5px; color:#8ba3ad; font-size:11px; }
+    #mdl-win .mut { color:#8ba3ad; } #mdl-win .empty, #mdl-win .note { color:#9fb6c0; padding:10px 12px; } #mdl-win .note { color:#ffd84d; }
+    #mdl-win .f { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 12px; color:#ffd84d; background:#2e2608; }
+    #mdl-win .r { flex:none; padding:5px 12px; border-radius:6px; cursor:pointer; color:#fff; font-weight:bold; background:#1f6fa6; }
+    #mdl-win .r:hover { background:#2a86c4; }
+    /* wąski ekran (telefon): lista na górze, szczegóły pod nią */
+    #mdl-win.nar .cols { flex-direction:column; }
+    #mdl-win.nar .left { width:auto; flex:1 1 55%; border-right:0; border-bottom:1px solid #17323d; }
+    #mdl-win.nar .det { flex:1 1 45%; padding:12px; gap:9px; }
   `;
 
   let btn, win, winDrag = null, winMoved = false;
@@ -454,13 +455,9 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         else if (act.dataset.act === 'upd-close') { GM_setValue(UPD_SEEN_KEY, updateTo); showUpdate(); }
         else if (act.dataset.act === 'toggle') {
           const id = act.dataset.id;
-          enabled[id] = !enabled[id]; GM_setValue(ENABLED_KEY, enabled); changed = true; render();
+          enabled[id] = !enabled[id]; GM_setValue(ENABLED_KEY, enabled); changed = true; selected = id; render();
         }
-        else if (act.dataset.act === 'gear') {
-          const id = act.dataset.id;
-          if (openSettings.has(id)) openSettings.delete(id); else openSettings.add(id);
-          render();
-        }
+        else if (act.dataset.act === 'pick') { if (selected !== act.dataset.id) detScroll = 0; selected = act.dataset.id; render(); }
       }, true));
     // przesuwanie okna za nagłówek (miejsce zapamiętane do końca sesji gry)
     window.addEventListener('pointermove', e => {
@@ -588,7 +585,8 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     win.style.left = Math.max(4, Math.round(Math.min(b.left - p.left, p.width - win.offsetWidth - 4))) + 'px';
     // kafelek w dolnej części ekranu – okno otwiera się nad nim
     const below = Math.round(b.bottom - p.top + 4), above = Math.round(b.top - p.top - win.offsetHeight - 4);
-    win.style.top = Math.max(4, b.top > p.top + p.height / 2 ? above : below) + 'px';
+    const top = b.top > p.top + p.height / 2 ? above : below;
+    win.style.top = Math.max(4, Math.min(top, Math.round(p.height - win.offsetHeight - 4))) + 'px'; // zawsze całe w polu gry
   }
 
   function el(tag, cls, text) {
@@ -598,25 +596,30 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     return e;
   }
 
-  const openSettings = new Set();
+  let selected = null, detScroll = 0;                             // dodatek pokazany po prawej
 
   function settingsBox(a) {
     const meta = metaOf(a);
     const cur = settingsFor(a.id, meta);
     const box = el('div', 'set');
+    box.appendChild(el('div', 'h', 'Ustawienia'));
     meta.settings.forEach(st => {
-      const r = el('div', 'row');
-      r.appendChild(el('span', null, st.label || st.key));
+      const r = el('label');
       const inp = el('input');
       if (st.type === 'checkbox') {
         inp.type = 'checkbox';
         inp.checked = !!cur[st.key];
+        r.appendChild(inp);
+        r.appendChild(el('span', null, st.label || st.key));
       } else {
         inp.type = 'number';
         if (st.min != null) inp.min = st.min;
         if (st.max != null) inp.max = st.max;
         inp.step = st.step || 1;
         inp.value = cur[st.key] != null ? cur[st.key] : '';
+        r.appendChild(el('span', null, st.label || st.key));
+        r.appendChild(inp);
+        r.appendChild(el('em', 'unit', st.unit || '')).style.fontStyle = 'normal';
       }
       inp.addEventListener('change', () => {
         let v = st.type === 'checkbox' ? inp.checked : Number(inp.value);
@@ -630,33 +633,46 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         GM_setValue(SETTINGS_KEY, userSettings);
         pushSettings(a.id, meta); // działa od razu, bez odświeżania
       });
-      r.appendChild(inp);
-      if (st.unit) r.appendChild(el('span', 'unit', st.unit));
       box.appendChild(r);
       if (st.hint) box.appendChild(el('div', 'hint', st.hint));
     });
     return box;
   }
 
-  // ikonki dodatków (kolor = włączony/wyłączony); nieznany dodatek dostaje pierwszą literę nazwy
-  const ICONS = {
-    'e2-timer': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>',
-    'relog': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/><circle cx="20" cy="8" r="1.2" fill="currentColor"/><circle cx="4" cy="16" r="1.2" fill="currentColor"/></svg>',
-    'minutnik-ll': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4"/></svg>',
-    'skip-dialog': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5l9 7-9 7zM12 5l9 7-9 7z"/></svg>',
-    'tytani-pasek': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.5-10-4.5 4-3-7-3 7-4.5-4z"/><rect x="3" y="19.5" width="18" height="2" rx="1"/></svg>',
-  };
-  const GEAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1L11 21h4l.4-2.7a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+  // Ikona i grupa przychodzą z listy na GitHubie, więc nowe dodatki nie wymagają aktualizacji loadera.
+  // Ikona to sam kształt (ścieżka SVG); bez niej dodatek dostaje pierwszą literę nazwy.
+  const GROUPS = ['E2 i łupy', 'Postać i mapa', 'Przedmioty'], OTHER = 'Inne';
+  function putIcon(box, a) {
+    if (typeof a.icon === 'string' && /^[MmLlHhVvCcSsQqTtAaZz0-9\s.,-]{3,600}$/.test(a.icon)) {
+      const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+      Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }).forEach(([k, v]) => svg.setAttribute(k, v));
+      path.setAttribute('d', a.icon);
+      svg.appendChild(path);
+      box.appendChild(svg);
+    } else box.textContent = String(a.name || '?').trim().charAt(0).toUpperCase();
+    return box;
+  }
+  function stateOf(a) {
+    const st = status[a.id];
+    if (!enabled[a.id]) return st && !/^błąd/.test(st) ? ['wyłączy się po odświeżeniu', 'warn'] : ['wyłączony', ''];
+    if (!st) return ['zadziała po odświeżeniu', 'warn'];
+    return [st, st === 'działa' ? 'ok' : st === 'z zapasu' ? 'warn' : 'err'];
+  }
 
   let query = '';
   function applyFilter() {
     if (!win) return;
     const q = query.trim().toLowerCase();
     let shown = 0;
-    win.querySelectorAll('.card').forEach(c => {
-      const ok = !q || c.dataset.search.includes(q);
-      c.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+    win.querySelectorAll('.grp').forEach(g => {
+      let n = 0;
+      g.querySelectorAll('.it').forEach(c => {
+        const ok = !q || c.dataset.search.includes(q);
+        c.style.display = ok ? '' : 'none';
+        if (ok) n++;
+      });
+      g.style.display = n ? '' : 'none';
+      shown += n;
     });
     const e = win.querySelector('.empty');
     if (e) e.style.display = shown ? 'none' : '';
@@ -666,10 +682,19 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     if (!win) return;
     const hadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('mdl-q');
     const oldList = win.querySelector('.lst'), scroll = oldList ? oldList.scrollTop : 0;
+    const list = manifest ? (manifest.addons || []) :
+      Object.keys(cache).filter(id => cache[id].meta).map(id => Object.assign({ id, version: cache[id].version }, cache[id].meta));
+    if (!list.some(a => a.id === selected)) selected = list.length ? (list.find(a => enabled[a.id]) || list[0]).id : null;
+    const host = win.offsetParent || win.parentElement;
+    win.classList.toggle('nar', !!host && host.clientWidth > 0 && host.clientWidth < 560);
     win.textContent = '';
+
     const h = el('div', 'hd');
     h.dataset.drag = '1';
-    h.innerHTML = '<b>B</b>RACHIO · DODATKI';
+    const ti = el('div', 'ti');
+    ti.innerHTML = '<b>B</b>RACHIO · DODATKI';
+    h.appendChild(ti);
+    h.appendChild(el('span', 'cnt', list.filter(a => enabled[a.id]).length + ' z ' + list.length + ' włączonych'));
     const x = el('span', 'x', '✕');
     x.dataset.act = 'close';
     h.appendChild(x);
@@ -683,62 +708,61 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
       win.appendChild(u);
     }
 
-    const list = manifest ? (manifest.addons || []) :
-      Object.keys(cache).filter(id => cache[id].meta).map(id => Object.assign({ id, version: cache[id].version }, cache[id].meta));
-
-    // wyszukiwarka i liczba dodatków (jak w vaddonz)
-    const bar = el('div', 'bar');
+    const cols = el('div', 'cols'), left = el('div', 'left');
     const q = el('input', 'mdl-q');
     q.type = 'text';
     q.placeholder = 'Szukaj dodatku…';
     q.value = query;
     q.addEventListener('input', () => { query = q.value; applyFilter(); });
-    bar.appendChild(q);
-    const cnt = el('span', 'cnt', String(list.length));
-    cnt.title = 'Włączone: ' + list.filter(a => enabled[a.id]).length + ' z ' + list.length;
-    bar.appendChild(cnt);
-    win.appendChild(bar);
-
+    left.appendChild(q);
     const lst = el('div', 'lst');
-    if (manifestError) lst.appendChild(el('div', 's warn', 'Nie udało się pobrać listy z GitHuba (' + manifestError + '). Działają kopie zapasowe.'));
-    else if (!manifest) lst.appendChild(el('div', 's warn', 'Wczytywanie listy…'));
+    if (manifestError) lst.appendChild(el('div', 'note', 'Nie udało się pobrać listy z GitHuba (' + manifestError + '). Działają kopie zapasowe.'));
+    else if (!manifest) lst.appendChild(el('div', 'note', 'Wczytywanie listy…'));
 
-    for (const a of list) {
-      const on = !!enabled[a.id];
-      const card = el('div', 'card' + (on ? ' on' : ''));
-      card.dataset.search = (a.name + ' ' + (a.description || '')).toLowerCase();
-      const top = el('div', 'top');
-      const ico = el('div', 'ico');
-      ico.title = on ? 'Kliknij, żeby wyłączyć' : 'Kliknij, żeby włączyć';
-      if (ICONS[a.id]) ico.innerHTML = ICONS[a.id];
-      else { ico.textContent = String(a.name || '?').trim().charAt(0).toUpperCase(); ico.style.font = 'bold 14px Georgia, serif'; }
-      ico.dataset.act = 'toggle';
-      ico.dataset.id = a.id;
-      top.appendChild(ico);
-      const inf = el('div', 'inf');
-      const n = el('div', 'n', a.name);
-      n.appendChild(el('span', 'v', 'v' + a.version));
-      inf.appendChild(n);
-      if (a.description) inf.appendChild(el('div', 'd', a.description));
-      if (a.warning) inf.appendChild(el('div', 'w', a.warning));   // np. „Na własną odpowiedzialność” na czerwono
-      const st = status[a.id];
-      if (!on) inf.appendChild(el('div', 's off', 'wyłączony'));
-      else if (st) inf.appendChild(el('div', 's ' + (st === 'działa' ? 'ok' : st === 'z zapasu' ? 'warn' : 'err'), st));
-      else inf.appendChild(el('div', 's warn', 'włączony – zadziała po odświeżeniu'));
+    // grupy w stałej kolejności; nieznane grupy z listy i dodatki bez grupy na końcu
+    const names = GROUPS.slice();
+    list.forEach(a => { if (a.group && !names.includes(a.group)) names.push(a.group); });
+    names.push(OTHER);
+    names.forEach(name => {
+      const mine = list.filter(a => (a.group || OTHER) === name);
+      if (!mine.length) return;
+      const g = el('div', 'grp');
+      g.appendChild(el('div', 'gr', name));
+      mine.forEach(a => {
+        const on = !!enabled[a.id], st = stateOf(a);
+        const it = el('div', 'it' + (on ? ' on' : '') + (a.id === selected ? ' sel' : ''));
+        it.dataset.search = (a.name + ' ' + (a.description || '')).toLowerCase();
+        it.dataset.act = 'pick'; it.dataset.id = a.id; it.title = a.name;
+        it.appendChild(putIcon(el('div', 'ic'), a));
+        it.appendChild(el('div', 'nm', a.short || a.name));
+        if (st[1] === 'err' || st[1] === 'warn') { const b = el('div', 'bad ' + st[1]); b.title = st[0]; it.appendChild(b); }
+        const sw = el('div', 'sw' + (on ? ' on' : ''));
+        sw.dataset.act = 'toggle'; sw.dataset.id = a.id; sw.title = on ? 'Wyłącz' : 'Włącz';
+        it.appendChild(sw);
+        g.appendChild(it);
+      });
+      lst.appendChild(g);
+    });
+    lst.appendChild(el('div', 'empty', 'Nie ma takiego dodatku'));
+    left.appendChild(lst);
+    cols.appendChild(left);
+
+    const det = el('div', 'det'), a = list.find(z => z.id === selected);
+    if (a) {
+      const top = el('div', 'top'), inf = el('div'), st = stateOf(a);
+      top.appendChild(putIcon(el('div', 'big'), a));
+      inf.appendChild(el('div', 'n', a.name));
+      inf.appendChild(el('div', 's ' + st[1], st[0] + ' · wersja ' + a.version));
       top.appendChild(inf);
-      const settings = a.settings || [];
-      const g = el('div', 'gear' + (settings.length ? (openSettings.has(a.id) ? ' on' : '') : ' none'));
-      g.innerHTML = GEAR;
-      g.title = settings.length ? 'Ustawienia' : 'Brak ustawień';
-      g.dataset.act = 'gear';
-      g.dataset.id = a.id;
-      top.appendChild(g);
-      card.appendChild(top);
-      if (settings.length && openSettings.has(a.id)) card.appendChild(settingsBox(a));
-      lst.appendChild(card);
+      det.appendChild(top);
+      if (a.description) det.appendChild(el('div', 'd', a.description));
+      if (a.warning) det.appendChild(el('div', 'w', a.warning));   // np. „Na własną odpowiedzialność”
+      if ((a.settings || []).length) det.appendChild(settingsBox(a));
+      else det.appendChild(el('div', 'mut', 'Ten dodatek nie ma tu ustawień.'));
     }
-    lst.appendChild(el('div', 'empty', 'Brak dodatków pasujących do wyszukiwania'));
-    win.appendChild(lst);
+    det.addEventListener('scroll', () => { detScroll = det.scrollTop; });
+    cols.appendChild(det);
+    win.appendChild(cols);
     if (changed) {
       const f = el('div', 'f');
       f.appendChild(el('span', null, 'Zmiany zadziałają po odświeżeniu gry.'));
@@ -747,9 +771,9 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
       f.appendChild(r);
       win.appendChild(f);
     }
-    win.appendChild(el('div', 'tip', 'Kliknij ikonkę, żeby włączyć lub wyłączyć dodatek · ⚙ – ustawienia'));
     applyFilter();
     lst.scrollTop = scroll;
+    det.scrollTop = detScroll;
     if (hadFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   }
 
