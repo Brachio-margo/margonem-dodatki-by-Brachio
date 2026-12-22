@@ -200,7 +200,7 @@
     {
       "id": "trasa-minimapa",
       "name": "Moja trasa na mapie",
-      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe w oknie gry (każda mapa osobno). Najmocniej świeci odcinek tuż przed Tobą, a powroty tą samą drogą mają drugi kolor. Po najechaniu na kropkę: pokaż/ukryj, kolor trasy, kolor powrotów, usuń.",
+      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe w oknie gry (każda mapa osobno). Najmocniej świeci odcinek tuż przed Tobą, a powroty tą samą drogą mają drugi kolor. Po najechaniu na kropkę: pokaż/ukryj, kolor trasy, kolor powrotów, usuń. W zębatce włączysz gotowe trasy.",
       "settings": [
         {
           "key": "onGame",
@@ -249,10 +249,16 @@
           "label": "Pokazuj trasę",
           "type": "checkbox",
           "default": true
+        },
+        {
+          "key": "presetWyrwy",
+          "label": "Gotowa trasa: Szepczące Wyrwy (10 map)",
+          "type": "checkbox",
+          "default": true
         }
       ],
-      "version": "1.4",
-      "file": "trasa-minimapa-1.4.js"
+      "version": "1.5",
+      "file": "trasa-minimapa-1.5.js"
     },
     {
       "id": "legendy-zrodlo",
