@@ -200,7 +200,7 @@
     {
       "id": "trasa-minimapa",
       "name": "Moja trasa na mapie",
-      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe w oknie gry (każda mapa osobno). Po najechaniu na kropkę: pokaż/ukryj, kolor, usuń.",
+      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe w oknie gry (każda mapa osobno). Najmocniej świeci odcinek tuż przed Tobą, a powroty tą samą drogą mają drugi kolor. Po najechaniu na kropkę: pokaż/ukryj, kolor trasy, kolor powrotów, usuń.",
       "settings": [
         {
           "key": "onGame",
@@ -233,6 +233,12 @@
           "unit": "px"
         },
         {
+          "key": "guide",
+          "label": "Prowadź po trasie (najmocniej świeci odcinek tuż przed Tobą)",
+          "type": "checkbox",
+          "default": true
+        },
+        {
           "key": "arrows",
           "label": "Strzałki kierunku na trasie",
           "type": "checkbox",
@@ -245,8 +251,8 @@
           "default": true
         }
       ],
-      "version": "1.3",
-      "file": "trasa-minimapa-1.3.js"
+      "version": "1.4",
+      "file": "trasa-minimapa-1.4.js"
     },
     {
       "id": "legendy-zrodlo",
