@@ -293,6 +293,13 @@
       "file": "legendy-e2-1.6.js"
     },
     {
+      "id": "licznik-e2",
+      "name": "Licznik zbić E2",
+      "description": "Gdy stoisz na mapie, na której respi się E2, w prawym górnym rogu mapy (pod timerem E2) pokazuje, ile razy już go zbito. Liczby bierze z okna gry „Świat” → „Twoje statystyki”, więc liczą się też wcześniejsze zbicia. Statystyki są wspólne dla wszystkich postaci konta na danym świecie.",
+      "version": "1.0",
+      "file": "licznik-e2-1.0.js"
+    },
+    {
       "id": "grupa-auto",
       "name": "Automatyczne zapraszanie do grupy",
       "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą. Kto wyjdzie z grupy, nie dostaje zaproszenia przez 30 s. Włącznik ON/OFF jest w lewym górnym rogu pola gry, prawy przycisk na nim otwiera ustawienia z listą „Nie zapraszaj”.",
