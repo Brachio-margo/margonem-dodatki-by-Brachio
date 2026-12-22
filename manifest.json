@@ -150,8 +150,14 @@
     {
       "id": "tytani-pasek",
       "name": "Główki tytanów na górnym pasku",
-      "description": "Na górnym pasku gry pokazuje główki tytanów z Lootloga z czasem do respu (żółty – czekamy, pomarańczowy – trwa okno respu). Najedź na główkę, żeby zobaczyć nazwę i godziny.",
+      "description": "Na górnym pasku gry pokazuje ruchome główki tytanów z Lootloga z czasem do respu (żółty – czekamy, pomarańczowy – trwa okno respu). Najedź na główkę, żeby zobaczyć nazwę i godziny.",
       "settings": [
+        {
+          "key": "animate",
+          "label": "Ruchome główki",
+          "type": "checkbox",
+          "default": true
+        },
         {
           "key": "showHeroes",
           "label": "Pokazuj też herosów",
@@ -177,8 +183,8 @@
       "group": "E2 i łupy",
       "short": "Główki tytanów na pasku",
       "icon": "M3 19h18M4 15L3 7l5 4 4-6 4 6 5-4-1 8z",
-      "version": "1.9",
-      "file": "tytani-pasek-1.9.js"
+      "version": "1.10",
+      "file": "tytani-pasek-1.10.js"
     },
     {
       "id": "kalendarz-auto",
