@@ -408,8 +408,8 @@
       "group": "Przedmioty",
       "short": "Ulepszarka",
       "icon": "M12 21V9M6 14l6-6 6 6M6 4h12",
-      "version": "1.22",
-      "file": "ulepszarka-1.22.js"
+      "version": "1.23",
+      "file": "ulepszarka-1.23.js"
     }
   ],
   "loader": "1.17"
