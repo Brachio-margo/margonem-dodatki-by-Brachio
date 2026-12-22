@@ -402,14 +402,14 @@
     {
       "id": "ulepszarka",
       "name": "Ulepszarka",
-      "description": "Okienko ulepszania: przeciągnij przedmiot, w zębatce okienka wybierz rzadkości i typy przedmiotów do zużycia oraz bufor. Gdy w torbie uzbiera się tyle przedmiotów, sam je wrzuca do ulepszenia. Pokazuje tempo zbierania na godzinę. Legend nigdy nie zużywa.",
+      "description": "Okienko ulepszania: przeciągnij przedmiot, w zębatce okienka wybierz rzadkości i typy przedmiotów do zużycia oraz bufor. Gdy w torbie uzbiera się tyle przedmiotów, sam je wrzuca do ulepszenia. Pokazuje tempo zbierania na godzinę, dzienny limit i punkty zdobyte dzisiaj. Legend nigdy nie zużywa.",
       "warning": "Na własną odpowiedzialność",
       "settings": [],
       "group": "Przedmioty",
       "short": "Ulepszarka",
       "icon": "M12 21V9M6 14l6-6 6 6M6 4h12",
-      "version": "1.19",
-      "file": "ulepszarka-1.19.js"
+      "version": "1.20",
+      "file": "ulepszarka-1.20.js"
     }
   ],
   "loader": "1.17"
