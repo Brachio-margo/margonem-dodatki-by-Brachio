@@ -202,8 +202,8 @@
       "group": "Przedmioty",
       "short": "Kalendarz – odbiór prezentu",
       "icon": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
-      "version": "1.2",
-      "file": "kalendarz-auto.js"
+      "version": "1.3",
+      "file": "kalendarz-auto-1.3.js"
     },
     {
       "id": "blogoslawienstwo-auto",
