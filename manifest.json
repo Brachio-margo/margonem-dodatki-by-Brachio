@@ -296,8 +296,8 @@
       "id": "licznik-e2",
       "name": "Licznik zbić E2",
       "description": "Gdy stoisz na mapie, na której respi się E2, w prawym górnym rogu mapy (pod timerem E2) pokazuje, ile razy już go zbito. Liczby bierze z okna gry „Świat” → „Twoje statystyki”, więc liczą się też wcześniejsze zbicia. Statystyki są wspólne dla wszystkich postaci konta na danym świecie.",
-      "version": "1.0",
-      "file": "licznik-e2-1.0.js"
+      "version": "1.1",
+      "file": "licznik-e2-1.1.js"
     },
     {
       "id": "niszczarka",
