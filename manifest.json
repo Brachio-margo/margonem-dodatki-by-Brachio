@@ -335,8 +335,8 @@
       "group": "E2 i łupy",
       "short": "Licznik zbić E2",
       "icon": "M5 5v14M9 5v14M13 5v14M17 5v14M3 16L20 8",
-      "version": "1.1",
-      "file": "licznik-e2-1.1.js"
+      "version": "1.2",
+      "file": "licznik-e2-1.2.js"
     },
     {
       "id": "niszczarka",
@@ -408,8 +408,8 @@
       "group": "Przedmioty",
       "short": "Ulepszarka",
       "icon": "M12 21V9M6 14l6-6 6 6M6 4h12",
-      "version": "1.23",
-      "file": "ulepszarka-1.23.js"
+      "version": "1.24",
+      "file": "ulepszarka-1.24.js"
     }
   ],
   "loader": "1.17"
