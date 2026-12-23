@@ -310,6 +310,41 @@
       "file": "legendy-zrodlo-1.4.js"
     },
     {
+      "id": "snieg-postac",
+      "name": "Śnieg wokół postaci",
+      "description": "Pikselowy śnieg pada wokół Twojej postaci i zostaje na chwilę na ziemi, także jako ślad, gdy idziesz. Tylko ozdoba: widzisz ją tylko Ty, nie blokuje kliknięć, niczego nie wysyła i znika na czas walki.",
+      "settings": [
+        {
+          "key": "amount",
+          "label": "Ile płatków",
+          "type": "number",
+          "default": 45,
+          "min": 5,
+          "max": 100
+        },
+        {
+          "key": "size",
+          "label": "Wielkość płatków",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 4,
+          "unit": "px"
+        },
+        {
+          "key": "ground",
+          "label": "Śnieg zostaje na ziemi",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "Postać i mapa",
+      "short": "Śnieg wokół postaci",
+      "icon": "M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3",
+      "version": "1.0",
+      "file": "snieg-postac-1.0.js"
+    },
+    {
       "id": "resp-mobow",
       "name": "Resp mobów na polu",
       "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu; grupa potworów ma jeden wspólny licznik. Biały – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas liczy z oficjalnego wzoru gry: z poziomu potwora i mnożnika respu na danym świecie, z rozrzutem 10%. Liczniki pamięta po zmianie mapy i postaci.",
