@@ -350,8 +350,8 @@
       "group": "Postać i mapa",
       "short": "Aury postaci",
       "icon": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM5 16v4M3 18h4M19 15v3",
-      "version": "3.3",
-      "file": "snieg-postac-3.3.js"
+      "version": "3.4",
+      "file": "snieg-postac-3.4.js"
     },
     {
       "id": "resp-mobow",
