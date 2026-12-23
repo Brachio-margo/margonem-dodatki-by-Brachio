@@ -311,12 +311,27 @@
     },
     {
       "id": "snieg-postac",
-      "name": "Śnieg wokół postaci",
-      "description": "Pikselowy śnieg pada wokół Twojej postaci i zostaje na chwilę na ziemi, także jako ślad, gdy idziesz. Tylko ozdoba: widzisz ją tylko Ty, nie blokuje kliknięć, niczego nie wysyła i znika na czas walki.",
+      "name": "Aury postaci",
+      "description": "Animowane pikselowe aury wokół Twojej postaci: Widmowy smok, Taniec ostrzy, Krwawy księżyc, Gromowładny, Piekielny ogień, Mroczna otchłań, Światło niebios, Krąg runiczny, Błędne ogniki, Duch lasu i Śnieg. Wybierasz je w okienku (złoty guzik z gwiazdką), osobno dla każdej postaci. Tylko ozdoba: widzisz ją tylko Ty, niczego nie wysyła i znika na czas walki.",
       "settings": [
         {
+          "key": "button",
+          "label": "Guzik wyboru aury w grze",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "power",
+          "label": "Widoczność aury",
+          "type": "number",
+          "default": 100,
+          "min": 20,
+          "max": 100,
+          "unit": "%"
+        },
+        {
           "key": "amount",
-          "label": "Ile płatków",
+          "label": "Śnieg: ile płatków",
           "type": "number",
           "default": 45,
           "min": 5,
@@ -324,7 +339,7 @@
         },
         {
           "key": "size",
-          "label": "Wielkość płatków",
+          "label": "Śnieg: wielkość płatków",
           "type": "number",
           "default": 2,
           "min": 1,
@@ -333,16 +348,16 @@
         },
         {
           "key": "ground",
-          "label": "Śnieg zostaje na ziemi",
+          "label": "Śnieg: zostaje na ziemi",
           "type": "checkbox",
           "default": true
         }
       ],
       "group": "Postać i mapa",
-      "short": "Śnieg wokół postaci",
-      "icon": "M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3",
-      "version": "1.0",
-      "file": "snieg-postac-1.0.js"
+      "short": "Aury postaci",
+      "icon": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM5 16v4M3 18h4M19 15v3",
+      "version": "2.0",
+      "file": "snieg-postac-2.0.js"
     },
     {
       "id": "resp-mobow",
