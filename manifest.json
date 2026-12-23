@@ -312,7 +312,7 @@
     {
       "id": "snieg-postac",
       "name": "Aury postaci",
-      "description": "Animowane pikselowe aury wokół Twojej postaci. Kliknij wzór poniżej – zmienia się od razu, osobno dla każdej postaci. Tylko ozdoba: widzisz ją tylko Ty i znika na czas walki.",
+      "description": "Świecąca obwódka na kształcie Twojej postaci i drobne efekty tuż przy niej. Kliknij wzór poniżej – zmienia się od razu, osobno dla każdej postaci. Tylko ozdoba: widzisz ją tylko Ty i znika na czas walki.",
       "settings": [
         {
           "key": "power",
@@ -327,7 +327,7 @@
           "key": "amount",
           "label": "Śnieg: ile płatków",
           "type": "number",
-          "default": 45,
+          "default": 35,
           "min": 5,
           "max": 100
         },
@@ -350,8 +350,8 @@
       "group": "Postać i mapa",
       "short": "Aury postaci",
       "icon": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM5 16v4M3 18h4M19 15v3",
-      "version": "2.1",
-      "file": "snieg-postac-2.1.js"
+      "version": "3.0",
+      "file": "snieg-postac-3.0.js"
     },
     {
       "id": "resp-mobow",
