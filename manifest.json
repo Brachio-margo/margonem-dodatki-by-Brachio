@@ -312,7 +312,7 @@
     {
       "id": "resp-mobow",
       "name": "Resp mobów na polu",
-      "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu. Grupa potworów ma jeden wspólny licznik z ich liczbą, np. „0:42 ×4”. Biały licznik – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas podaje sama gra; gdy go nie poda, dodatek mierzy go sam i przy następnym zabiciu już go zna. Liczniki pamięta po zmianie mapy i postaci.",
+      "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu; grupa potworów ma jeden wspólny licznik. Biały – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas liczy z oficjalnego wzoru gry: z poziomu potwora i mnożnika respu na danym świecie, z rozrzutem 10%. Liczniki pamięta po zmianie mapy i postaci.",
       "settings": [
         {
           "key": "normal",
@@ -339,8 +339,8 @@
       "group": "E2 i łupy",
       "short": "Resp mobów na polu",
       "icon": "M12 13V9M10 3h4M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 13l3 2",
-      "version": "1.1",
-      "file": "resp-mobow-1.1.js"
+      "version": "1.2",
+      "file": "resp-mobow-1.2.js"
     },
     {
       "id": "legendy-e2",
