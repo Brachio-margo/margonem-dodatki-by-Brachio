@@ -428,6 +428,28 @@
       "file": "niszczarka-1.1.js"
     },
     {
+      "id": "depozyt",
+      "name": "Porządek w depozycie",
+      "description": "Gdy otworzysz swój depozyt, obok pojawia się panel. „Połącz stosy” zbiera takie same przedmioty w pełne stosy: wyjmuje je na chwilę do torby, łączy i odkłada. „Ułóż” ustawia przedmioty według typu, rzadkości, poziomu albo nazwy, na jednej karcie albo na wszystkich. Układ można cofnąć. Potrzebne są 2 wolne pola w torbie i 1 w depozycie. Depozytu klanowego nie rusza.",
+      "warning": "Nie zamykaj depozytu, dopóki dodatek pracuje",
+      "settings": [
+        {
+          "key": "gap",
+          "label": "Przerwa między ruchami",
+          "type": "number",
+          "default": 500,
+          "min": 350,
+          "max": 3000,
+          "unit": "ms"
+        }
+      ],
+      "group": "Przedmioty",
+      "short": "Porządek w depozycie",
+      "icon": "M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM16.5 13v6M13.5 16h6",
+      "version": "1.0",
+      "file": "depozyt-1.0.js"
+    },
+    {
       "id": "grupa-auto",
       "name": "Automatyczne zapraszanie do grupy",
       "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą. Kto wyjdzie z grupy, nie dostaje zaproszenia przez 30 s. Włącznik ON/OFF jest w lewym górnym rogu pola gry, prawy przycisk na nim otwiera ustawienia z listą „Nie zapraszaj”.",
