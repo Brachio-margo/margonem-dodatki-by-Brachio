@@ -354,6 +354,34 @@
       "file": "snieg-postac-3.8.js"
     },
     {
+      "id": "swoi-lootlog",
+      "name": "Zielona ramka: swoi z Lootloga",
+      "description": "Gracze na mapie, którzy są teraz online w Twoim Lootlogu, dostają zieloną obwódkę na kształcie postaci. Bierze ten lootlog, który masz wybrany w Lootlogu dla danej postaci. Brak ramki nie znaczy, że to przeciwnik – ktoś swój może mieć Lootloga wyłączonego.",
+      "warning": "Wymaga włączonego Lootloga",
+      "settings": [
+        {
+          "key": "width",
+          "label": "Grubość ramki",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 4,
+          "unit": "px"
+        },
+        {
+          "key": "all",
+          "label": "Licz osoby ze wszystkich moich lootlogów",
+          "type": "checkbox",
+          "default": false
+        }
+      ],
+      "group": "Postać i mapa",
+      "short": "Swoi z Lootloga",
+      "icon": "M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM5 20c0-4 3-6 7-6M14 18l2 2 5-5",
+      "version": "1.0",
+      "file": "swoi-lootlog-1.0.js"
+    },
+    {
       "id": "resp-mobow",
       "name": "Resp mobów na polu",
       "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu; grupa potworów ma jeden wspólny licznik. Biały – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas liczy z oficjalnego wzoru gry: z poziomu potwora i mnożnika respu na danym świecie, z rozrzutem 10%. Liczniki pamięta po zmianie mapy i postaci.",
