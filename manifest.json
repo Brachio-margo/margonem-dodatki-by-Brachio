@@ -400,6 +400,17 @@
       "file": "pelny-ekran-1.0.js"
     },
     {
+      "id": "dobijarka",
+      "name": "Dobijarka",
+      "description": "Atakuje wybranych graczy od razu, gdy znajdą się w zasięgu (do 2 pól). W okienku wpisujesz nicki i wybierasz tryb: tylko lista, lista i wrogowie albo wszyscy w podanych poziomach. Gdy cel z kimś walczy, czeka i uderza zaraz po walce. Nie atakuje Twojej grupy, a w trybach innych niż lista także klanu, znajomych, sojuszników i osób online w Lootlogu. Nie chodzi za nikim.",
+      "warning": "Wyłącz dobijarkę z innego zestawu, żeby się nie dublowały",
+      "group": "Postać i mapa",
+      "short": "Dobijarka",
+      "icon": "M5 4l9 9M14 4h5v5M19 4L8 15M5 13l6 6M4 20l4-4M13 16l3 3",
+      "version": "1.0",
+      "file": "dobijarka-1.0.js"
+    },
+    {
       "id": "resp-mobow",
       "name": "Resp mobów na polu",
       "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu; grupa potworów ma jeden wspólny licznik. Biały – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas liczy z oficjalnego wzoru gry: z poziomu potwora i mnożnika respu na danym świecie, z rozrzutem 10%. Liczniki pamięta po zmianie mapy i postaci.",
