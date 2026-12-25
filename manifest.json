@@ -473,6 +473,32 @@
       "file": "licznik-e2-1.2.js"
     },
     {
+      "id": "historia-lupow",
+      "name": "Historia łupów",
+      "description": "Okienko z ostatnimi łupami z walk, każda walka osobno: potwór, godzina, mapa i przedmioty. Najedź na przedmiot, żeby zobaczyć jego opis, albo kliknij, żeby zobaczyć nazwę. Zielony ptaszek znaczy, że masz ten przedmiot w torbie. Historia zostaje po odświeżeniu gry i jest osobna dla każdej postaci. Dodatek tylko czyta, nic nie wysyła do gry.",
+      "settings": [
+        {
+          "key": "count",
+          "label": "Ile ostatnich łupów pokazywać",
+          "type": "number",
+          "default": 10,
+          "min": 3,
+          "max": 30
+        },
+        {
+          "key": "common",
+          "label": "Zapisuj też zwykłe przedmioty",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "Historia łupów",
+      "icon": "M5 8h14v12H5zM5 8l2-4h10l2 4M12 11v4l3 1.5",
+      "version": "1.0",
+      "file": "historia-lupow-1.0.js"
+    },
+    {
       "id": "niszczarka",
       "name": "Niszczarka neutralnych",
       "description": "Okienko z listą zwykłych i unikatowych przedmiotów neutralnych z torby. Odznacz, co ma zostać, albo kliknij „chroń”, żeby dana rzecz nigdy nie trafiała na listę. Niszczy dopiero po potwierdzeniu, po jednym przedmiocie co 5 sekund. Nigdy nie rusza heroicznych, legendarnych, questowych ani przedmiotów innego typu.",
