@@ -382,6 +382,24 @@
       "file": "swoi-lootlog-1.0.js"
     },
     {
+      "id": "pelny-ekran",
+      "name": "Pełny ekran na telefonie i tablecie",
+      "description": "Na urządzeniach mobilnych gra po każdym odświeżeniu pyta o pełny ekran. Dodatek chowa to pytanie i włącza pełny ekran sam, gdy pierwszy raz dotkniesz ekranu – gdziekolwiek. Bez dotknięcia przeglądarka na to nie pozwala. Na komputerze nic nie robi.",
+      "settings": [
+        {
+          "key": "back",
+          "label": "Wracaj do pełnego ekranu, gdy się wyłączy",
+          "type": "checkbox",
+          "default": false
+        }
+      ],
+      "group": "Interfejs",
+      "short": "Pełny ekran",
+      "icon": "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
+      "version": "1.0",
+      "file": "pelny-ekran-1.0.js"
+    },
+    {
       "id": "resp-mobow",
       "name": "Resp mobów na polu",
       "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu; grupa potworów ma jeden wspólny licznik. Biały – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas liczy z oficjalnego wzoru gry: z poziomu potwora i mnożnika respu na danym świecie, z rozrzutem 10%. Liczniki pamięta po zmianie mapy i postaci.",
