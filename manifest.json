@@ -402,13 +402,13 @@
     {
       "id": "dobijarka",
       "name": "Dobijarka",
-      "description": "Atakuje wybranych graczy od razu, gdy znajdą się w zasięgu (do 2 pól). W okienku wpisujesz nicki i wybierasz tryb: tylko lista, lista i wrogowie albo wszyscy w podanych poziomach. Gdy cel z kimś walczy, czeka i uderza zaraz po walce. Nie atakuje Twojej grupy, a w trybach innych niż lista także klanu, znajomych, sojuszników i osób online w Lootlogu. Nie chodzi za nikim.",
+      "description": "Klawisz X albo przycisk w okienku atakuje najbliższego obcego gracza. Gdy stoi za daleko lub z kimś walczy, czeka na niego do 10 sekund. Możesz też wpisać nicki osób, które mają być atakowane same, gdy tylko znajdą się w zasięgu (do 2 pól). Najbliższym nie zostanie nikt z grupy, klanu, znajomych, sojuszu ani online w Twoim Lootlogu. Nie chodzi za nikim. Klawisz można zmienić w okienku.",
       "warning": "Wyłącz dobijarkę z innego zestawu, żeby się nie dublowały",
       "group": "Postać i mapa",
       "short": "Dobijarka",
       "icon": "M5 4l9 9M14 4h5v5M19 4L8 15M5 13l6 6M4 20l4-4M13 16l3 3",
-      "version": "1.0",
-      "file": "dobijarka-1.0.js"
+      "version": "1.1",
+      "file": "dobijarka-1.1.js"
     },
     {
       "id": "resp-mobow",
