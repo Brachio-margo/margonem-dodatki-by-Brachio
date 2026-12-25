@@ -402,13 +402,13 @@
     {
       "id": "dobijarka",
       "name": "Dobijarka",
-      "description": "Klawisz X albo przycisk w okienku atakuje najbliższego obcego gracza. Gdy stoi za daleko lub z kimś walczy, czeka na niego bez limitu czasu – do ataku, odwołania albo zmiany mapy. Możesz też wpisać nicki osób, które mają być atakowane same, gdy tylko znajdą się w zasięgu (do 2 pól). Najbliższym nie zostanie nikt z grupy, klanu, znajomych, sojuszu ani online w Twoim Lootlogu. Nie chodzi za nikim. Klawisz można zmienić w okienku.",
+      "description": "Atakuje tylko graczy, których sam wybierzesz. W okienku widać obcych graczy z mapy – kliknij jednego lub kilku albo wpisz nick. Klawisz X lub przycisk robi jeden atak na zaznaczonego gracza, a gdy żaden nie jest w zasięgu (do 2 pól), czeka na niego do odwołania lub zmiany mapy. Można też włączyć, żeby zaznaczeni byli atakowani sami, gdy wejdą w zasięg. Nikogo spoza zaznaczonych nie atakuje i za nikim nie chodzi. Swoich (grupa, klan, znajomi, sojusz, Lootlog) nie ma na liście. Klawisz można zmienić w okienku.",
       "warning": "Wyłącz dobijarkę z innego zestawu, żeby się nie dublowały",
       "group": "Postać i mapa",
       "short": "Dobijarka",
       "icon": "M5 4l9 9M14 4h5v5M19 4L8 15M5 13l6 6M4 20l4-4M13 16l3 3",
-      "version": "1.3",
-      "file": "dobijarka-1.3.js"
+      "version": "2.0",
+      "file": "dobijarka-2.0.js"
     },
     {
       "id": "resp-mobow",
