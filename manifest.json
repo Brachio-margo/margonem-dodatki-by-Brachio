@@ -407,8 +407,8 @@
       "group": "Postać i mapa",
       "short": "Dobijarka",
       "icon": "M5 4l9 9M14 4h5v5M19 4L8 15M5 13l6 6M4 20l4-4M13 16l3 3",
-      "version": "2.1",
-      "file": "dobijarka-2.1.js"
+      "version": "2.2",
+      "file": "dobijarka-2.2.js"
     },
     {
       "id": "resp-mobow",
