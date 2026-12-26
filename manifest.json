@@ -143,14 +143,14 @@
           "label": "Timery E2 nad główkami w oknie przelogowania",
           "type": "checkbox",
           "default": false,
-          "hint": "nad postacią, na której masz ustawionego E2 w Minutniku; żółty – czekamy, pomarańczowy – może się już pojawić, „stoi” – powinien już być. Zawsze najwyżej jeden na postać. Prawy przycisk myszy na timerze usuwa go (w Minutniku zostaje)"
+          "hint": "nad postacią, na której masz ustawionego E2 w Minutniku; żółty – czekamy, pomarańczowy – może się już pojawić, „stoi” – powinien już być. Zawsze najwyżej jeden na postać. Prawy przycisk myszy na timerze usuwa go (w Minutniku zostaje). Na głowie martwej postaci szary czas do wstania"
         }
       ],
       "group": "E2 i łupy",
       "short": "Minutnik + Lootlog",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
-      "version": "1.30",
-      "file": "minutnik-ll-1.30.js"
+      "version": "1.31",
+      "file": "minutnik-ll-1.31.js"
     },
     {
       "id": "tytani-pasek",
