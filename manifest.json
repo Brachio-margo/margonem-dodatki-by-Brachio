@@ -503,7 +503,7 @@
           "type": "number",
           "default": 10,
           "min": 3,
-          "max": 30
+          "max": 100
         },
         {
           "key": "common",
@@ -515,8 +515,8 @@
       "group": "E2 i łupy",
       "short": "Historia łupów",
       "icon": "M5 8h14v12H5zM5 8l2-4h10l2 4M12 11v4l3 1.5",
-      "version": "1.1",
-      "file": "historia-lupow-1.1.js"
+      "version": "1.2",
+      "file": "historia-lupow-1.2.js"
     },
     {
       "id": "niszczarka",
