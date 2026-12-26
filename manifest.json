@@ -137,17 +137,6 @@
       "file": "minutnik-ll-1.27.js"
     },
     {
-      "id": "skip-dialog",
-      "name": "Skip dialogów spacją",
-      "description": "Spacja przewija dialogi („Dalej”, opcja questowa), idzie za strzałką questa i zaczyna rozmowę z podświetlonym NPC.",
-      "warning": "Na własną odpowiedzialność",
-      "group": "Postać i mapa",
-      "short": "Skip dialogów spacją",
-      "icon": "M4 5l8 7-8 7zM12 5l8 7-8 7z",
-      "version": "2.7",
-      "file": "skip-dialog-2.7.js"
-    },
-    {
       "id": "tytani-pasek",
       "name": "Główki tytanów na górnym pasku",
       "description": "Na górnym pasku gry pokazuje ruchome główki tytanów z Lootloga z czasem do respu (żółty – czekamy, pomarańczowy – trwa okno respu). Najedź na główkę, żeby zobaczyć nazwę i godziny.",
@@ -569,55 +558,6 @@
       "icon": "M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM16.5 13v6M13.5 16h6",
       "version": "1.1",
       "file": "depozyt-1.1.js"
-    },
-    {
-      "id": "grupa-auto",
-      "name": "Automatyczne zapraszanie do grupy",
-      "description": "Sam zaprasza do grupy przyjaciół i klanowiczów, którzy są na tej samej mapie. Gdy ktoś nie dołączy, ponawia losowo co 20–30 s. Zaprasza tylko, gdy nie masz grupy albo jesteś jej dowódcą. Kto wyjdzie z grupy, nie dostaje zaproszenia przez 30 s. Włącznik ON/OFF jest w lewym górnym rogu pola gry, prawy przycisk na nim otwiera ustawienia z listą „Nie zapraszaj”.",
-      "warning": "Na własną odpowiedzialność",
-      "settings": [
-        {
-          "key": "friends",
-          "label": "Zapraszaj przyjaciół",
-          "type": "checkbox",
-          "default": true
-        },
-        {
-          "key": "clan",
-          "label": "Zapraszaj klanowiczów",
-          "type": "checkbox",
-          "default": true
-        },
-        {
-          "key": "minSec",
-          "label": "Ponawiaj najwcześniej po",
-          "type": "number",
-          "default": 20,
-          "min": 5,
-          "max": 600,
-          "unit": "s"
-        },
-        {
-          "key": "maxSec",
-          "label": "Ponawiaj najpóźniej po",
-          "type": "number",
-          "default": 30,
-          "min": 5,
-          "max": 600,
-          "unit": "s"
-        },
-        {
-          "key": "showToast",
-          "label": "Pokazuj komunikat o wysłanym zaproszeniu",
-          "type": "checkbox",
-          "default": true
-        }
-      ],
-      "group": "Postać i mapa",
-      "short": "Zapraszanie do grupy",
-      "icon": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6",
-      "version": "1.4",
-      "file": "grupa-auto-1.4.js"
     },
     {
       "id": "ulepszarka",
