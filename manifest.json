@@ -27,14 +27,14 @@
           "label": "Moje postacie i postacie zastępcy obok siebie",
           "type": "checkbox",
           "default": false,
-          "hint": "w oknie przelogowania: po lewej moje, po prawej zastępcy, rozdzielone paskiem i bez zakładki „zastępca”. Wyłączone = zakładki jak dotąd"
+          "hint": "w oknie przelogowania: po lewej moje, po prawej zastępcy, wszystkie w jednym rzędzie, rozdzielone paskiem i bez zakładki „zastępca”. Wyłączone = zakładki jak dotąd"
         }
       ],
       "group": "Postać i mapa",
       "short": "Szybki relog (także zastępca)",
       "icon": "M4 8h13l-3-3M20 16H7l3 3",
-      "version": "6.6.4",
-      "file": "relog-6.6.4.js"
+      "version": "6.6.5",
+      "file": "relog-6.6.5.js"
     },
     {
       "id": "minutnik-ll",
