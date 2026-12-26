@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.19
+// @version      1.20
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -379,7 +379,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     #mdl-win.nar .det { flex:1 1 45%; padding:12px; gap:9px; }
   `;
 
-  let btn, win, winDrag = null, winMoved = false;
+  let btn, win, winDrag = null;
 
   function build() {
     const L = document.querySelector('.game-layer');
@@ -388,7 +388,8 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
 
     btn = document.createElement('div'); btn.id = 'mdl-btn';
     win = document.createElement('div'); win.id = 'mdl-win';
-    L.appendChild(win);
+    attach();
+    window.addEventListener('resize', () => { if (isOpen()) moveTo(win.offsetLeft, win.offsetTop); });
     // Logo „B” jako prawdziwy kafelek gry (jak przyciski innych dodatków). Gdy gra nie pozwoli go dodać,
     // po 15 s pokazujemy zapasowy, pływający napis „Dodatki” (można go przeciągać).
     let tries = 0;
@@ -464,15 +465,11 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         }
         else if (act.dataset.act === 'pick') { if (selected !== act.dataset.id) detScroll = 0; selected = act.dataset.id; render(); }
       }, true));
-    // przesuwanie okna za nagłówek (miejsce zapamiętane do końca sesji gry)
+    // przesuwanie okna za nagłówek
     window.addEventListener('pointermove', e => {
       if (!winDrag) return;
-      const p = win.parentElement.getBoundingClientRect();
       const sc = win.getBoundingClientRect().width / win.offsetWidth || 1;
-      const l = winDrag.l + (e.clientX - winDrag.x) / sc, t = winDrag.t + (e.clientY - winDrag.y) / sc;
-      win.style.left = Math.round(Math.max(0, Math.min(l, p.width / sc - 60))) + 'px';
-      win.style.top = Math.round(Math.max(0, Math.min(t, p.height / sc - 30))) + 'px';
-      winMoved = true;
+      moveTo(winDrag.l + (e.clientX - winDrag.x) / sc, winDrag.t + (e.clientY - winDrag.y) / sc);
     }, true);
     const endDrag = () => { winDrag = null; };
     window.addEventListener('pointerup', endDrag, true);
@@ -638,19 +635,33 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     e.textContent = n + (win.classList.contains('nar') ? '' : n === 1 ? ' osoba' : d > 1 && d < 5 && (h < 12 || h > 14) ? ' osoby' : ' osób') + ' online';
   }
 
+  // Okno wisi w tej samej warstwie co okna gry – nad mapą, ekwipunkiem i paskami. W polu samej mapy boczne kolumny by je przycinały.
+  function attach() {
+    const home = document.querySelector('.alerts-layer') || document.querySelector('.game-layer');
+    if (home && win.parentElement !== home) home.appendChild(win);
+  }
+  // obszar całej gry w układzie okna (gra bywa przeskalowana na telefonach)
+  function gameBox() {
+    const o = win.offsetParent || win.parentElement, a = o.getBoundingClientRect(), sc = a.width / o.offsetWidth || 1;
+    const b = (document.querySelector('.game-window-positioner') || o).getBoundingClientRect();
+    const l = Math.max(0, b.left), t = Math.max(0, b.top), r = Math.min(innerWidth, b.right), d = Math.min(innerHeight, b.bottom);
+    return { l: (l - a.left) / sc, t: (t - a.top) / sc, w: (r - l) / sc, h: (d - t) / sc };
+  }
+  // przesuwanie najdalej do krawędzi gry – całe okno zostaje zawsze widoczne
+  function moveTo(x, y) {
+    const g = gameBox();
+    win.style.left = Math.round(Math.max(g.l, Math.min(x, g.l + g.w - win.offsetWidth))) + 'px';
+    win.style.top = Math.round(Math.max(g.t, Math.min(y, g.t + g.h - win.offsetHeight))) + 'px';
+  }
+
   function toggleWin() {
     if (win.style.display === 'flex') { win.style.display = 'none'; return; }
+    attach();
     win.style.display = 'flex';
     liveTick();
     render();
-    if (winMoved) return; // okno przesunięte ręcznie – otwiera się tam, gdzie je zostawiono
-    const a = anchor(), p = (win.offsetParent || win.parentElement).getBoundingClientRect();
-    const b = a ? a.getBoundingClientRect() : { left: p.left + 8, top: p.top + 12, bottom: p.top + 36 };
-    win.style.left = Math.max(4, Math.round(Math.min(b.left - p.left, p.width - win.offsetWidth - 4))) + 'px';
-    // kafelek w dolnej części ekranu – okno otwiera się nad nim
-    const below = Math.round(b.bottom - p.top + 4), above = Math.round(b.top - p.top - win.offsetHeight - 4);
-    const top = b.top > p.top + p.height / 2 ? above : below;
-    win.style.top = Math.max(4, Math.min(top, Math.round(p.height - win.offsetHeight - 4))) + 'px'; // zawsze całe w polu gry
+    const g = gameBox();                                   // zawsze otwiera się na środku gry
+    moveTo(g.l + (g.w - win.offsetWidth) / 2, g.t + (g.h - win.offsetHeight) / 2);
   }
 
   function el(tag, cls, text) {
