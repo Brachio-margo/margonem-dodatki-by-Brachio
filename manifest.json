@@ -495,7 +495,7 @@
     {
       "id": "czat",
       "name": "Czat dodatków",
-      "description": "Dokłada w czacie gry zakładkę „Czat dodatków” (złoty dymek z gwiazdką). Widzą ją i mogą w niej pisać wszyscy, którzy mają włączony ten dodatek, także na innych mapach i światach. Wiadomości nie idą przez serwer gry, a po tygodniu znikają. Podpisuje Cię nick postaci, na której grasz. Nie pisz tu haseł ani innych prywatnych danych: widzi je każdy, kto ma dodatek.",
+      "description": "Dokłada w czacie gry zakładkę „Czat dodatków” (złoty dymek z gwiazdką). Widzą ją i mogą w niej pisać wszyscy, którzy mają włączony ten dodatek, także na innych mapach i światach. Wiadomości nie idą przez serwer gry, a po tygodniu znikają. Podpisuje Cię nick Twojej głównej postaci, a kliknięcie w „jako …” nad polem do pisania pozwala wybrać inny. Nie pisz tu haseł ani innych prywatnych danych: widzi je każdy, kto ma dodatek.",
       "settings": [
         {
           "key": "sound",
@@ -507,8 +507,8 @@
       "group": "Interfejs",
       "short": "Czat dodatków",
       "icon": "M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5",
-      "version": "1.1",
-      "file": "czat-1.1.js"
+      "version": "1.2",
+      "file": "czat-1.2.js"
     },
     {
       "id": "historia-lupow",
