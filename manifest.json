@@ -128,13 +128,20 @@
           "min": 0,
           "max": 100,
           "unit": "%"
+        },
+        {
+          "key": "headTimers",
+          "label": "Timery E2 nad główkami w oknie przelogowania",
+          "type": "checkbox",
+          "default": false,
+          "hint": "nad postacią, na której masz ustawionego E2 w Minutniku; żółty – czekamy, pomarańczowy – może się już pojawić, „stoi” – powinien już być. Zawsze najwyżej jeden na postać"
         }
       ],
       "group": "E2 i łupy",
       "short": "Minutnik + Lootlog",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
-      "version": "1.27",
-      "file": "minutnik-ll-1.27.js"
+      "version": "1.28",
+      "file": "minutnik-ll-1.28.js"
     },
     {
       "id": "tytani-pasek",
