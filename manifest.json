@@ -513,8 +513,8 @@
       "group": "Interfejs",
       "short": "Czat dodatków",
       "icon": "M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5",
-      "version": "1.4",
-      "file": "czat-1.4.js"
+      "version": "1.5",
+      "file": "czat-1.5.js"
     },
     {
       "id": "historia-lupow",
