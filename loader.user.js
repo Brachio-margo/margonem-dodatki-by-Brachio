@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.17
+// @version      1.18
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -322,6 +322,8 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     #mdl-win .hd .ti { flex:1; font:700 11.5px/1 "Trajan Pro", Cinzel, Georgia, serif; letter-spacing:1.2px; color:#fff; white-space:nowrap; }
     #mdl-win .hd b { color:#f0c75e; }
     #mdl-win .hd .cnt { color:#9fb6c0; font-size:11.5px; white-space:nowrap; }
+    #mdl-win .hd .onl { display:flex; align-items:center; gap:6px; color:#8df0a0; font-size:11.5px; white-space:nowrap; cursor:help; }
+    #mdl-win .hd .onl::before { content:""; width:7px; height:7px; border-radius:50%; background:#4be36a; box-shadow:0 0 5px #4be36a; }
     #mdl-win .hd .x { cursor:pointer; color:#b9c8cf; font:15px/32px Arial, sans-serif; padding:0 2px; }
     #mdl-win .hd .x:hover { color:#fff; }
     #mdl-win .upd { flex:none; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 12px; background:#3a1214; color:#ff9d92; font-weight:bold; }
@@ -473,6 +475,8 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     window.addEventListener('pointerup', endDrag, true);
     window.addEventListener('pointercancel', endDrag, true);
     render();
+    liveTick();
+    setInterval(liveTick, 5000);
     return true;
   }
 
@@ -575,9 +579,66 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     return btn && btn.isConnected ? btn : null;
   }
 
+  // ---- Ile osób używa teraz dodatków --------------------------------------------------------------------
+  // Każda przeglądarka z włączonym choć jednym dodatkiem zapisuje co 90 s we wspólnej bazie (tej od aur) sam czas pod
+  // losowym numerem – bez nicku, świata i konta. „Teraz” = zapis z ostatnich 4 minut. Listę czytamy tylko przy otwartym oknie.
+  const DB = 'https://aury-28435-default-rtdb.europe-west1.firebasedatabase.app', LIVE_KEY = 'online';
+  const live = { n: null, sentAt: 0, tryAt: 0, readAt: 0, busy: false };
+  function liveId() {
+    let v = GM_getValue(LIVE_KEY, null);
+    if (!v || !/^[1-9]\d{9}$/.test(v.id) || !/^[a-z0-9]{16}$/.test(v.k)) {
+      const b = crypto.getRandomValues(new Uint8Array(26));
+      v = { id: Array.from(b.slice(0, 10), (x, i) => i ? x % 10 : 1 + x % 9).join(''),
+        k: Array.from(b.slice(10), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x & 31]).join('') };
+      GM_setValue(LIVE_KEY, v);
+    }
+    return v;
+  }
+  function dbFetch(path, o) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+    return fetch(DB + path, Object.assign({ signal: c.signal, credentials: 'omit' }, o)).finally(() => clearTimeout(t));
+  }
+  const isOpen = () => !!win && win.style.display === 'flex';
+  async function liveTick() {
+    if (live.busy) return;
+    const now = Date.now(), active = Object.keys(enabled).some(id => enabled[id]);
+    const send = active && now - live.tryAt >= 90000, read = isOpen() && !document.hidden && now - live.readAt >= 30000;
+    if (!send && !read) return;
+    live.busy = true;
+    try {
+      const me = liveId();
+      if (send) {
+        live.tryAt = now;
+        const t = { '.sv': 'timestamp' };
+        const res = await dbFetch('/.json?print=silent', { method: 'PATCH',
+          body: JSON.stringify({ ['k/online/' + me.id]: { k: me.k, t }, ['a/online/' + me.id]: { a: 'on', t } }) });
+        if (res.ok) live.sentAt = Date.now();
+      }
+      if (read) {
+        live.readAt = now;
+        const res = await dbFetch('/a/online.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const j = await res.json() || {}, mine = j[me.id];
+        // czas liczymy zegarem bazy (z własnego wpisu), bo zegar w komputerze może się spieszyć albo spóźniać
+        const srv = mine && live.sentAt ? mine.t + (Date.now() - live.sentAt) : Date.now();
+        live.n = Object.values(j).filter(v => v && srv - v.t < 240000).length;
+        showLive();
+      }
+    } catch (e) { if (read) { live.n = null; showLive(); } }
+    live.busy = false;
+  }
+  function showLive() {
+    const e = win && win.querySelector('.onl');
+    if (!e) return;
+    const n = live.n, d = n % 10, h = n % 100;
+    e.style.display = n ? '' : 'none';
+    e.textContent = n + (win.classList.contains('nar') ? '' : n === 1 ? ' osoba' : d > 1 && d < 5 && (h < 12 || h > 14) ? ' osoby' : ' osób') + ' online';
+  }
+
   function toggleWin() {
     if (win.style.display === 'flex') { win.style.display = 'none'; return; }
     win.style.display = 'flex';
+    liveTick();
     render();
     if (winMoved) return; // okno przesunięte ręcznie – otwiera się tam, gdzie je zostawiono
     const a = anchor(), p = (win.offsetParent || win.parentElement).getBoundingClientRect();
@@ -694,7 +755,11 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     const ti = el('div', 'ti');
     ti.innerHTML = '<b>B</b>RACHIO · DODATKI';
     h.appendChild(ti);
-    h.appendChild(el('span', 'cnt', list.filter(a => enabled[a.id]).length + ' z ' + list.length + ' włączonych'));
+    const onl = el('span', 'onl');
+    onl.title = 'Tyle osób ma teraz włączoną grę z tymi dodatkami. Liczy się tylko obecność – bez nicków.';
+    h.appendChild(onl);
+    const nOn = list.filter(a => enabled[a.id]).length;
+    h.appendChild(el('span', 'cnt', win.classList.contains('nar') ? nOn + '/' + list.length : nOn + ' z ' + list.length + ' włączonych'));
     const x = el('span', 'x', '✕');
     x.dataset.act = 'close';
     h.appendChild(x);
@@ -771,6 +836,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
       f.appendChild(r);
       win.appendChild(f);
     }
+    showLive();
     applyFilter();
     lst.scrollTop = scroll;
     det.scrollTop = detScroll;
