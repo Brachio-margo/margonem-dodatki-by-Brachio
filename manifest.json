@@ -493,6 +493,24 @@
       "file": "licznik-e2-1.2.js"
     },
     {
+      "id": "czat",
+      "name": "Czat dodatków",
+      "description": "Dokłada w czacie gry zakładkę „Czat dodatków” (złoty dymek z gwiazdką). Widzą ją i mogą w niej pisać wszyscy, którzy mają włączony ten dodatek, także na innych mapach i światach. Wiadomości nie idą przez serwer gry, a po tygodniu znikają. Podpisuje Cię nick postaci, na której grasz. Nie pisz tu haseł ani innych prywatnych danych: widzi je każdy, kto ma dodatek.",
+      "settings": [
+        {
+          "key": "sound",
+          "label": "Dźwięk przy nowej wiadomości, gdy masz otwartą inną zakładkę",
+          "type": "checkbox",
+          "default": false
+        }
+      ],
+      "group": "Interfejs",
+      "short": "Czat dodatków",
+      "icon": "M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5",
+      "version": "1.0",
+      "file": "czat-1.0.js"
+    },
+    {
       "id": "historia-lupow",
       "name": "Historia łupów",
       "description": "Okienko z ostatnimi łupami z walk, każda walka osobno: potwór, godzina, mapa i przedmioty. Najedź na przedmiot, żeby zobaczyć jego opis, albo kliknij, żeby zobaczyć nazwę. Zielony ptaszek znaczy, że masz ten przedmiot w torbie. Historia zostaje po odświeżeniu gry i jest osobna dla każdej postaci. Dodatek tylko czyta, nic nie wysyła do gry.",
