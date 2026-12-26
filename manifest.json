@@ -418,13 +418,13 @@
     {
       "id": "dobijarka",
       "name": "Dobijarka",
-      "description": "Atakuje tylko graczy, których sam wybierzesz. W okienku widać obcych graczy z mapy – kliknij jednego lub kilku albo wpisz nick. Zaznaczony gracz jest atakowany, gdy tylko wejdzie w zasięg (do 2 pól). Przycisk wstrzymuje i wznawia atakowanie. Nikogo spoza zaznaczonych nie atakuje i za nikim nie chodzi. Swoich (grupa, klan, znajomi, sojusz, Lootlog) nie ma na liście.",
+      "description": "Atakuje tylko graczy, których sam wybierzesz. W okienku widać obcych graczy z mapy – kliknij jednego lub kilku albo wpisz nick. Zaznaczony gracz jest atakowany, gdy tylko wejdzie w zasięg (do 2 pól). Przycisk wstrzymuje i wznawia atakowanie. Nikogo spoza zaznaczonych nie atakuje i za nikim nie chodzi. Swoich (grupa, klan, znajomi, sojusz, Lootlog) nie ma na liście. Krzyżyk zamyka okienko i zatrzymuje atakowanie, a kliknięcie mieczyków przy statystykach chowa je i pokazuje.",
       "warning": "Wyłącz dobijarkę z innego zestawu, żeby się nie dublowały",
       "group": "Postać i mapa",
       "short": "Dobijarka",
       "icon": "M5 4l9 9M14 4h5v5M19 4L8 15M5 13l6 6M4 20l4-4M13 16l3 3",
-      "version": "2.2",
-      "file": "dobijarka-2.2.js"
+      "version": "2.3",
+      "file": "dobijarka-2.3.js"
     },
     {
       "id": "resp-mobow",
