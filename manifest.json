@@ -312,7 +312,7 @@
     {
       "id": "snieg-postac",
       "name": "Aury postaci",
-      "description": "Świecąca obwódka na kształcie Twojej postaci i drobne efekty tuż przy niej. Kliknij wzór poniżej – zmienia się od razu, osobno dla każdej postaci. Tylko ozdoba: widzisz ją tylko Ty i znika na czas walki.",
+      "description": "Świecąca obwódka na kształcie Twojej postaci i drobne efekty tuż przy niej. Kliknij wzór poniżej – zmienia się od razu, osobno dla każdej postaci. Aurę widzą też inni gracze, którzy mają ten dodatek, a Ty widzisz ich aury. W tym celu dodatek zapisuje we wspólnej bazie świat, numer postaci i nazwę aury, nic więcej. Tylko ozdoba, znika na czas walki.",
       "settings": [
         {
           "key": "power",
@@ -345,13 +345,33 @@
           "label": "Śnieg: zostaje na ziemi",
           "type": "checkbox",
           "default": true
+        },
+        {
+          "key": "others",
+          "label": "Pokazuj aury innych graczy",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "max",
+          "label": "Ile aur innych naraz (najbliżsi)",
+          "type": "number",
+          "default": 8,
+          "min": 1,
+          "max": 30
+        },
+        {
+          "key": "share",
+          "label": "Inni widzą moją aurę",
+          "type": "checkbox",
+          "default": true
         }
       ],
       "group": "Postać i mapa",
       "short": "Aury postaci",
       "icon": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM5 16v4M3 18h4M19 15v3",
-      "version": "4.2",
-      "file": "snieg-postac-4.2.js"
+      "version": "5.0",
+      "file": "snieg-postac-5.0.js"
     },
     {
       "id": "swoi-lootlog",
