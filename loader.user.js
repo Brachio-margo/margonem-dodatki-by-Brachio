@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.18
+// @version      1.19
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -34,6 +34,8 @@
   const IS_MAIN_SITE = location.hostname === 'www.margonem.pl' || location.hostname === 'margonem.pl';
 
   const enabled = GM_getValue(ENABLED_KEY, {});
+  // „def” na liście = włączony od razu; gdy ktoś sam użył przełącznika, liczy się jego wybór
+  const isOn = (id, def) => (enabled[id] === undefined ? !!def : !!enabled[id]);
   const cache = GM_getValue(CACHE_KEY, {});
   const userSettings = GM_getValue(SETTINGS_KEY, {});
   const status = {};               // id -> 'działa' | 'z zapasu' | 'błąd: …'
@@ -198,7 +200,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   function metaOf(a) {
     return { name: a.name, description: a.description, warning: a.warning, runAt: a.runAt || 'idle', frames: !!a.frames,
       mainSite: !!a.mainSite, gm: !!a.gm, connect: a.connect || [], settings: a.settings || [],
-      group: a.group, short: a.short, icon: a.icon };
+      group: a.group, short: a.short, icon: a.icon, def: !!a.def };
   }
 
   async function loadAddons() {
@@ -212,7 +214,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     if (first === TIMEOUT) {
       for (const id in cache) {
         const c = cache[id];
-        if (enabled[id] && c.meta && c.meta.runAt === 'start' && appliesHere(c.meta)) run(id, c.meta, c.code);
+        if (c.meta && isOn(id, c.meta.def) && c.meta.runAt === 'start' && appliesHere(c.meta)) run(id, c.meta, c.code);
       }
       manifest = await manifestP;
     } else manifest = first;
@@ -224,7 +226,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
 
     const later = [];
     for (const a of list) {
-      if (!enabled[a.id]) continue;
+      if (!isOn(a.id, a.def)) continue;
       const meta = metaOf(a);
       if (!appliesHere(meta)) continue;
       let code = null, how = 'działa';
@@ -457,7 +459,8 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         else if (act.dataset.act === 'upd-close') { GM_setValue(UPD_SEEN_KEY, updateTo); showUpdate(); }
         else if (act.dataset.act === 'toggle') {
           const id = act.dataset.id;
-          enabled[id] = !enabled[id]; GM_setValue(ENABLED_KEY, enabled); changed = true; selected = id; render();
+          const a = ((manifest && manifest.addons) || []).find(z => z.id === id) || (cache[id] && cache[id].meta) || {};
+          enabled[id] = !isOn(id, a.def); GM_setValue(ENABLED_KEY, enabled); changed = true; selected = id; render();
         }
         else if (act.dataset.act === 'pick') { if (selected !== act.dataset.id) detScroll = 0; selected = act.dataset.id; render(); }
       }, true));
@@ -601,7 +604,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   const isOpen = () => !!win && win.style.display === 'flex';
   async function liveTick() {
     if (live.busy) return;
-    const now = Date.now(), active = Object.keys(enabled).some(id => enabled[id]);
+    const now = Date.now(), active = injected.size > 0;
     const send = active && now - live.tryAt >= 90000, read = isOpen() && !document.hidden && now - live.readAt >= 30000;
     if (!send && !read) return;
     live.busy = true;
@@ -715,7 +718,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   }
   function stateOf(a) {
     const st = status[a.id];
-    if (!enabled[a.id]) return st && !/^błąd/.test(st) ? ['wyłączy się po odświeżeniu', 'warn'] : ['wyłączony', ''];
+    if (!isOn(a.id, a.def)) return st && !/^błąd/.test(st) ? ['wyłączy się po odświeżeniu', 'warn'] : ['wyłączony', ''];
     if (!st) return ['zadziała po odświeżeniu', 'warn'];
     return [st, st === 'działa' ? 'ok' : st === 'z zapasu' ? 'warn' : 'err'];
   }
@@ -745,7 +748,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     const oldList = win.querySelector('.lst'), scroll = oldList ? oldList.scrollTop : 0;
     const list = manifest ? (manifest.addons || []) :
       Object.keys(cache).filter(id => cache[id].meta).map(id => Object.assign({ id, version: cache[id].version }, cache[id].meta));
-    if (!list.some(a => a.id === selected)) selected = list.length ? (list.find(a => enabled[a.id]) || list[0]).id : null;
+    if (!list.some(a => a.id === selected)) selected = list.length ? (list.find(a => isOn(a.id, a.def)) || list[0]).id : null;
     const host = win.offsetParent || win.parentElement;
     win.classList.toggle('nar', !!host && host.clientWidth > 0 && host.clientWidth < 560);
     win.textContent = '';
@@ -758,7 +761,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     const onl = el('span', 'onl');
     onl.title = 'Tyle osób ma teraz włączoną grę z tymi dodatkami. Liczy się tylko obecność – bez nicków.';
     h.appendChild(onl);
-    const nOn = list.filter(a => enabled[a.id]).length;
+    const nOn = list.filter(a => isOn(a.id, a.def)).length;
     h.appendChild(el('span', 'cnt', win.classList.contains('nar') ? nOn + '/' + list.length : nOn + ' z ' + list.length + ' włączonych'));
     const x = el('span', 'x', '✕');
     x.dataset.act = 'close';
@@ -794,7 +797,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
       const g = el('div', 'grp');
       g.appendChild(el('div', 'gr', name));
       mine.forEach(a => {
-        const on = !!enabled[a.id], st = stateOf(a);
+        const on = isOn(a.id, a.def), st = stateOf(a);
         const it = el('div', 'it' + (on ? ' on' : '') + (a.id === selected ? ' sel' : ''));
         it.dataset.search = (a.name + ' ' + (a.description || '')).toLowerCase();
         it.dataset.act = 'pick'; it.dataset.id = a.id; it.title = a.name;
