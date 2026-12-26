@@ -577,6 +577,16 @@
       "file": "depozyt-1.1.js"
     },
     {
+      "id": "motyw-stal",
+      "name": "Motyw gry: Kuta stal i złoto",
+      "description": "Zmienia wygląd gry: okna, paski, przyciski, ekwipunek, torba, czat i kula życia są z kutej stali ze złotymi zdobieniami. Mapa, postacie, przedmioty i to okno dodatków zostają bez zmian. Po wyłączeniu odśwież grę, a wróci zwykły wygląd. Jeśli używasz innego motywu gry, wyłącz go najpierw.",
+      "group": "Interfejs",
+      "short": "Motyw: Kuta stal i złoto",
+      "icon": "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 7v10M8.5 11h7",
+      "version": "1.0",
+      "file": "motyw-stal-1.0.js"
+    },
+    {
       "id": "ulepszarka",
       "name": "Ulepszarka",
       "description": "Okienko ulepszania: przeciągnij przedmiot, w zębatce okienka wybierz rzadkości i typy przedmiotów do zużycia oraz bufor. Gdy w torbie uzbiera się tyle przedmiotów, sam je wrzuca do ulepszenia. Pokazuje tempo zbierania na godzinę, dzienny limit i punkty zdobyte dzisiaj. Legend nigdy nie zużywa.",
