@@ -1,0 +1,615 @@
+{
+  "addons": [
+    {
+      "id": "e2-timer",
+      "name": "Timer E2/herosów/tytanów na mapie",
+      "description": "W prawym górnym rogu mapy pokazuje z Lootloga, kiedy respi się E2, heros albo tytan z tej mapy.",
+      "group": "E2 i łupy",
+      "short": "Timer E2, herosów i tytanów",
+      "icon": "M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9v4l3 2M9 2h6",
+      "version": "1.7",
+      "file": "e2-timer.js"
+    },
+    {
+      "id": "relog",
+      "name": "Szybki relog (także zastępca)",
+      "description": "Przelogowanie na postacie z gry, również na konto zastępcy, z zakładką w oknie przelogowania.",
+      "runAt": "start",
+      "frames": true,
+      "mainSite": true,
+      "gm": true,
+      "connect": [
+        "www.margonem.pl"
+      ],
+      "settings": [
+        {
+          "key": "side",
+          "label": "Moje postacie i postacie zastępcy obok siebie",
+          "type": "checkbox",
+          "default": false,
+          "hint": "w oknie przelogowania: po lewej moje, po prawej zastępcy, wszystkie w jednym rzędzie, rozdzielone paskiem i bez zakładki „zastępca”. Wyłączone = zakładki jak dotąd"
+        }
+      ],
+      "group": "Postać i mapa",
+      "short": "Szybki relog (także zastępca)",
+      "icon": "M4 8h13l-3-3M20 16H7l3 3",
+      "version": "6.6.5",
+      "file": "relog-6.6.5.js"
+    },
+    {
+      "id": "minutnik-ll",
+      "name": "Minutnik + Lootlog",
+      "description": "Liczba graczy z klanu przy timerach Minutnika, komunikat o respie E2 z przyciskiem przelogowania i automatyczne dodawanie timera E2 z Lootloga.",
+      "settings": [
+        {
+          "key": "leadSec",
+          "label": "Komunikat o respie wcześniej o",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 3600,
+          "unit": "s",
+          "hint": "np. 10 = komunikat 10 s przed początkiem okna respu (0 = dokładnie na początku)"
+        },
+        {
+          "key": "toastHideSec",
+          "label": "Komunikat o respie E2 znika po",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "0 = nie znika sam (zostaje do zabicia E2 albo zamknięcia ✕)"
+        },
+        {
+          "key": "killedHideSec",
+          "label": "Napis „ZBITY” znika po",
+          "type": "number",
+          "default": 60,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "0 = zostaje do zamknięcia ✕"
+        },
+        {
+          "key": "ownCharHideSec",
+          "label": "Gdy jesteś na tej postaci, komunikat znika po",
+          "type": "number",
+          "default": 5,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "dotyczy komunikatu o E2 z postaci, na której właśnie grasz (0 = jak inne komunikaty)"
+        },
+        {
+          "key": "toastOffsetY",
+          "label": "Komunikaty niżej o",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 600,
+          "unit": "px",
+          "hint": "gdy motyw gry zasłania górę mapy (zwykle wystarczy 30–40)"
+        },
+        {
+          "key": "toastLeft",
+          "label": "Komunikaty w lewym górnym rogu mapy",
+          "type": "checkbox",
+          "default": false,
+          "hint": "wyłączone = na środku u góry mapy"
+        },
+        {
+          "key": "panelMode",
+          "label": "Komunikaty w osobnym oknie (jak Minutnik)",
+          "type": "checkbox",
+          "default": false,
+          "hint": "okno można przesuwać za nagłówek i wydłużać/poszerzać za prawy dolny róg; ✕ chowa je do następnego komunikatu"
+        },
+        {
+          "key": "nextHint",
+          "label": "Gdy nic nie respi, pokaż następny E2",
+          "type": "checkbox",
+          "default": false,
+          "hint": "komunikat „Następny: [E2] …” z czasem do respu i przyciskiem przelogowania (E2 z Minutnika)"
+        },
+        {
+          "key": "nextHideSec",
+          "label": "Komunikat „Następny” znika po",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "hint": "0 = nie znika sam (zostaje do zamknięcia ✕ albo do respu tego E2)"
+        },
+        {
+          "key": "respSound",
+          "label": "Dźwięk, gdy E2 zaczyna respić",
+          "type": "checkbox",
+          "default": true,
+          "hint": "krótki dzwonek przy nowym komunikacie „zaczyna respa” (bez dźwięku przy „ZBITY” i „Następny”)"
+        },
+        {
+          "key": "soundVolume",
+          "label": "Głośność dźwięku",
+          "type": "number",
+          "default": 60,
+          "min": 0,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "headTimers",
+          "label": "Timery E2 nad główkami w oknie przelogowania",
+          "type": "checkbox",
+          "default": false,
+          "hint": "nad postacią, na której masz ustawionego E2 w Minutniku; żółty – czekamy, pomarańczowy – może się już pojawić, „stoi” – powinien już być. Zawsze najwyżej jeden na postać. Prawy przycisk myszy na timerze usuwa go (w Minutniku zostaje). Na głowie martwej postaci szary czas do wstania"
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "Minutnik + Lootlog",
+      "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
+      "version": "1.31",
+      "file": "minutnik-ll-1.31.js"
+    },
+    {
+      "id": "tytani-pasek",
+      "name": "Główki tytanów na górnym pasku",
+      "description": "Na górnym pasku gry pokazuje ruchome główki tytanów z Lootloga z czasem do respu (żółty – czekamy, pomarańczowy – trwa okno respu). Najedź na główkę, żeby zobaczyć nazwę i godziny.",
+      "settings": [
+        {
+          "key": "animate",
+          "label": "Ruchome główki",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "showHeroes",
+          "label": "Pokazuj też herosów",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "leftSide",
+          "label": "Po lewej stronie paska",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "maxCount",
+          "label": "Najwięcej główek",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 30,
+          "hint": "0 = tyle, ile się zmieści"
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "Główki tytanów na pasku",
+      "icon": "M3 19h18M4 15L3 7l5 4 4-6 4 6 5-4-1 8z",
+      "version": "1.11",
+      "file": "tytani-pasek-1.11.js"
+    },
+    {
+      "id": "kalendarz-auto",
+      "name": "Kalendarz – automatyczny odbiór prezentu",
+      "description": "Raz dziennie na każdej postaci sam otwiera dzisiejsze okienko w kalendarzu nagród (np. adwentowym) i odbiera prezent. Zaległych (płatnych) i przyszłych dni nigdy nie otwiera.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat po odebraniu prezentu",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "Przedmioty",
+      "short": "Kalendarz – odbiór prezentu",
+      "icon": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
+      "version": "1.3",
+      "file": "kalendarz-auto-1.3.js"
+    },
+    {
+      "id": "blogoslawienstwo-auto",
+      "name": "Automatyczne błogosławieństwo",
+      "description": "Pole obok plecaka: przeciągnij tam błogosławieństwo z torby. Gdy obecne się skończy, dodatek sam założy to z pola (a gdy go zabraknie – drugie takie samo z torby).",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [
+        {
+          "key": "showToast",
+          "label": "Pokazuj komunikat po założeniu błogosławieństwa",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "Przedmioty",
+      "short": "Automatyczne błogosławieństwo",
+      "icon": "M12 2v4M12 18v4M2 12h4M18 12h4M12 8l1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3z",
+      "version": "1.5",
+      "file": "blogoslawienstwo-auto.js"
+    },
+    {
+      "id": "trasa-minimapa",
+      "name": "Moja trasa na mapie",
+      "description": "Na mapie podręcznej kliknij czerwoną kropkę, przejdź swoją trasę i kliknij ją jeszcze raz. Trasa zostaje narysowana na stałe w oknie gry (każda mapa osobno). Najmocniej świeci odcinek tuż przed Tobą, a powroty tą samą drogą mają drugi kolor. Po najechaniu na kropkę: pokaż/ukryj, kolor trasy, kolor powrotów, usuń. W zębatce włączysz gotowe trasy.",
+      "settings": [
+        {
+          "key": "onGame",
+          "label": "Rysuj trasę w oknie gry",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "gameLineWidth",
+          "label": "Grubość linii w oknie gry",
+          "type": "number",
+          "default": 4,
+          "min": 1,
+          "max": 12,
+          "unit": "px"
+        },
+        {
+          "key": "onMini",
+          "label": "Rysuj trasę też na mapie podręcznej",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "lineWidth",
+          "label": "Grubość linii na mapie podręcznej",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 6,
+          "unit": "px"
+        },
+        {
+          "key": "guide",
+          "label": "Prowadź po trasie (najmocniej świeci odcinek tuż przed Tobą)",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "arrows",
+          "label": "Strzałki kierunku na trasie",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "showRoute",
+          "label": "Pokazuj trasę",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "presetWyrwy",
+          "label": "Gotowa trasa: Szepczące Wyrwy (10 map)",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "Postać i mapa",
+      "short": "Moja trasa na mapie",
+      "icon": "M5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4M19 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7",
+      "version": "1.5",
+      "file": "trasa-minimapa-1.5.js"
+    },
+    {
+      "id": "legendy-zrodlo",
+      "light": true,
+      "name": "Skąd wypada legenda",
+      "description": "W dymku legendarnego przedmiotu, pod zielonym napisem o pokonanym potworze, dopisuje: „Wypada z …” – nazwa, typ (E2, heros, kolos, tytan, też eventowe), poziom i mapa; przy wycofanych – skąd wypadały dawniej. Dane: MargoLab.",
+      "settings": [
+        {
+          "key": "showMap",
+          "label": "Pokazuj też mapę potwora",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "Skąd wypada legenda",
+      "icon": "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",
+      "version": "1.4",
+      "file": "legendy-zrodlo-1.4.js"
+    },
+    {
+      "id": "snieg-postac",
+      "def": true,
+      "mainSite": true,
+      "frames": true,
+      "name": "Aury postaci",
+      "description": "Ozdoby na Twojej postaci: 18 par skrzydeł, 49 aur, 5 pojazdów i 6 stworków, które chodzą lub latają obok. Stworka włączasz osobno, więc działa razem z aurą, skrzydłami albo pojazdem. Każda postać może mieć co innego. Twój wybór widzą też inni gracze z tym dodatkiem, a Ty widzisz ich. Dodatek jest włączony od razu, ale dopóki nic nie wybierzesz, widzisz tylko aury innych. Po wybraniu zapisuje we wspólnej bazie świat, numer postaci i nazwę wzoru, nic więcej. Na postaciach konta, na którym grasz jako zastępca, wzory ustawia tylko jego właściciel. Tylko wygląd, znika na czas walki.",
+      "settings": [
+        {
+          "key": "power",
+          "label": "Widoczność aury",
+          "type": "number",
+          "default": 100,
+          "min": 20,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "amount",
+          "label": "Śnieg: ile płatków",
+          "type": "number",
+          "default": 35,
+          "min": 5,
+          "max": 100
+        },
+        {
+          "key": "size",
+          "label": "Śnieg: wielkość płatków",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 4,
+          "unit": "px"
+        },
+        {
+          "key": "ground",
+          "label": "Śnieg: zostaje na ziemi",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "others",
+          "label": "Pokazuj aury innych graczy",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "max",
+          "label": "Ile aur innych naraz (najbliżsi)",
+          "type": "number",
+          "default": 8,
+          "min": 1,
+          "max": 30
+        },
+        {
+          "key": "share",
+          "label": "Inni widzą moją aurę",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "Postać i mapa",
+      "short": "Aury postaci",
+      "icon": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM5 16v4M3 18h4M19 15v3",
+      "version": "5.9",
+      "file": "snieg-postac-5.9.js"
+    },
+    {
+      "id": "swoi-lootlog",
+      "name": "Zielona ramka: swoi z Lootloga",
+      "description": "Gracze na mapie, którzy są teraz online w Twoim Lootlogu, dostają zieloną obwódkę na kształcie postaci. Bierze ten lootlog, który masz wybrany w Lootlogu dla danej postaci. Brak ramki nie znaczy, że to przeciwnik – ktoś swój może mieć Lootloga wyłączonego.",
+      "warning": "Wymaga włączonego Lootloga",
+      "settings": [
+        {
+          "key": "width",
+          "label": "Grubość ramki",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 4,
+          "unit": "px"
+        },
+        {
+          "key": "all",
+          "label": "Licz osoby ze wszystkich moich lootlogów",
+          "type": "checkbox",
+          "default": false
+        }
+      ],
+      "group": "Postać i mapa",
+      "short": "Swoi z Lootloga",
+      "icon": "M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM5 20c0-4 3-6 7-6M14 18l2 2 5-5",
+      "version": "1.0",
+      "file": "swoi-lootlog-1.0.js"
+    },
+    {
+      "id": "pelny-ekran",
+      "name": "Pełny ekran na telefonie i tablecie",
+      "description": "Na urządzeniach mobilnych gra po każdym odświeżeniu pyta o pełny ekran. Dodatek chowa to pytanie i włącza pełny ekran sam, gdy pierwszy raz dotkniesz ekranu – gdziekolwiek. Bez dotknięcia przeglądarka na to nie pozwala. Na komputerze nic nie robi.",
+      "settings": [
+        {
+          "key": "back",
+          "label": "Wracaj do pełnego ekranu, gdy się wyłączy",
+          "type": "checkbox",
+          "default": false
+        }
+      ],
+      "group": "Interfejs",
+      "short": "Pełny ekran",
+      "icon": "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
+      "version": "1.0",
+      "file": "pelny-ekran-1.0.js"
+    },
+    {
+      "id": "dobijarka",
+      "name": "Dobijarka",
+      "description": "Atakuje tylko graczy, których sam wybierzesz. W okienku widać obcych graczy z mapy – kliknij jednego lub kilku albo wpisz nick. Zaznaczony gracz jest atakowany, gdy tylko wejdzie w zasięg (do 2 pól). Przycisk wstrzymuje i wznawia atakowanie. Nikogo spoza zaznaczonych nie atakuje i za nikim nie chodzi. Swoich (grupa, klan, znajomi, sojusz, Lootlog) nie ma na liście. Krzyżyk zamyka okienko i zatrzymuje atakowanie, a kliknięcie mieczyków przy statystykach chowa je i pokazuje.",
+      "warning": "Wyłącz dobijarkę z innego zestawu, żeby się nie dublowały",
+      "settings": [
+        {
+          "key": "frame",
+          "label": "Czerwona ramka na zaznaczonych graczach na mapie",
+          "type": "checkbox",
+          "default": false,
+          "hint": "obwódka na kształcie postaci, żeby od razu widzieć, kogo masz zaznaczonego; znika po odznaczeniu i po zamknięciu dobijarki"
+        }
+      ],
+      "group": "Postać i mapa",
+      "short": "Dobijarka",
+      "icon": "M5 4l9 9M14 4h5v5M19 4L8 15M5 13l6 6M4 20l4-4M13 16l3 3",
+      "version": "2.4",
+      "file": "dobijarka-2.4.js"
+    },
+    {
+      "id": "resp-mobow",
+      "name": "Resp mobów na polu",
+      "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu; grupa potworów ma jeden wspólny licznik. Biały – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas liczy z oficjalnego wzoru gry: z poziomu potwora i mnożnika respu na danym świecie, z rozrzutem 10%. Liczniki pamięta po zmianie mapy i postaci.",
+      "settings": [
+        {
+          "key": "normal",
+          "label": "Zwykłe potwory",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "strong",
+          "label": "Elity, E2, herosi, kolosy i tytani",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "fontSize",
+          "label": "Wielkość cyfr",
+          "type": "number",
+          "default": 11,
+          "min": 8,
+          "max": 18,
+          "unit": "px"
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "Resp mobów na polu",
+      "icon": "M12 13V9M10 3h4M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 13l3 2",
+      "version": "1.2",
+      "file": "resp-mobow-1.2.js"
+    },
+    {
+      "id": "legendy-e2",
+      "light": true,
+      "name": "Legendy z E2",
+      "description": "Najedź na E2 na mapie – w dymku potwora zobaczysz legendy, które z niego wypadają, z obrazkiem, profesjami i czerwonym skrótem bonusu: CBK – cios bardzo krytyczny, KO – krytyczna osłona, OR – ostatni ratunek, DA – dotyk anioła, FO – fasada opieki, PO – płomienne oczyszczenie, KU – krwawa udręka, PS – przeszywająca skuteczność, OŚ – oślepienie, KL – klątwa. W zębatce włączysz to samo dla herosów, elit III, kolosów i tytanów – ich obrazki dodatek poznaje z gry, gdy zobaczysz daną legendę. Dane: MargoLab, MargoWorld.",
+      "settings": [
+        {
+          "key": "others",
+          "label": "Pokazuj też dla herosów, elit III, kolosów i tytanów",
+          "type": "checkbox",
+          "default": false
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "Legendy z E2",
+      "icon": "M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z",
+      "version": "1.6",
+      "file": "legendy-e2-1.6.js"
+    },
+    {
+      "id": "licznik-e2",
+      "name": "Licznik zbić E2",
+      "description": "Gdy stoisz na mapie, na której respi się E2, w prawym górnym rogu mapy (pod timerem E2) pokazuje, ile razy już go zbito. Liczby bierze z okna gry „Świat” → „Twoje statystyki”, więc liczą się też wcześniejsze zbicia. Statystyki są wspólne dla wszystkich postaci konta na danym świecie.",
+      "group": "E2 i łupy",
+      "short": "Licznik zbić E2",
+      "icon": "M5 5v14M9 5v14M13 5v14M17 5v14M3 16L20 8",
+      "version": "1.2",
+      "file": "licznik-e2-1.2.js"
+    },
+    {
+      "id": "czat",
+      "def": true,
+      "name": "Czat dodatków",
+      "description": "Dokłada w czacie gry zakładkę „Czat dodatków” (złoty dymek z gwiazdką). Widzą ją i mogą w niej pisać wszyscy, którzy mają włączony ten dodatek, także na innych mapach i światach. Wiadomości nie idą przez serwer gry, a po godzinie znikają. Dodatek jest włączony od razu u każdego – możesz go wyłączyć przełącznikiem. Podpisuje Cię nick Twojej głównej postaci, a kliknięcie w „jako …” nad polem do pisania pozwala wybrać inny. Nie pisz tu haseł ani innych prywatnych danych: widzi je każdy, kto ma dodatek.",
+      "settings": [
+        {
+          "key": "sound",
+          "label": "Dźwięk przy nowej wiadomości, gdy masz otwartą inną zakładkę",
+          "type": "checkbox",
+          "default": false
+        }
+      ],
+      "group": "Interfejs",
+      "short": "Czat dodatków",
+      "icon": "M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5",
+      "version": "1.5",
+      "file": "czat-1.5.js"
+    },
+    {
+      "id": "historia-lupow",
+      "name": "Historia łupów",
+      "description": "Okienko z ostatnimi łupami z walk, każda walka osobno: potwór, godzina, mapa i przedmioty. Najedź na przedmiot, żeby zobaczyć jego opis, albo kliknij, żeby zobaczyć nazwę. Zielony ptaszek znaczy, że masz ten przedmiot w torbie. Historia zostaje po odświeżeniu gry i jest osobna dla każdej postaci. Dodatek tylko czyta, nic nie wysyła do gry.",
+      "settings": [
+        {
+          "key": "count",
+          "label": "Ile ostatnich łupów pokazywać",
+          "type": "number",
+          "default": 10,
+          "min": 3,
+          "max": 100
+        },
+        {
+          "key": "common",
+          "label": "Zapisuj też zwykłe przedmioty",
+          "type": "checkbox",
+          "default": true
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "Historia łupów",
+      "icon": "M5 8h14v12H5zM5 8l2-4h10l2 4M12 11v4l3 1.5",
+      "version": "1.2",
+      "file": "historia-lupow-1.2.js"
+    },
+    {
+      "id": "niszczarka",
+      "name": "Niszczarka neutralnych",
+      "description": "Okienko z listą zwykłych i unikatowych przedmiotów neutralnych z torby. Odznacz, co ma zostać, albo kliknij „chroń”, żeby dana rzecz nigdy nie trafiała na listę. Niszczy dopiero po potwierdzeniu, po jednym przedmiocie co 5 sekund. Nigdy nie rusza heroicznych, legendarnych, questowych ani przedmiotów innego typu.",
+      "warning": "Zniszczonych przedmiotów nie da się odzyskać",
+      "settings": [],
+      "group": "Przedmioty",
+      "short": "Niszczarka neutralnych",
+      "icon": "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",
+      "version": "1.1",
+      "file": "niszczarka-1.1.js"
+    },
+    {
+      "id": "depozyt",
+      "name": "Porządek w depozycie",
+      "description": "Gdy otworzysz swój depozyt, obok pojawia się panel. „Połącz stosy” zbiera takie same przedmioty w pełne stosy: wyjmuje je na chwilę do torby, łączy i odkłada. „Ułóż” ustawia przedmioty według typu, rzadkości, poziomu albo nazwy, na jednej karcie albo na wszystkich. Układ można cofnąć. Potrzebne są 2 wolne pola w torbie i 1 w depozycie. Nigdy nie łączy legendarnych, zwojów czerwonego smoka ani błogosławieństw i niczego nie używa. Depozytu klanowego nie rusza.",
+      "warning": "Nie zamykaj depozytu, dopóki dodatek pracuje",
+      "settings": [
+        {
+          "key": "gap",
+          "label": "Przerwa między ruchami",
+          "type": "number",
+          "default": 500,
+          "min": 350,
+          "max": 3000,
+          "unit": "ms"
+        }
+      ],
+      "group": "Przedmioty",
+      "short": "Porządek w depozycie",
+      "icon": "M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM16.5 13v6M13.5 16h6",
+      "version": "1.1",
+      "file": "depozyt-1.1.js"
+    },
+    {
+      "id": "motyw-stal",
+      "name": "Motyw gry: Kuta stal i złoto",
+      "description": "Zmienia wygląd gry: okna, paski, przyciski, ekwipunek, torba, czat i kula życia są z kutej stali ze złotymi zdobieniami. Mapa, postacie, przedmioty i to okno dodatków zostają bez zmian. Po wyłączeniu odśwież grę, a wróci zwykły wygląd. Jeśli używasz innego motywu gry, wyłącz go najpierw.",
+      "group": "Interfejs",
+      "short": "Motyw: Kuta stal i złoto",
+      "icon": "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 7v10M8.5 11h7",
+      "version": "1.0",
+      "file": "motyw-stal-1.0.js"
+    },
+    {
+      "id": "ulepszarka",
+      "name": "Ulepszarka",
+      "description": "Okienko ulepszania: przeciągnij przedmiot, w zębatce okienka wybierz rzadkości i typy przedmiotów do zużycia oraz bufor. Gdy w torbie uzbiera się tyle przedmiotów, sam je wrzuca do ulepszenia. Pokazuje tempo zbierania na godzinę, dzienny limit i punkty zdobyte dzisiaj. Legend nigdy nie zużywa.",
+      "warning": "Na własną odpowiedzialność",
+      "settings": [],
+      "group": "Przedmioty",
+      "short": "Ulepszarka",
+      "icon": "M12 21V9M6 14l6-6 6 6M6 4h12",
+      "version": "1.27",
+      "file": "ulepszarka-1.27.js"
+    }
+  ],
+  "loader": "1.20"
+}
