@@ -599,6 +599,28 @@
       "file": "motyw-stal-1.0.js"
     },
     {
+      "id": "teleport-e2",
+      "name": "Czas E2 na teleportach (testowy)",
+      "description": "Na teleportach, które prowadzą na mapę z E2, pokazuje czas respu z Lootloga. Żółty czas: jeszcze czekamy, pomarańczowy: może się pojawić w każdej chwili, zielone „minął”: czas się skończył i nie ma nowego timera. Teleporty bez timera zostają bez napisu.",
+      "settings": [
+        {
+          "key": "late",
+          "label": "Jak długo pokazywać „minął”",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 720,
+          "unit": "min",
+          "hint": "potem napis znika"
+        }
+      ],
+      "group": "E2 i łupy",
+      "short": "E2 na teleportach (testowy)",
+      "icon": "M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10M12 8v3l2 1.5",
+      "version": "1.0",
+      "file": "teleport-e2-1.0.js"
+    },
+    {
       "id": "plecak",
       "name": "Sortownik plecaka (testowy)",
       "description": "Rozkłada rzeczy do toreb tak, jak sobie ustawisz. Okno otwierasz prawym przyciskiem na pierwszej torbie. Sam wybierasz, co idzie do której torby, osobno sprzęt związany i niezwiązany, możesz też dodać własne reguły po nazwie. Błogosławieństwa układa od legendarnych do zwykłych, a teleporty rodzajami: kamienie do kamieni, zwoje do zwojów, i w każdym rodzaju te na tę samą mapę obok siebie. Każdy rodzaj zaczyna od nowego rzędu, gdy starczy miejsca. Niczego nie używa, nie łączy i nie wyrzuca.",
