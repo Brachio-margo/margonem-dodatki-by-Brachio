@@ -299,7 +299,7 @@
       "id": "legendy-zrodlo",
       "light": true,
       "name": "Skąd wypada legenda",
-      "description": "W dymku legendarnego przedmiotu, pod zielonym napisem o pokonanym potworze, dopisuje: „Wypada z …” – nazwa, typ (E2, heros, kolos, tytan, też eventowe), poziom i mapa; przy wycofanych – skąd wypadały dawniej. Dane: MargoLab.",
+      "description": "Najedź na legendę, a w jej okienku zobaczysz, z czego wypada: nazwę potwora, jego typ, poziom i mapę. Działa też przy wycofanych legendach.",
       "settings": [
         {
           "key": "showMap",
