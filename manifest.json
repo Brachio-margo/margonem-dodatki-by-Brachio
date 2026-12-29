@@ -3,7 +3,7 @@
     {
       "id": "e2-timer",
       "name": "Timer E2/herosów/tytanów na mapie",
-      "description": "W prawym górnym rogu mapy pokazuje z Lootloga, kiedy respi się E2, heros albo tytan z tej mapy.",
+      "description": "Timery E2, herosów i tytanów w prawym górnym rogu mapy gry. Dzięki nim od razu widzisz, czy coś właśnie respi, np. na przelocie.",
       "group": "E2 i łupy",
       "short": "Timer E2, herosów i tytanów",
       "icon": "M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9v4l3 2M9 2h6",
@@ -38,8 +38,8 @@
     },
     {
       "id": "minutnik-ll",
-      "name": "Minutnik + Lootlog",
-      "description": "Liczba graczy z klanu przy timerach Minutnika, komunikat o respie E2 z przyciskiem przelogowania i automatyczne dodawanie timera E2 z Lootloga.",
+      "name": "Minutnik z Lootloga",
+      "description": "Komunikat o respie E2 z przyciskiem, który od razu przelogowuje na właściwą postać. Dodatek sam dopisuje też timery E2 z Lootloga do Minutnika wbudowanego w grę.",
       "settings": [
         {
           "key": "leadSec",
@@ -147,15 +147,15 @@
         }
       ],
       "group": "E2 i łupy",
-      "short": "Minutnik + Lootlog",
+      "short": "Minutnik z Lootloga",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
       "version": "1.32",
       "file": "minutnik-ll-1.32.js"
     },
     {
       "id": "tytani-pasek",
-      "name": "Główki tytanów na górnym pasku",
-      "description": "Na górnym pasku gry pokazuje ruchome główki tytanów z Lootloga z czasem do respu (żółty – czekamy, pomarańczowy – trwa okno respu). Najedź na główkę, żeby zobaczyć nazwę i godziny.",
+      "name": "Respy tytanów na pasku",
+      "description": "Na górnym pasku gry pojawiają się główki tytanów razem z czasem ich respu. Żółty czas – jeszcze nie respi, ale mamy timer. Pomarańczowy – właśnie respi.",
       "settings": [
         {
           "key": "animate",
@@ -186,7 +186,7 @@
         }
       ],
       "group": "E2 i łupy",
-      "short": "Główki tytanów na pasku",
+      "short": "Respy tytanów na pasku",
       "icon": "M3 19h18M4 15L3 7l5 4 4-6 4 6 5-4-1 8z",
       "version": "1.11",
       "file": "tytani-pasek-1.11.js"
