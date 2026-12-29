@@ -601,7 +601,7 @@
     {
       "id": "plecak",
       "name": "Sortownik plecaka (testowy)",
-      "description": "Rozkłada rzeczy do toreb tak, jak sobie ustawisz. Okno otwierasz prawym przyciskiem na pierwszej torbie. Sam wybierasz, co idzie do której torby, osobno sprzęt związany i niezwiązany, możesz też dodać własne reguły po nazwie. Błogosławieństwa układa od legendarnych do zwykłych, a teleporty na tę samą mapę kładzie obok siebie. Niczego nie używa, nie łączy i nie wyrzuca.",
+      "description": "Rozkłada rzeczy do toreb tak, jak sobie ustawisz. Okno otwierasz prawym przyciskiem na pierwszej torbie. Sam wybierasz, co idzie do której torby, osobno sprzęt związany i niezwiązany, możesz też dodać własne reguły po nazwie. Błogosławieństwa układa od legendarnych do zwykłych, a teleporty rodzajami: kamienie do kamieni, zwoje do zwojów, i w każdym rodzaju te na tę samą mapę obok siebie. Niczego nie używa, nie łączy i nie wyrzuca.",
       "settings": [
         {
           "key": "gap",
@@ -617,8 +617,8 @@
       "group": "Przedmioty",
       "short": "Sortownik plecaka (testowy)",
       "icon": "M8 7V5a4 4 0 0 1 8 0v2M5 9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11H5zM9 13h6M12 13v4",
-      "version": "1.0",
-      "file": "plecak-1.0.js"
+      "version": "1.1",
+      "file": "plecak-1.1.js"
     },
     {
       "id": "ulepszarka",
