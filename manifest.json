@@ -149,8 +149,8 @@
       "group": "E2 i łupy",
       "short": "Minutnik + Lootlog",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
-      "version": "1.31",
-      "file": "minutnik-ll-1.31.js"
+      "version": "1.32",
+      "file": "minutnik-ll-1.32.js"
     },
     {
       "id": "tytani-pasek",
