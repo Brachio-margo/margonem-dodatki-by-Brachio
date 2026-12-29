@@ -599,6 +599,28 @@
       "file": "motyw-stal-1.0.js"
     },
     {
+      "id": "plecak",
+      "name": "Sortownik plecaka (testowy)",
+      "description": "Rozkłada rzeczy do toreb tak, jak sobie ustawisz. Okno otwierasz prawym przyciskiem na pierwszej torbie. Sam wybierasz, co idzie do której torby, osobno sprzęt związany i niezwiązany, możesz też dodać własne reguły po nazwie. Błogosławieństwa układa od legendarnych do zwykłych, a teleporty na tę samą mapę kładzie obok siebie. Niczego nie używa, nie łączy i nie wyrzuca.",
+      "settings": [
+        {
+          "key": "gap",
+          "label": "Przerwa między ruchami",
+          "type": "number",
+          "default": 400,
+          "min": 300,
+          "max": 2000,
+          "unit": "ms",
+          "hint": "większa liczba = wolniej"
+        }
+      ],
+      "group": "Przedmioty",
+      "short": "Sortownik plecaka (testowy)",
+      "icon": "M8 7V5a4 4 0 0 1 8 0v2M5 9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11H5zM9 13h6M12 13v4",
+      "version": "1.0",
+      "file": "plecak-1.0.js"
+    },
+    {
       "id": "ulepszarka",
       "name": "Ulepszarka",
       "description": "Okienko ulepszania: przeciągnij przedmiot, w zębatce okienka wybierz rzadkości i typy przedmiotów do zużycia oraz bufor. Gdy w torbie uzbiera się tyle przedmiotów, sam je wrzuca do ulepszenia. Pokazuje tempo zbierania na godzinę, dzienny limit i punkty zdobyte dzisiaj. Legend nigdy nie zużywa.",
@@ -611,5 +633,5 @@
       "file": "ulepszarka-1.27.js"
     }
   ],
-  "loader": "1.20"
+  "loader": "1.21"
 }

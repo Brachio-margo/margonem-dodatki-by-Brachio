@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.20
+// @version      1.21
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -717,6 +717,14 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   // Ikona i grupa przychodzą z listy na GitHubie, więc nowe dodatki nie wymagają aktualizacji loadera.
   // Ikona to sam kształt (ścieżka SVG); bez niej dodatek dostaje pierwszą literę nazwy.
   const GROUPS = ['E2 i łupy', 'Postać i mapa', 'Przedmioty'], OTHER = 'Inne';
+  // dopisek „(testowy)” w tytule na pomarańczowo, reszta tytułu bez zmian
+  function titled(node, text) {
+    String(text || '').split(/(\(testowy\))/).forEach(t => {
+      if (t !== '(testowy)') { if (t) node.appendChild(document.createTextNode(t)); return; }
+      const m = el('span', null, t); m.style.setProperty('color', '#ff9a2e', 'important'); node.appendChild(m);
+    });
+    return node;
+  }
   function putIcon(box, a) {
     if (typeof a.icon === 'string' && /^[MmLlHhVvCcSsQqTtAaZz0-9\s.,-]{3,600}$/.test(a.icon)) {
       const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
@@ -813,7 +821,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         it.dataset.search = (a.name + ' ' + (a.description || '')).toLowerCase();
         it.dataset.act = 'pick'; it.dataset.id = a.id; it.title = a.name;
         it.appendChild(putIcon(el('div', 'ic'), a));
-        it.appendChild(el('div', 'nm', a.short || a.name));
+        it.appendChild(titled(el('div', 'nm'), a.short || a.name));
         if (st[1] === 'err' || st[1] === 'warn') { const b = el('div', 'bad ' + st[1]); b.title = st[0]; it.appendChild(b); }
         const sw = el('div', 'sw' + (on ? ' on' : ''));
         sw.dataset.act = 'toggle'; sw.dataset.id = a.id; sw.title = on ? 'Wyłącz' : 'Włącz';
@@ -830,7 +838,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     if (a) {
       const top = el('div', 'top'), inf = el('div'), st = stateOf(a);
       top.appendChild(putIcon(el('div', 'big'), a));
-      inf.appendChild(el('div', 'n', a.name));
+      inf.appendChild(titled(el('div', 'n'), a.name));
       inf.appendChild(el('div', 's ' + st[1], st[0] + ' · wersja ' + a.version));
       top.appendChild(inf);
       det.appendChild(top);
