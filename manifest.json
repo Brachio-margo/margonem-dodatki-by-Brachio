@@ -449,8 +449,8 @@
     },
     {
       "id": "resp-mobow",
-      "name": "Resp mobów na polu",
-      "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu; grupa potworów ma jeden wspólny licznik. Biały – jeszcze nie może wrócić, żółty – ostatnie 10 s, zielony – może pojawić się w każdej chwili (odlicza do najpóźniejszego terminu). Czas liczy z oficjalnego wzoru gry: z poziomu potwora i mnożnika respu na danym świecie, z rozrzutem 10%. Liczniki pamięta po zmianie mapy i postaci.",
+      "name": "Czas respu mobów",
+      "description": "Na polu, na którym padł potwór, odlicza czas do jego powrotu. Grupa potworów ma jeden wspólny licznik.",
       "settings": [
         {
           "key": "normal",
@@ -475,7 +475,7 @@
         }
       ],
       "group": "E2 i łupy",
-      "short": "Resp mobów na polu",
+      "short": "Czas respu mobów",
       "icon": "M12 13V9M10 3h4M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 13l3 2",
       "version": "1.2",
       "file": "resp-mobow-1.2.js"
@@ -484,7 +484,7 @@
       "id": "legendy-e2",
       "light": true,
       "name": "Legendy z E2",
-      "description": "Najedź na E2 na mapie – w dymku potwora zobaczysz legendy, które z niego wypadają, z obrazkiem, profesjami i czerwonym skrótem bonusu: CBK – cios bardzo krytyczny, KO – krytyczna osłona, OR – ostatni ratunek, DA – dotyk anioła, FO – fasada opieki, PO – płomienne oczyszczenie, KU – krwawa udręka, PS – przeszywająca skuteczność, OŚ – oślepienie, KL – klątwa. W zębatce włączysz to samo dla herosów, elit III, kolosów i tytanów – ich obrazki dodatek poznaje z gry, gdy zobaczysz daną legendę. Dane: MargoLab, MargoWorld.",
+      "description": "Najedź na E2 na mapie, a w jego okienku zobaczysz legendy, które z niego wypadają: z obrazkiem, profesjami i czerwonym skrótem bonusu.",
       "settings": [
         {
           "key": "others",
