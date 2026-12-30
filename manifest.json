@@ -42,115 +42,263 @@
       "description": "Komunikat o respie E2 z przyciskiem, który od razu przelogowuje na właściwą postać. Dodatek sam dopisuje też timery E2 z Lootloga do Minutnika wbudowanego w grę.",
       "settings": [
         {
+          "key": "place",
+          "group": "Komunikat o respie E2",
+          "label": "Gdzie pokazywać komunikaty",
+          "short": "Gdzie",
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "from": [
+            [
+              "panelMode",
+              2
+            ],
+            [
+              "toastLeft",
+              1
+            ]
+          ],
+          "options": [
+            [
+              0,
+              "na środku u góry"
+            ],
+            [
+              1,
+              "w lewym rogu mapy"
+            ],
+            [
+              2,
+              "w osobnym oknie"
+            ]
+          ],
+          "hint": "0 = na środku u góry mapy, 1 = w lewym górnym rogu, 2 = w osobnym oknie"
+        },
+        {
           "key": "leadSec",
+          "group": "Komunikat o respie E2",
           "label": "Komunikat o respie wcześniej o",
+          "short": "Kiedy",
           "type": "number",
           "default": 0,
           "min": 0,
           "max": 3600,
           "unit": "s",
-          "hint": "np. 10 = komunikat 10 s przed początkiem okna respu (0 = dokładnie na początku)"
+          "options": [
+            [
+              0,
+              "gdy zaczyna się resp"
+            ],
+            [
+              10,
+              "10 s wcześniej"
+            ],
+            [
+              30,
+              "30 s wcześniej"
+            ],
+            [
+              60,
+              "1 min wcześniej"
+            ],
+            [
+              300,
+              "5 min wcześniej"
+            ]
+          ],
+          "hint": "0 = dokładnie na początku okna respu"
         },
         {
           "key": "toastHideSec",
+          "group": "Komunikat o respie E2",
           "label": "Komunikat o respie E2 znika po",
+          "short": "Znika",
           "type": "number",
           "default": 0,
           "min": 0,
           "max": 86400,
           "unit": "s",
-          "hint": "0 = nie znika sam (zostaje do zabicia E2 albo zamknięcia ✕)"
+          "options": [
+            [
+              0,
+              "nie znika sam"
+            ],
+            [
+              10,
+              "po 10 s"
+            ],
+            [
+              30,
+              "po 30 s"
+            ],
+            [
+              60,
+              "po 1 min"
+            ],
+            [
+              300,
+              "po 5 min"
+            ]
+          ],
+          "hint": "0 = nie znika sam (zostaje do zabicia E2 albo zamknięcia ✕)",
+          "tip": "Zawsze zniknie, gdy E2 zostanie zbity albo klikniesz ✕"
+        },
+        {
+          "key": "respSound",
+          "group": "Dźwięk",
+          "label": "Dzwonek, gdy E2 zaczyna respić",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "soundVolume",
+          "group": "Dźwięk",
+          "label": "Głośność dźwięku",
+          "short": "Głośność",
+          "type": "number",
+          "range": true,
+          "default": 60,
+          "min": 0,
+          "max": 100,
+          "unit": "%",
+          "need": "respSound"
+        },
+        {
+          "key": "nextHint",
+          "group": "Następny E2",
+          "label": "Gdy nic nie respi, pokaż następny E2",
+          "short": "Gdy nic nie respi, pokaż, co będzie następne",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "nextHideSec",
+          "group": "Następny E2",
+          "label": "Komunikat „Następny” znika po",
+          "short": "Znika",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 86400,
+          "unit": "s",
+          "options": [
+            [
+              0,
+              "nie znika sam"
+            ],
+            [
+              10,
+              "po 10 s"
+            ],
+            [
+              30,
+              "po 30 s"
+            ],
+            [
+              60,
+              "po 1 min"
+            ],
+            [
+              300,
+              "po 5 min"
+            ]
+          ],
+          "need": "nextHint",
+          "hint": "0 = nie znika sam (zostaje do zamknięcia ✕ albo do respu tego E2)"
+        },
+        {
+          "key": "headTimers",
+          "group": "Okno przelogowania",
+          "label": "Timery E2 nad główkami w oknie przelogowania",
+          "short": "Czas respu nad główkami postaci",
+          "type": "checkbox",
+          "default": false,
+          "hint": "żółty – czekamy, pomarańczowy – może się już pojawić, „stoi” – powinien już być",
+          "tip": "Żółty: czekamy, pomarańczowy: może się pojawić, „stoi”: powinien już być"
         },
         {
           "key": "killedHideSec",
+          "group": "Rzadziej używane",
           "label": "Napis „ZBITY” znika po",
+          "short": "Napis „ZBITY” znika",
           "type": "number",
           "default": 60,
           "min": 0,
           "max": 86400,
           "unit": "s",
+          "options": [
+            [
+              0,
+              "nie znika sam"
+            ],
+            [
+              10,
+              "po 10 s"
+            ],
+            [
+              30,
+              "po 30 s"
+            ],
+            [
+              60,
+              "po 1 min"
+            ],
+            [
+              300,
+              "po 5 min"
+            ]
+          ],
           "hint": "0 = zostaje do zamknięcia ✕"
         },
         {
           "key": "ownCharHideSec",
+          "group": "Rzadziej używane",
           "label": "Gdy jesteś na tej postaci, komunikat znika po",
+          "short": "Gdy już grasz na tej postaci, znika",
           "type": "number",
           "default": 5,
           "min": 0,
           "max": 86400,
           "unit": "s",
-          "hint": "dotyczy komunikatu o E2 z postaci, na której właśnie grasz (0 = jak inne komunikaty)"
+          "options": [
+            [
+              0,
+              "jak zwykle"
+            ],
+            [
+              5,
+              "po 5 s"
+            ],
+            [
+              10,
+              "po 10 s"
+            ],
+            [
+              30,
+              "po 30 s"
+            ]
+          ],
+          "hint": "0 = jak inne komunikaty"
         },
         {
           "key": "toastOffsetY",
+          "group": "Rzadziej używane",
           "label": "Komunikaty niżej o",
           "type": "number",
           "default": 0,
           "min": 0,
           "max": 600,
           "unit": "px",
-          "hint": "gdy motyw gry zasłania górę mapy (zwykle wystarczy 30–40)"
-        },
-        {
-          "key": "toastLeft",
-          "label": "Komunikaty w lewym górnym rogu mapy",
-          "type": "checkbox",
-          "default": false,
-          "hint": "wyłączone = na środku u góry mapy"
-        },
-        {
-          "key": "panelMode",
-          "label": "Komunikaty w osobnym oknie (jak Minutnik)",
-          "type": "checkbox",
-          "default": false,
-          "hint": "okno można przesuwać za nagłówek i wydłużać/poszerzać za prawy dolny róg; ✕ chowa je do następnego komunikatu"
-        },
-        {
-          "key": "nextHint",
-          "label": "Gdy nic nie respi, pokaż następny E2",
-          "type": "checkbox",
-          "default": false,
-          "hint": "komunikat „Następny: [E2] …” z czasem do respu i przyciskiem przelogowania (E2 z Minutnika)"
-        },
-        {
-          "key": "nextHideSec",
-          "label": "Komunikat „Następny” znika po",
-          "type": "number",
-          "default": 0,
-          "min": 0,
-          "max": 86400,
-          "unit": "s",
-          "hint": "0 = nie znika sam (zostaje do zamknięcia ✕ albo do respu tego E2)"
-        },
-        {
-          "key": "respSound",
-          "label": "Dźwięk, gdy E2 zaczyna respić",
-          "type": "checkbox",
-          "default": true,
-          "hint": "krótki dzwonek przy nowym komunikacie „zaczyna respa” (bez dźwięku przy „ZBITY” i „Następny”)"
-        },
-        {
-          "key": "soundVolume",
-          "label": "Głośność dźwięku",
-          "type": "number",
-          "default": 60,
-          "min": 0,
-          "max": 100,
-          "unit": "%"
-        },
-        {
-          "key": "headTimers",
-          "label": "Timery E2 nad główkami w oknie przelogowania",
-          "type": "checkbox",
-          "default": false,
-          "hint": "nad postacią, na której masz ustawionego E2 w Minutniku; żółty – czekamy, pomarańczowy – może się już pojawić, „stoi” – powinien już być. Zawsze najwyżej jeden na postać. Prawy przycisk myszy na timerze usuwa go (w Minutniku zostaje). Na głowie martwej postaci szary czas do wstania"
+          "hint": "gdy motyw gry zasłania górę mapy (zwykle wystarczy 30–40)",
+          "tip": "Gdy motyw gry zasłania górę mapy, wpisz 30–40"
         }
       ],
       "group": "E2 i łupy",
       "short": "Minutnik z Lootloga",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
-      "version": "1.32",
-      "file": "minutnik-ll-1.32.js"
+      "version": "1.33",
+      "file": "minutnik-ll-1.33.js"
     },
     {
       "id": "tytani-pasek",
@@ -661,5 +809,5 @@
       "file": "ulepszarka-1.27.js"
     }
   ],
-  "loader": "1.22"
+  "loader": "1.23"
 }

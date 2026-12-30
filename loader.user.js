@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.22
+// @version      1.23
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -172,7 +172,9 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   function settingsFor(id, meta) {
     const out = {};
     (meta.settings || []).forEach(st => { out[st.key] = st.default; });
-    return Object.assign(out, userSettings[id] || {});
+    const mine = userSettings[id] || {}; Object.assign(out, mine);
+    (meta.settings || []).forEach(st => { if (st.from && mine[st.key] == null) { const o = st.from.find(q => mine[q[0]]); if (o) out[st.key] = o[1]; } });      // przejęte ze starszych ustawień
+    return out;
   }
 
   // Dodatek dostaje ustawienia jako MDL_SETTINGS; zmiany w zębatce przychodzą na bieżąco zdarzeniem „mdl-settings”
@@ -369,6 +371,19 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     #mdl-win .set input[type=number]:focus { border-color:#2f8fd0; }
     #mdl-win .set .unit { flex:none; width:16px; color:#9fb6c0; font-size:11.5px; }
     #mdl-win .set .hint { margin-top:-5px; color:#8ba3ad; font-size:11px; }
+    #mdl-win .set .one { display:flex; flex-direction:column; gap:8px; }
+    #mdl-win .set .sec { display:flex; flex-direction:column; gap:8px; }
+    #mdl-win .set.gset { background:none; padding:0; gap:8px; }
+    #mdl-win .set.gset .sec { padding:10px 12px 11px; border-radius:8px; background:#0f1d23; }
+    #mdl-win .set.gset .hint { margin-top:-5px; }
+    #mdl-win .set select { flex:none; width:148px; height:25px; background:#0a1013; color:#fff; border:1px solid #1a4657; border-radius:5px; padding:0 4px; outline:none; font:12px Arimo, Arial, sans-serif; cursor:pointer; }
+    #mdl-win .set select:focus { border-color:#2f8fd0; }
+    #mdl-win .set input[type=range] { flex:none; width:108px; accent-color:#2f8fd0; color-scheme:dark; cursor:pointer; }
+    #mdl-win .set .unit.val { width:32px; text-align:right; color:#e6eef1; }
+    #mdl-win .set input.sw2 { appearance:none; -webkit-appearance:none; flex:none; width:32px; height:18px; border-radius:9px; background:#3b4a50; position:relative; transition:background .15s; }
+    #mdl-win .set input.sw2::after { content:''; position:absolute; left:2px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:left .15s; }
+    #mdl-win .set input.sw2:checked { background:#2f8fd0; } #mdl-win .set input.sw2:checked::after { left:16px; }
+    #mdl-win .set .one.dim { opacity:.45; }
     #mdl-win .mut { color:#8ba3ad; } #mdl-win .empty, #mdl-win .note { color:#9fb6c0; padding:10px 12px; } #mdl-win .note { color:#ffd84d; }
     #mdl-win .f { flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 12px; color:#ffd84d; background:#2e2608; }
     #mdl-win .r { flex:none; padding:5px 12px; border-radius:6px; cursor:pointer; color:#fff; font-weight:bold; background:#1f6fa6; }
@@ -673,45 +688,51 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
 
   let selected = null, detScroll = 0;                             // dodatek pokazany po prawej
 
+  // Zwykły dodatek: lista jak dotąd. Gdy ustawienia mają „group”, każda grupa dostaje swój nagłówek i ramkę, a w niej:
+  // short/tip = krótszy napis i opis (label/hint widzą starsze wersje panelu), options = wybór z listy, range = suwak,
+  // need = przygaś, gdy inne ustawienie jest wyłączone.
   function settingsBox(a) {
-    const meta = metaOf(a);
-    const cur = settingsFor(a.id, meta);
-    const box = el('div', 'set');
-    box.appendChild(el('div', 'h', 'Ustawienia'));
-    meta.settings.forEach(st => {
-      const r = el('label');
-      const inp = el('input');
-      if (st.type === 'checkbox') {
-        inp.type = 'checkbox';
-        inp.checked = !!cur[st.key];
-        r.appendChild(inp);
-        r.appendChild(el('span', null, st.label || st.key));
-      } else {
-        inp.type = 'number';
-        if (st.min != null) inp.min = st.min;
-        if (st.max != null) inp.max = st.max;
-        inp.step = st.step || 1;
-        inp.value = cur[st.key] != null ? cur[st.key] : '';
-        r.appendChild(el('span', null, st.label || st.key));
-        r.appendChild(inp);
-        r.appendChild(el('em', 'unit', st.unit || '')).style.fontStyle = 'normal';
-      }
-      inp.addEventListener('change', () => {
-        let v = st.type === 'checkbox' ? inp.checked : Number(inp.value);
-        if (st.type !== 'checkbox') {
-          if (!isFinite(v)) v = st.default;
-          if (st.min != null) v = Math.max(st.min, v);
-          if (st.max != null) v = Math.min(st.max, v);
-          inp.value = v;
+    const meta = metaOf(a), cur = settingsFor(a.id, meta), box = el('div', 'set'), rows = [];
+    const parts = []; meta.settings.forEach(st => { const g = st.group || ''; let p = parts.find(x => x.g === g); if (!p) parts.push(p = { g, l: [] }); p.l.push(st); });
+    const plain = parts.length === 1 && !parts[0].g; if (plain) box.appendChild(el('div', 'h', 'Ustawienia')); else box.classList.add('gset');
+    const show = () => rows.forEach(([st, w]) => w.classList.toggle('dim', !!st.need && !cur[st.need]));
+    const save = (st, v) => {
+      cur[st.key] = v; userSettings[a.id] = Object.assign({}, userSettings[a.id], { [st.key]: v });
+      GM_setValue(SETTINGS_KEY, userSettings); pushSettings(a.id, meta); show(); // działa od razu, bez odświeżania
+    };
+    parts.forEach(p => {
+      const sec = el('div', 'sec'); box.appendChild(sec); if (p.g) sec.appendChild(el('div', 'h', p.g));
+      p.l.forEach(st => {
+        const w = el('div', 'one'), r = el('label'), name = el('span', null, (!plain && st.short) || st.label || st.key); let inp;
+        if (st.type === 'checkbox') {
+          inp = el('input'); inp.type = 'checkbox'; inp.checked = !!cur[st.key];
+          if (plain) r.append(inp, name); else { inp.className = 'sw2'; r.append(name, inp); }
+          inp.addEventListener('change', () => save(st, inp.checked));
+        } else if (st.options) {
+          inp = el('select'); const l = st.options.slice(), now = cur[st.key] == null ? l[0][0] : cur[st.key];
+          if (!l.some(o => o[0] === now)) l.push([now, now + (st.unit ? ' ' + st.unit : '')]);       // własna wartość wpisana w starszej wersji zostaje na liście
+          l.forEach(([v, t]) => { const o = el('option', null, t); o.value = String(v); o.selected = v === now; inp.appendChild(o); });
+          inp.addEventListener('change', () => { const o = l.find(q => String(q[0]) === inp.value); if (o) save(st, o[0]); });
+          r.append(name, inp);
+        } else {
+          inp = el('input'); inp.type = st.range ? 'range' : 'number';
+          if (st.min != null) inp.min = st.min;
+          if (st.max != null) inp.max = st.max;
+          inp.step = st.step || 1; inp.value = cur[st.key] != null ? cur[st.key] : '';
+          const u = el('em', 'unit' + (st.range ? ' val' : ''), st.range ? inp.value + (st.unit || '') : st.unit || ''); u.style.fontStyle = 'normal'; r.append(name, inp, u);
+          if (st.range) inp.addEventListener('input', () => { u.textContent = inp.value + (st.unit || ''); });
+          inp.addEventListener('change', () => {
+            let v = Number(inp.value); if (!isFinite(v)) v = st.default;
+            if (st.min != null) v = Math.max(st.min, v);
+            if (st.max != null) v = Math.min(st.max, v);
+            inp.value = v; save(st, v);
+          });
         }
-        userSettings[a.id] = Object.assign({}, userSettings[a.id], { [st.key]: v });
-        GM_setValue(SETTINGS_KEY, userSettings);
-        pushSettings(a.id, meta); // działa od razu, bez odświeżania
+        w.appendChild(r); const h = plain ? st.hint : st.tip; if (h) w.appendChild(el('div', 'hint', h));
+        sec.appendChild(w); rows.push([st, w]);
       });
-      box.appendChild(r);
-      if (st.hint) box.appendChild(el('div', 'hint', st.hint));
     });
-    return box;
+    show(); return box;
   }
 
   // Ikona i grupa przychodzą z listy na GitHubie, więc nowe dodatki nie wymagają aktualizacji loadera.
