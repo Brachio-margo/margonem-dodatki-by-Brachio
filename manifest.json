@@ -64,8 +64,8 @@
       "group": "Postać i mapa",
       "short": "RELOG TESTOWY – nie ruszać",
       "icon": "M4 8h13l-3-3M20 16H7l3 3",
-      "version": "0.5",
-      "file": "relog-test-0.5.js"
+      "version": "0.6",
+      "file": "relog-test-0.6.js"
     },
     {
       "id": "minutnik-ll",
