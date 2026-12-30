@@ -39,7 +39,7 @@
     {
       "id": "relog-test",
       "name": "RELOG TESTOWY – nie ruszać",
-      "description": "Wersja próbna. Przelogowanie na zastępcę i z powrotem bez otwierania strony głównej. Sam sprawdza, czy masz zastępcę: gdy go nie ma, zakładka znika, a przy nowym pojawia się „?”, które wczytuje jego postacie. Działa tylko razem z włączonym „Szybkim relogiem”.",
+      "description": "Wersja próbna. Przelogowanie na zastępcę i z powrotem bez otwierania strony głównej. Sam sprawdza, czy masz zastępcę: gdy go nie ma, zakładka znika, a przy nowym pojawia się „?”, które wczytuje jego postacie. Wyłącz inne dodatki zmieniające okno przelogowania, np. Yuuki Pack.",
       "warning": "Wersja próbna – nie włączaj, jeśli nie testujesz",
       "gm": true,
       "connect": [
@@ -49,8 +49,8 @@
       "group": "Postać i mapa",
       "short": "RELOG TESTOWY – nie ruszać",
       "icon": "M4 8h13l-3-3M20 16H7l3 3",
-      "version": "0.1",
-      "file": "relog-test-0.1.js"
+      "version": "0.2",
+      "file": "relog-test-0.2.js"
     },
     {
       "id": "minutnik-ll",
