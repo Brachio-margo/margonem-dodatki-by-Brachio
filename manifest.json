@@ -468,7 +468,7 @@
       "mainSite": true,
       "frames": true,
       "name": "Aury postaci",
-      "description": "Ozdoby na Twojej postaci: 18 par skrzydeł, 49 aur, 5 pojazdów i 8 stworków, które chodzą lub latają obok, a do tego 11 ramek na okienko, które widać po najechaniu na postać. Stworka i ramkę włączasz osobno, więc działają razem z aurą, skrzydłami albo pojazdem. Każda postać może mieć co innego. Twój wybór widzą też inni gracze z tym dodatkiem, a Ty widzisz ich. Dodatek jest włączony od razu, ale dopóki nic nie wybierzesz, widzisz tylko aury innych. Po wybraniu zapisuje we wspólnej bazie świat, numer postaci i nazwy wybranych wzorów, nic więcej. Na postaciach konta, na którym grasz jako zastępca, wzory ustawia tylko jego właściciel. Tylko wygląd, znika na czas walki.",
+      "description": "Ozdoby na Twojej postaci: 18 par skrzydeł, 73 aury (w tym płomienie w wielu kolorach), 5 pojazdów i 8 stworków, które chodzą lub latają obok, a do tego 11 ramek na okienko, które widać po najechaniu na postać. Stworka i ramkę włączasz osobno, więc działają razem z aurą, skrzydłami albo pojazdem. Każda postać może mieć co innego. Twój wybór widzą też inni gracze z tym dodatkiem, a Ty widzisz ich. Dodatek jest włączony od razu, ale dopóki nic nie wybierzesz, widzisz tylko aury innych. Po wybraniu zapisuje we wspólnej bazie świat, numer postaci i nazwy wybranych wzorów, nic więcej. Na postaciach konta, na którym grasz jako zastępca, wzory ustawia tylko jego właściciel. Tylko wygląd, znika na czas walki.",
       "settings": [
         {
           "key": "power",
@@ -526,8 +526,8 @@
       "group": "Postać i mapa",
       "short": "Aury postaci",
       "icon": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM5 16v4M3 18h4M19 15v3",
-      "version": "5.21",
-      "file": "snieg-postac-5.21.js"
+      "version": "5.22",
+      "file": "snieg-postac-5.22.js"
     },
     {
       "id": "swoi-lootlog",
