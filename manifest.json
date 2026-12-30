@@ -58,14 +58,14 @@
           "label": "Pokazuj, czy zastępca jest teraz w grze",
           "type": "checkbox",
           "default": true,
-          "hint": "napis „Aktualnie online” i zielona obwódka na postaci. Dane z Lootloga, więc działa tylko wtedy, gdy zastępca też go ma"
+          "hint": "napis „Aktualnie online” i zielony kontur wokół postaci. Dane z Lootloga, więc działa tylko wtedy, gdy zastępca też go ma"
         }
       ],
       "group": "Postać i mapa",
       "short": "RELOG TESTOWY – nie ruszać",
       "icon": "M4 8h13l-3-3M20 16H7l3 3",
-      "version": "0.9",
-      "file": "relog-test-0.9.js"
+      "version": "0.10",
+      "file": "relog-test-0.10.js"
     },
     {
       "id": "minutnik-ll",
