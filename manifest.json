@@ -37,6 +37,22 @@
       "file": "relog-6.6.5.js"
     },
     {
+      "id": "relog-test",
+      "name": "RELOG TESTOWY – nie ruszać",
+      "description": "Wersja próbna. Przelogowanie na zastępcę i z powrotem bez otwierania strony głównej. Sam sprawdza, czy masz zastępcę: gdy go nie ma, zakładka znika, a przy nowym pojawia się „?”, które wczytuje jego postacie. Działa tylko razem z włączonym „Szybkim relogiem”.",
+      "warning": "Wersja próbna – nie włączaj, jeśli nie testujesz",
+      "gm": true,
+      "connect": [
+        "www.margonem.pl"
+      ],
+      "settings": [],
+      "group": "Postać i mapa",
+      "short": "RELOG TESTOWY – nie ruszać",
+      "icon": "M4 8h13l-3-3M20 16H7l3 3",
+      "version": "0.1",
+      "file": "relog-test-0.1.js"
+    },
+    {
       "id": "minutnik-ll",
       "name": "Minutnik z Lootloga",
       "description": "Komunikat o respie E2 z przyciskiem, który od razu przelogowuje na właściwą postać. Dodatek sam dopisuje też timery E2 z Lootloga do Minutnika wbudowanego w grę.",
