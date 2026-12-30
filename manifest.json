@@ -578,7 +578,7 @@
     {
       "id": "dobijarka",
       "name": "Dobijarka",
-      "description": "Atakuje jednego gracza, którego wybierzesz. Klawisz X bierze najbliższego z listy, drugie wciśnięcie wstrzymuje, trzecie znowu bierze najbliższego. Możesz też kliknąć gracza na liście albo wpisać nick. Cel jest atakowany, gdy tylko wejdzie w zasięg (do 2 pól). Dodatek sam nie przechodzi na następnego i za nikim nie chodzi. Swoich (grupa, klan, znajomi, sojusz, Lootlog) nie ma na liście. Krzyżyk zamyka okienko i zatrzymuje atakowanie, a kliknięcie mieczyków przy statystykach chowa je i pokazuje.",
+      "description": "Atakuje jednego gracza, którego wybierzesz. Klawisz X bierze najbliższego z listy, drugie wciśnięcie wstrzymuje, trzecie znowu bierze najbliższego. Możesz też kliknąć gracza na liście albo wpisać nick. Cel jest atakowany, gdy tylko wejdzie w zasięg (do 2 pól). Gdy zniknie z mapy, znika też z dodatku. Dodatek sam nie przechodzi na następnego i za nikim nie chodzi. Swoich (grupa, klan, znajomi, sojusz, Lootlog) nie ma na liście. Krzyżyk zamyka okienko i zatrzymuje atakowanie, a kliknięcie mieczyków przy statystykach chowa je i pokazuje.",
       "warning": "Wyłącz dobijarkę z innego zestawu, żeby się nie dublowały",
       "settings": [
         {
@@ -592,8 +592,8 @@
       "group": "Postać i mapa",
       "short": "Dobijarka",
       "icon": "M5 4l9 9M14 4h5v5M19 4L8 15M5 13l6 6M4 20l4-4M13 16l3 3",
-      "version": "2.5",
-      "file": "dobijarka-2.5.js"
+      "version": "2.6",
+      "file": "dobijarka-2.6.js"
     },
     {
       "id": "resp-mobow",
