@@ -601,7 +601,7 @@
     {
       "id": "teleport-e2",
       "name": "Czas E2 na teleportach (nowy)",
-      "description": "Na teleportach, które prowadzą na mapę z E2 albo tuż przed nią, pokazuje czas respu z Lootloga. Żółty czas: jeszcze czekamy, pomarańczowy: może się pojawić w każdej chwili, zielone „minął”: czas się skończył i nie ma nowego timera. Teleporty bez timera zostają bez napisu.",
+      "description": "Na teleportach, które prowadzą na mapę z E2 albo na mapę tuż obok, pokazuje czas respu z Lootloga. Żółty czas: jeszcze czekamy, pomarańczowy: może się pojawić w każdej chwili, zielone „minął”: czas się skończył i nie ma nowego timera. Teleporty bez timera zostają bez napisu.",
       "settings": [
         {
           "key": "late",
@@ -617,8 +617,8 @@
       "group": "E2 i łupy",
       "short": "E2 na teleportach (nowy)",
       "icon": "M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10M12 8v3l2 1.5",
-      "version": "1.1",
-      "file": "teleport-e2-1.1.js"
+      "version": "1.2",
+      "file": "teleport-e2-1.2.js"
     },
     {
       "id": "plecak",
