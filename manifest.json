@@ -600,7 +600,7 @@
     },
     {
       "id": "teleport-e2",
-      "name": "Czas E2 na teleportach (testowy)",
+      "name": "Czas E2 na teleportach (nowy)",
       "description": "Na teleportach, które prowadzą na mapę z E2 albo tuż przed nią, pokazuje czas respu z Lootloga. Żółty czas: jeszcze czekamy, pomarańczowy: może się pojawić w każdej chwili, zielone „minął”: czas się skończył i nie ma nowego timera. Teleporty bez timera zostają bez napisu.",
       "settings": [
         {
@@ -615,14 +615,14 @@
         }
       ],
       "group": "E2 i łupy",
-      "short": "E2 na teleportach (testowy)",
+      "short": "E2 na teleportach (nowy)",
       "icon": "M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10M12 8v3l2 1.5",
       "version": "1.1",
       "file": "teleport-e2-1.1.js"
     },
     {
       "id": "plecak",
-      "name": "Sortownik plecaka (testowy)",
+      "name": "Sortownik plecaka (nowy)",
       "description": "Rozkłada rzeczy do toreb tak, jak sobie ustawisz. Okno otwierasz prawym przyciskiem na pierwszej torbie. Sam wybierasz, co idzie do której torby, osobno sprzęt związany i niezwiązany, możesz też dodać własne reguły po nazwie. Błogosławieństwa układa od legendarnych do zwykłych, a teleporty rodzajami: kamienie do kamieni, zwoje do zwojów, i w każdym rodzaju te na tę samą mapę obok siebie. Każdy rodzaj zaczyna od nowego rzędu, gdy starczy miejsca. Niczego nie używa, nie łączy i nie wyrzuca.",
       "settings": [
         {
@@ -637,7 +637,7 @@
         }
       ],
       "group": "Przedmioty",
-      "short": "Sortownik plecaka (testowy)",
+      "short": "Sortownik plecaka (nowy)",
       "icon": "M8 7V5a4 4 0 0 1 8 0v2M5 9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11H5zM9 13h6M12 13v4",
       "version": "1.2",
       "file": "plecak-1.2.js"
@@ -655,5 +655,5 @@
       "file": "ulepszarka-1.27.js"
     }
   ],
-  "loader": "1.21"
+  "loader": "1.22"
 }

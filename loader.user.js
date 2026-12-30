@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.21
+// @version      1.22
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -717,10 +717,10 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   // Ikona i grupa przychodzą z listy na GitHubie, więc nowe dodatki nie wymagają aktualizacji loadera.
   // Ikona to sam kształt (ścieżka SVG); bez niej dodatek dostaje pierwszą literę nazwy.
   const GROUPS = ['E2 i łupy', 'Postać i mapa', 'Przedmioty'], OTHER = 'Inne';
-  // dopisek „(testowy)” w tytule na pomarańczowo, reszta tytułu bez zmian
+  // dopisek w tytule („(nowy)”, „(testowy)”) na pomarańczowo, reszta tytułu bez zmian
   function titled(node, text) {
-    String(text || '').split(/(\(testowy\))/).forEach(t => {
-      if (t !== '(testowy)') { if (t) node.appendChild(document.createTextNode(t)); return; }
+    String(text || '').split(/(\((?:nowy|nowe|testowy)\))/).forEach(t => {
+      if (!/^\((?:nowy|nowe|testowy)\)$/.test(t)) { if (t) node.appendChild(document.createTextNode(t)); return; }
       const m = el('span', null, t); m.style.setProperty('color', '#ff9a2e', 'important'); node.appendChild(m);
     });
     return node;
