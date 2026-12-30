@@ -45,12 +45,27 @@
       "connect": [
         "www.margonem.pl"
       ],
-      "settings": [],
+      "settings": [
+        {
+          "key": "side",
+          "label": "Moje postacie i postacie zastępcy obok siebie",
+          "type": "checkbox",
+          "default": false,
+          "hint": "w oknie przelogowania: po lewej moje, po prawej zastępcy, wszystkie w jednym rzędzie, rozdzielone paskiem i bez zakładki „zastępca”. Wyłączone = osobne zakładki"
+        },
+        {
+          "key": "online",
+          "label": "Pokazuj, czy zastępca jest teraz w grze",
+          "type": "checkbox",
+          "default": true,
+          "hint": "napis „Aktualnie online” i zielona obwódka na postaci. Dane z Lootloga, więc działa tylko wtedy, gdy zastępca też go ma"
+        }
+      ],
       "group": "Postać i mapa",
       "short": "RELOG TESTOWY – nie ruszać",
       "icon": "M4 8h13l-3-3M20 16H7l3 3",
-      "version": "0.4",
-      "file": "relog-test-0.4.js"
+      "version": "0.5",
+      "file": "relog-test-0.5.js"
     },
     {
       "id": "minutnik-ll",
