@@ -531,7 +531,7 @@
     {
       "id": "historia-lupow",
       "name": "Historia łupów",
-      "description": "Okienko z ostatnimi łupami z walk, każda walka osobno: potwór, godzina, mapa i przedmioty. Najedź na przedmiot, żeby zobaczyć jego opis, albo kliknij, żeby zobaczyć nazwę. Zielony ptaszek znaczy, że masz ten przedmiot w torbie. Historia zostaje po odświeżeniu gry i jest osobna dla każdej postaci. Dodatek tylko czyta, nic nie wysyła do gry.",
+      "description": "Okienko z ostatnimi łupami z walk, każda walka osobno: potwór, godzina, mapa i przedmioty. Najedź na przedmiot, żeby zobaczyć jego opis, albo kliknij, żeby zobaczyć nazwę. Zielony ptaszek znaczy, że masz ten przedmiot w torbie. Historia jest osobna dla każdej postaci i taka sama na komputerze i telefonie, bez żadnego łączenia. Dlatego ostatnie 100 walk trafia zaszyfrowane do bazy dodatków i odczyta je tylko ta sama postać. Możesz to wyłączyć w ustawieniach. Do gry dodatek nic nie wysyła.",
       "settings": [
         {
           "key": "count",
@@ -546,13 +546,19 @@
           "label": "Zapisuj też zwykłe przedmioty",
           "type": "checkbox",
           "default": true
+        },
+        {
+          "key": "sync",
+          "label": "Ta sama historia na komputerze i telefonie",
+          "type": "checkbox",
+          "default": true
         }
       ],
       "group": "E2 i łupy",
       "short": "Historia łupów",
       "icon": "M5 8h14v12H5zM5 8l2-4h10l2 4M12 11v4l3 1.5",
-      "version": "1.2",
-      "file": "historia-lupow-1.2.js"
+      "version": "1.3",
+      "file": "historia-lupow-1.3.js"
     },
     {
       "id": "niszczarka",
