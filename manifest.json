@@ -27,13 +27,6 @@
           "hint": "w oknie przelogowania: po lewej moje, po prawej zastępcy, wszystkie w jednym rzędzie, rozdzielone paskiem i bez zakładki „zastępca”. Wyłączone = osobne zakładki"
         },
         {
-          "key": "bar",
-          "label": "Główki postaci nad górnym paskiem gry",
-          "type": "checkbox",
-          "default": false,
-          "hint": "same główki, bez okna; kliknięcie przelogowuje. Okno przelogowania działa równocześnie. Główki można przeciągnąć w inne miejsce, a prawy przycisk przywraca je nad pasek"
-        },
-        {
           "key": "online",
           "label": "Pokazuj, czy zastępca jest teraz w grze",
           "type": "checkbox",
@@ -44,8 +37,8 @@
       "group": "Postać i mapa",
       "short": "Szybki relog (także zastępca)",
       "icon": "M4 8h13l-3-3M20 16H7l3 3",
-      "version": "7.1",
-      "file": "relog-7.1.js"
+      "version": "7.2",
+      "file": "relog-7.2.js"
     },
     {
       "id": "blokady-zastepcy",
@@ -255,6 +248,16 @@
           "tip": "Żółty: czekamy, pomarańczowy: może się pojawić, „stoi”: powinien już być (znika po 20 s)"
         },
         {
+          "key": "headBar",
+          "group": "Okno przelogowania",
+          "label": "Główki postaci nad górnym paskiem gry, z czasami E2",
+          "short": "Główki nad górnym paskiem gry",
+          "type": "checkbox",
+          "default": false,
+          "hint": "same główki, bez okna; kliknięcie przelogowuje. Okno przelogowania działa równocześnie. Główki można przeciągnąć, a prawy przycisk przywraca je nad pasek",
+          "tip": "Same główki z czasami E2, bez okna. Kliknięcie przelogowuje, przeciągnięcie przesuwa, prawy przycisk przywraca miejsce"
+        },
+        {
           "key": "killedHideSec",
           "group": "Rzadziej używane",
           "label": "Napis „ZBITY” znika po",
@@ -334,8 +337,8 @@
       "group": "E2 i łupy",
       "short": "Minutnik z Lootloga",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
-      "version": "1.35",
-      "file": "minutnik-ll-1.35.js"
+      "version": "1.36",
+      "file": "minutnik-ll-1.36.js"
     },
     {
       "id": "tytani-pasek",
