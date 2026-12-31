@@ -27,6 +27,13 @@
           "hint": "w oknie przelogowania: po lewej moje, po prawej zastępcy, wszystkie w jednym rzędzie, rozdzielone paskiem i bez zakładki „zastępca”. Wyłączone = osobne zakładki"
         },
         {
+          "key": "bar",
+          "label": "Główki postaci nad górnym paskiem gry",
+          "type": "checkbox",
+          "default": false,
+          "hint": "same główki, bez okna; kliknięcie przelogowuje. Okno przelogowania działa równocześnie. Główki można przeciągnąć w inne miejsce, a prawy przycisk przywraca je nad pasek"
+        },
+        {
           "key": "online",
           "label": "Pokazuj, czy zastępca jest teraz w grze",
           "type": "checkbox",
@@ -37,8 +44,8 @@
       "group": "Postać i mapa",
       "short": "Szybki relog (także zastępca)",
       "icon": "M4 8h13l-3-3M20 16H7l3 3",
-      "version": "7.0",
-      "file": "relog-7.0.js"
+      "version": "7.1",
+      "file": "relog-7.1.js"
     },
     {
       "id": "blokady-zastepcy",
