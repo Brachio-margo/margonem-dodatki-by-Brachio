@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.23
+// @version      1.24
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -202,14 +202,14 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   function metaOf(a) {
     return { name: a.name, description: a.description, warning: a.warning, runAt: a.runAt || 'idle', frames: !!a.frames,
       mainSite: !!a.mainSite, gm: !!a.gm, connect: a.connect || [], settings: a.settings || [],
-      group: a.group, short: a.short, icon: a.icon, def: !!a.def };
+      group: a.group, short: a.short, icon: a.icon, def: !!a.def, owner: a.owner };
   }
 
   async function loadAddons() {
     // 1. lista z GitHuba. Dodatki startowe (np. relog) czekają na nią najwyżej 2 s – dzięki temu nowa wersja
     //    działa już po pierwszym odświeżeniu. Gdy GitHub nie zdąży, ruszają od razu z zapasu.
     const manifestP = get(BASE + 'manifest.json?t=' + Date.now())
-      .then(t => JSON.parse(t))
+      .then(t => { const m = JSON.parse(t); m.addons = (m.addons || []).concat(m.own || []); return m; })      // „own” = dodatki tylko dla autora; starszy panel ich nie zna, więc ich nie pokaże
       .catch(e => { manifestError = e.message; return null; });
     const TIMEOUT = {};
     const first = await Promise.race([manifestP, new Promise(r => setTimeout(() => r(TIMEOUT), 2000))]);
@@ -596,7 +596,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
 
   // ---- Ile osób używa teraz dodatków --------------------------------------------------------------------
   // Każda przeglądarka z włączonym choć jednym dodatkiem zapisuje co 90 s we wspólnej bazie (tej od aur) sam czas pod
-  // losowym numerem – bez nicku, świata i konta. „Teraz” = zapis z ostatnich 4 minut. Listę czytamy tylko przy otwartym oknie.
+  // losowym numerem – z nickiem postaci (od 1.24), bez świata i konta. „Teraz” = zapis z ostatnich 4 minut. Listę czytamy tylko przy otwartym oknie.
   const DB = 'https://aury-28435-default-rtdb.europe-west1.firebasedatabase.app', LIVE_KEY = 'online';
   const live = { n: null, sentAt: 0, tryAt: 0, readAt: 0, busy: false };
   function liveId() {
@@ -613,20 +613,37 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
     return fetch(DB + path, Object.assign({ signal: c.signal, credentials: 'omit' }, o)).finally(() => clearTimeout(t));
   }
+  // Panel nie widzi window.Engine, więc nick bierzemy przez mały wstrzyknięty skrypt, który wpisuje go do atrybutu <html>.
+  let nickInjected = false;
+  function nickBridge() {
+    if (nickInjected) return; nickInjected = true;
+    inject('(function(){function u(){try{var d=window.Engine&&Engine.hero&&Engine.hero.d,n=d&&d.nick,k=d&&d.account;if(k)document.documentElement.setAttribute(\'data-mdl-konto\',String(k));if(n)document.documentElement.setAttribute(\'data-mdl-nick\',String(n))}catch(e){}}setInterval(u,5000);u()})();');
+  }
+  // Dodatek z polem „owner” widać w panelu tylko na tym jednym koncie (i nie u kogoś, kto gra na nim jako zastępca).
+  const forMe = a => { if (!a.owner) return true; const o = String(a.owner), k = (document.cookie.match(/(?:^|;\s*)mdl_konta=([^;]*)/) || [])[1] || '';
+    return document.documentElement.getAttribute('data-mdl-konto') === o && !k.split('.').includes('s' + o); };
+  let shownOwn = null;
+  const ownCheck = () => { nickBridge(); const v = ((manifest && manifest.addons) || []).filter(a => a.owner && forMe(a)).length; if (v !== shownOwn) { shownOwn = v; if (isOpen()) render(); } };
+  const myNick = () => { const n = document.documentElement.getAttribute('data-mdl-nick') || ''; return n ? n.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 24) : ''; };
+
   const isOpen = () => !!win && win.style.display === 'flex';
   async function liveTick() {
-    if (live.busy) return;
-    const now = Date.now(), active = injected.size > 0;
-    const send = active && now - live.tryAt >= 90000, read = isOpen() && !document.hidden && now - live.readAt >= 30000;
+    ownCheck(); if (live.busy) return;
+    const now = Date.now(), active = injected.size > 0, nk = myNick();
+    const send = active && (now - live.tryAt >= 90000 || (!!nk && nk !== live.nk)),      // nowy nick (gra właśnie się wczytała) wysyłamy od razu
+      read = isOpen() && !document.hidden && now - live.readAt >= 30000;
     if (!send && !read) return;
     live.busy = true;
     try {
       const me = liveId();
       if (send) {
-        live.tryAt = now;
+        live.tryAt = now; live.nk = nk;
         const t = { '.sv': 'timestamp' };
-        const res = await dbFetch('/.json?print=silent', { method: 'PATCH',
-          body: JSON.stringify({ ['k/online/' + me.id]: { k: me.k, t }, ['a/online/' + me.id]: { a: 'on', t } }) });
+        const a = { a: 'on', t }; if (nk) a.n = nk;
+        const put = x => dbFetch('/.json?print=silent', { method: 'PATCH',
+          body: JSON.stringify({ ['k/online/' + me.id]: { k: me.k, t }, ['a/online/' + me.id]: x }) });
+        let res = await put(a);
+        if (!res.ok && a.n) res = await put({ a: 'on', t });      // reguły bazy bez pola z nickiem: licznik ma działać mimo to
         if (res.ok) live.sentAt = Date.now();
       }
       if (read) {
@@ -786,8 +803,9 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     if (!win) return;
     const hadFocus = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('mdl-q');
     const oldList = win.querySelector('.lst'), scroll = oldList ? oldList.scrollTop : 0;
-    const list = manifest ? (manifest.addons || []) :
+    const list = manifest ? (manifest.addons || []).slice() :
       Object.keys(cache).filter(id => cache[id].meta).map(id => Object.assign({ id, version: cache[id].version }, cache[id].meta));
+    for (let i = list.length - 1; i >= 0; i--) if (!forMe(list[i])) list.splice(i, 1);
     if (!list.some(a => a.id === selected)) selected = list.length ? (list.find(a => isOn(a.id, a.def)) || list[0]).id : null;
     const host = win.offsetParent || win.parentElement;
     win.classList.toggle('nar', !!host && host.clientWidth > 0 && host.clientWidth < 560);
@@ -799,7 +817,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     ti.innerHTML = '<b>B</b>RACHIO · DODATKI';
     h.appendChild(ti);
     const onl = el('span', 'onl');
-    onl.title = 'Tyle osób ma teraz włączoną grę z tymi dodatkami. Liczy się tylko obecność – bez nicków.';
+    onl.title = 'Tyle osób ma teraz włączoną grę z tymi dodatkami.';
     h.appendChild(onl);
     const nOn = list.filter(a => isOn(a.id, a.def)).length;
     h.appendChild(el('span', 'cnt', win.classList.contains('nar') ? nOn + '/' + list.length : nOn + ' z ' + list.length + ' włączonych'));
