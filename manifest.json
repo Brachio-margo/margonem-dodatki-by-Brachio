@@ -1160,8 +1160,8 @@
       "group": "E2 i łupy",
       "short": "Filtr łupów (test)",
       "icon": "M3 5h18l-7 8v6l-4 2v-8z",
-      "version": "1.0",
-      "file": "filtr-lupow-1.0.js"
+      "version": "1.1",
+      "file": "filtr-lupow-1.1.js"
     }
   ],
   "loader": "1.25"
