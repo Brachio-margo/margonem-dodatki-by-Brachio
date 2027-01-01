@@ -1155,13 +1155,13 @@
       "id": "filtr-lupow",
       "owner": "10142922",
       "name": "Filtr łupów (test)",
-      "description": "Tylko na Twoich postaciach. Po walce zaznacza w oknie łupów, co zebrać, a co odrzucić: osobno ekwipunek (zwykły, unikaty, heroiki, także tylko na Twoją profesję), osobno przedmioty neutralne i pozostałe. Może też sam zatwierdzić łup: solo, w grupie albo zawsze. Legendy zbiera zawsze, a gdy w grupie wypadnie legenda, łup zatwierdzasz Ty. W zakładce „Ostatnie łupy” widać, co odrzucił i dlaczego.",
+      "description": "Tylko na Twoich postaciach. Po walce zaznacza w oknie łupów, co zebrać, a co odrzucić: osobno ekwipunek (zwykły, unikaty, heroiki, także tylko na Twoją profesję), osobno przedmioty neutralne i pozostałe. Może też sam zatwierdzić łup: solo, w grupie albo zawsze. Legendy zawsze zaznacza do zebrania, ale łup z legendą zatwierdzasz Ty, solo i w grupie. W zakładce „Ostatnie łupy” widać, co odrzucił i dlaczego.",
       "warning": "Odrzuconych przedmiotów nie da się odzyskać. Wyłącz na ten czas „Garbage Collector” z Maddonza, bo dwa filtry naraz będą sobie przeszkadzać",
       "group": "E2 i łupy",
       "short": "Filtr łupów (test)",
       "icon": "M3 5h18l-7 8v6l-4 2v-8z",
-      "version": "1.1",
-      "file": "filtr-lupow-1.1.js"
+      "version": "1.2",
+      "file": "filtr-lupow-1.2.js"
     }
   ],
   "loader": "1.25"
