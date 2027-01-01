@@ -526,7 +526,7 @@
           "short": "Główki nad górnym paskiem gry",
           "type": "checkbox",
           "default": false,
-          "hint": "same główki, bez okna; kliknięcie przelogowuje. Okno przelogowania działa równocześnie. Główki można przeciągnąć, a prawy przycisk przywraca je nad pasek",
+          "hint": "same główki, bez okna; kliknięcie przelogowuje. Okno przelogowania działa równocześnie. Gdy nad paskiem nie ma miejsca (gra na pełnym ekranie), główki stoją na pasku po lewej. Można je przeciągnąć, a prawy przycisk przywraca im miejsce",
           "tip": "Same główki z czasami E2, bez okna. Kliknięcie przelogowuje, przeciągnięcie przesuwa, prawy przycisk przywraca miejsce"
         },
         {
@@ -609,8 +609,8 @@
       "group": "E2 i łupy",
       "short": "Minutnik z Lootloga",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
-      "version": "1.38",
-      "file": "minutnik-ll-1.38.js"
+      "version": "1.39",
+      "file": "minutnik-ll-1.39.js"
     },
     {
       "id": "tytani-pasek",
