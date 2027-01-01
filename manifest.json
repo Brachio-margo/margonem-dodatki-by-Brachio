@@ -67,6 +67,17 @@
       "file": "blokady-zastepcy-1.0.js"
     },
     {
+      "id": "filtr-lupow",
+      "name": "Filtr łupów (TESTOWY - Nie korzystać)",
+      "description": "Wersja w trakcie testów. Po walce zaznacza w oknie łupów, co zebrać, a co odrzucić: osobno ekwipunek (zwykły, unikaty, heroiki, także tylko na Twoją profesję), osobno przedmioty neutralne i pozostałe. Może też sam zatwierdzić łup: solo, w grupie albo zawsze. Legendy zawsze zaznacza do zebrania, ale łup z legendą zatwierdzasz Ty, a w grupie także łup z heroikiem. W zakładce „Ostatnie łupy” widać, co odrzucił i dlaczego.",
+      "warning": "Odrzuconych przedmiotów nie da się odzyskać. Nie używaj razem z innym filtrem łupów, np. „Garbage Collector” z Maddonza, bo będą sobie przeszkadzać",
+      "group": "E2 i łupy",
+      "short": "Filtr łupów (TESTOWY - Nie korzystać)",
+      "icon": "M3 5h18l-7 8v6l-4 2v-8z",
+      "version": "1.4",
+      "file": "filtr-lupow-1.4.js"
+    },
+    {
       "id": "minutnik-ll",
       "name": "Minutnik z Lootloga",
       "description": "Komunikat o respie E2 z przyciskiem, który od razu przelogowuje na właściwą postać. Dodatek sam dopisuje też timery E2 z Lootloga do Minutnika wbudowanego w grę.",
@@ -1150,19 +1161,7 @@
       "icon": "M4 14a4 4 0 1 1 8 0M8 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM14 14c0-2 .5-3.5 2-3.5M15.5 9.5a2.2 2.2 0 1 0 0-4.4",
       "version": "1.3",
       "file": "gracze-online-1.3.js"
-    },
-    {
-      "id": "filtr-lupow",
-      "owner": "10142922",
-      "name": "Filtr łupów (test)",
-      "description": "Tylko na Twoich postaciach. Po walce zaznacza w oknie łupów, co zebrać, a co odrzucić: osobno ekwipunek (zwykły, unikaty, heroiki, także tylko na Twoją profesję), osobno przedmioty neutralne i pozostałe. Może też sam zatwierdzić łup: solo, w grupie albo zawsze. Legendy zawsze zaznacza do zebrania, ale łup z legendą zatwierdzasz Ty, a w grupie także łup z heroikiem. W zakładce „Ostatnie łupy” widać, co odrzucił i dlaczego.",
-      "warning": "Odrzuconych przedmiotów nie da się odzyskać. Wyłącz na ten czas „Garbage Collector” z Maddonza, bo dwa filtry naraz będą sobie przeszkadzać",
-      "group": "E2 i łupy",
-      "short": "Filtr łupów (test)",
-      "icon": "M3 5h18l-7 8v6l-4 2v-8z",
-      "version": "1.3",
-      "file": "filtr-lupow-1.3.js"
     }
   ],
-  "loader": "1.25"
+  "loader": "1.26"
 }

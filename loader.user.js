@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.25
+// @version      1.26
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -347,6 +347,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
     #mdl-win .ic { flex:none; width:17px; height:17px; display:flex; align-items:center; justify-content:center; color:#7f949d; font:bold 13px Georgia, serif; }
     #mdl-win .it.on .ic { color:#5ec8ff; }
     #mdl-win .ic svg, #mdl-win .big svg { width:100%; height:100%; }
+    #mdl-win .nm .tst { display:block; font-size:10px; line-height:1.2; font-weight:bold; }
     #mdl-win .nm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     #mdl-win .bad { flex:none; width:7px; height:7px; border-radius:50%; background:#ff7070; } #mdl-win .bad.warn { background:#ffd84d; }
     #mdl-win .sw { flex:none; position:relative; width:32px; height:18px; border-radius:9px; cursor:pointer; background:#3b4a51; transition:background .15s; }
@@ -765,7 +766,8 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   const GROUPS = ['E2 i łupy', 'Postać i mapa', 'Przedmioty'], OTHER = 'Inne';
   // dopisek w tytule („(nowy)”, „(testowy)”) na pomarańczowo, reszta tytułu bez zmian
   function titled(node, text) {
-    String(text || '').split(/(\((?:nowy|nowe|testowy)\))/).forEach(t => {
+    String(text || '').split(/(\((?:nowy|nowe|testowy|TESTOWY[^()]*)\))/).forEach(t => {
+      if (/^\(TESTOWY/.test(t)) { const q = el('span', 'tst', t); q.style.setProperty('color', '#ff4b3e', 'important'); node.appendChild(q); return; }      // ostrzeżenie na czerwono, na liście w drugim wierszu
       if (!/^\((?:nowy|nowe|testowy)\)$/.test(t)) { if (t) node.appendChild(document.createTextNode(t)); return; }
       const m = el('span', null, t); m.style.setProperty('color', '#ff9a2e', 'important'); node.appendChild(m);
     });
