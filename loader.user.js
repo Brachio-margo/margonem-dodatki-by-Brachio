@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Margonem – Dodatki (loader)
 // @namespace    brachio.nubes
-// @version      1.24
+// @version      1.25
 // @description  Jeden skrypt do wszystkich dodatków: w grze pojawia się przycisk „Dodatki”, w którym włączasz i wyłączasz dodatki. Dodatki pobierają się z GitHuba, więc aktualizacje przychodzą same.
 // @match        https://*.margonem.pl/*
 // @match        https://*.margonem.com/*
@@ -626,6 +626,14 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
   const ownCheck = () => { nickBridge(); const v = ((manifest && manifest.addons) || []).filter(a => a.owner && forMe(a)).length; if (v !== shownOwn) { shownOwn = v; if (isOpen()) render(); } };
   const myNick = () => { const n = document.documentElement.getAttribute('data-mdl-nick') || ''; return n ? n.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 24) : ''; };
 
+  // Zamknięcie gry: od razu zapisujemy „wyszedł” (bez nicku), żeby nie wisieć na liście jeszcze 4 minuty. Po zwykłym odświeżeniu
+  // strony nowy zapis „jest” idzie kilka sekund później, dlatego „wyszedł” liczy się dopiero po 15 sekundach.
+  window.addEventListener('pagehide', () => {
+    if (!live.sentAt) return; const me = liveId(), t = { '.sv': 'timestamp' }; live.tryAt = 0; live.nk = '';
+    try { navigator.sendBeacon(DB + '/.json?x-http-method-override=PATCH&print=silent', JSON.stringify({ ['k/online/' + me.id]: { k: me.k, t }, ['a/online/' + me.id]: { a: 'off', t } })); } catch (e) { /* zniknie samo po 4 minutach */ }
+  });
+  const here = (v, srv) => !!v && srv - v.t < (v.a === 'off' ? 15000 : 240000);
+
   const isOpen = () => !!win && win.style.display === 'flex';
   async function liveTick() {
     ownCheck(); if (live.busy) return;
@@ -653,7 +661,7 @@ xmlhttpRequest:function(o){var id=++n;xhrs[id]=o;send({op:'xhr',id:id,method:o.m
         const j = await res.json() || {}, mine = j[me.id];
         // czas liczymy zegarem bazy (z własnego wpisu), bo zegar w komputerze może się spieszyć albo spóźniać
         const srv = mine && live.sentAt ? mine.t + (Date.now() - live.sentAt) : Date.now();
-        live.n = Object.values(j).filter(v => v && srv - v.t < 240000).length;
+        live.n = Object.values(j).filter(v => here(v, srv)).length;
         showLive();
       }
     } catch (e) { if (read) { live.n = null; showLive(); } }

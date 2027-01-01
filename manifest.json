@@ -1133,13 +1133,13 @@
       "id": "gracze-online",
       "owner": "10142922",
       "name": "Gracze Online",
-      "description": "Tylko dla autora dodatków. Małe okno z listą nicków osób, które teraz grają z naszymi dodatkami (z ostatnich ok. 4 minut). Można je przesuwać, a krzyżyk chowa je do czasu ponownego włączenia w panelu.",
+      "description": "Tylko dla autora dodatków. Małe okno z listą nicków osób, które teraz grają z naszymi dodatkami (odświeża się co 10 sekund). Można je przesuwać, a krzyżyk chowa je do czasu ponownego włączenia w panelu.",
       "group": "Postać i mapa",
       "short": "Gracze Online",
       "icon": "M4 14a4 4 0 1 1 8 0M8 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM14 14c0-2 .5-3.5 2-3.5M15.5 9.5a2.2 2.2 0 1 0 0-4.4",
-      "version": "1.1",
-      "file": "gracze-online-1.1.js"
+      "version": "1.2",
+      "file": "gracze-online-1.2.js"
     }
   ],
-  "loader": "1.24"
+  "loader": "1.25"
 }
