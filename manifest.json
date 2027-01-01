@@ -74,8 +74,8 @@
       "group": "E2 i łupy",
       "short": "Filtr łupów (TESTOWY - Nie korzystać)",
       "icon": "M3 5h18l-7 8v6l-4 2v-8z",
-      "version": "1.6",
-      "file": "filtr-lupow-1.6.js"
+      "version": "1.7",
+      "file": "filtr-lupow-1.7.js"
     },
     {
       "id": "minutnik-ll",
