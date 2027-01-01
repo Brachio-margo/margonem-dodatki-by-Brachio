@@ -530,6 +530,17 @@
           "tip": "Same główki z czasami E2, bez okna. Kliknięcie przelogowuje, przeciągnięcie przesuwa, prawy przycisk przywraca miejsce"
         },
         {
+          "key": "headLock",
+          "group": "Okno przelogowania",
+          "label": "Zablokuj pozycję główek postaci nad paskiem gry",
+          "short": "Zablokuj pozycję główek",
+          "type": "checkbox",
+          "default": false,
+          "need": "headBar",
+          "hint": "główek nie da się wtedy przypadkiem przesunąć; kliknięcie dalej przelogowuje",
+          "tip": "Włącz, gdy ustawisz główki tam, gdzie chcesz. Nie da się ich wtedy przypadkiem przesunąć, a kliknięcie dalej przelogowuje"
+        },
+        {
           "key": "killedHideSec",
           "group": "Rzadziej używane",
           "label": "Napis „ZBITY” znika po",
@@ -609,8 +620,8 @@
       "group": "E2 i łupy",
       "short": "Minutnik z Lootloga",
       "icon": "M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4",
-      "version": "1.39",
-      "file": "minutnik-ll-1.39.js"
+      "version": "1.40",
+      "file": "minutnik-ll-1.40.js"
     },
     {
       "id": "tytani-pasek",
