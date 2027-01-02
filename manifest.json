@@ -1073,8 +1073,8 @@
       "group": "E2 i łupy",
       "short": "Historia łupów",
       "icon": "M5 8h14v12H5zM5 8l2-4h10l2 4M12 11v4l3 1.5",
-      "version": "1.7",
-      "file": "historia-lupow-1.7.js"
+      "version": "1.8",
+      "file": "historia-lupow-1.8.js"
     },
     {
       "id": "niszczarka",
