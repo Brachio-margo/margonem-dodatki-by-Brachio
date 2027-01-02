@@ -1014,7 +1014,7 @@
       "id": "historia-lupow",
       "mainSite": true,
       "name": "Historia łupów",
-      "description": "Okienko z ostatnimi łupami z walk, każda walka osobno: potwór, godzina, mapa i przedmioty. Najedź na przedmiot, żeby zobaczyć jego opis, albo kliknij, żeby zobaczyć nazwę. Zielony ptaszek znaczy, że masz ten przedmiot w torbie. Na górze widać, ile E2 zbiły wszystkie Twoje postacie od ostatniej legendy. Historia jest osobna dla każdej postaci i taka sama na komputerze i telefonie, bez żadnego łączenia. Dlatego ostatnie 100 walk trafia zaszyfrowane do bazy dodatków i odczyta je tylko ta sama postać. Możesz to wyłączyć w ustawieniach. Gdy grasz na koncie zastępcy, Twoje łupy i zbicia zapisują się w historii Twojej głównej postaci, a nie u właściciela tego konta. Do gry dodatek nic nie wysyła.",
+      "description": "Okienko z ostatnimi łupami z walk, każda walka osobno: potwór, godzina, mapa i przedmioty. Najedź na przedmiot, żeby zobaczyć jego opis, albo kliknij, żeby zobaczyć nazwę. Zielony ptaszek znaczy, że masz ten przedmiot w torbie. Na górze widać, ile E2 zbiły wszystkie Twoje postacie od ostatniej legendy. Historia jest osobna dla każdej postaci i taka sama na komputerze i telefonie, bez żadnego łączenia. Dlatego ostatnie 100 walk trafia zaszyfrowane do bazy dodatków i odczyta je tylko ta sama postać. Możesz to wyłączyć w ustawieniach. Gdy grasz na koncie zastępcy, Twoje łupy i zbicia zapisują się w historii Twojej głównej postaci, a nie u właściciela tego konta. Gdy komuś z klanu wypadnie legenda, na dole pola gry pojawia się wiadomość: kto, co i z kogo. Dane są z Lootloga wybranego dla tej postaci, więc musisz być w nim zalogowany. Do gry dodatek nic nie wysyła.",
       "settings": [
         {
           "key": "count",
@@ -1041,13 +1041,40 @@
           "label": "Ta sama historia na komputerze i telefonie",
           "type": "checkbox",
           "default": true
+        },
+        {
+          "key": "clan",
+          "label": "Pokaż, gdy komuś z klanu wypadnie legenda (z Lootloga)",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "key": "clanSec",
+          "label": "Jak długo pokazywać tę wiadomość",
+          "type": "number",
+          "default": 6,
+          "min": 3,
+          "max": 20,
+          "unit": "s"
+        },
+        {
+          "key": "clanOwn",
+          "label": "Pokazuj w niej też moje legendy",
+          "type": "checkbox",
+          "default": false
+        },
+        {
+          "key": "clanSnd",
+          "label": "Dźwięk przy tej wiadomości",
+          "type": "checkbox",
+          "default": false
         }
       ],
       "group": "E2 i łupy",
       "short": "Historia łupów",
       "icon": "M5 8h14v12H5zM5 8l2-4h10l2 4M12 11v4l3 1.5",
-      "version": "1.5",
-      "file": "historia-lupow-1.5.js"
+      "version": "1.6",
+      "file": "historia-lupow-1.6.js"
     },
     {
       "id": "niszczarka",
