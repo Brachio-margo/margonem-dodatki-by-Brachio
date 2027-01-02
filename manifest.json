@@ -912,7 +912,7 @@
     {
       "id": "dobijarka",
       "name": "Dobijarka",
-      "description": "Atakuje jednego gracza, którego wybierzesz. Klawisz X bierze najbliższego z listy, drugie wciśnięcie wstrzymuje, trzecie znowu bierze najbliższego. Możesz też kliknąć gracza na liście albo wpisać nick. Cel jest atakowany, gdy tylko wejdzie w zasięg (do 2 pól). Między atakami mija co najmniej 0,8 s, a gdy gra odmówi, dodatek czeka 10 s, zanim spróbuje znowu na tym samym graczu. Gdy zniknie z mapy, znika też z dodatku. Dodatek sam nie przechodzi na następnego i za nikim nie chodzi. Swoich (grupa, klan, znajomi, sojusz, Lootlog) nie ma na liście. Mieczyki przy statystykach tylko chowają i pokazują okienko, a dobijarka działa dalej (świecą wtedy na czerwono, gdy masz wybrany cel). Krzyżyk wyłącza ją całkiem.",
+      "description": "Atakuje jednego gracza, którego wybierzesz. Klawisz X bierze najbliższego z listy, drugie wciśnięcie wstrzymuje, trzecie znowu bierze najbliższego. Możesz też kliknąć gracza na liście albo wpisać nick. Cel jest atakowany, gdy tylko wejdzie w zasięg (do 2 pól). Gdy zniknie z mapy, znika też z dodatku. Mieczyki przy statystykach tylko chowają i pokazują okienko, a dobijarka działa dalej (świecą wtedy na czerwono, gdy masz wybrany cel). Krzyżyk wyłącza ją całkiem.",
       "warning": "Wyłącz dobijarkę z innego zestawu, żeby się nie dublowały",
       "settings": [
         {
